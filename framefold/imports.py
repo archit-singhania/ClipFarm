@@ -7,7 +7,7 @@ import re
 import shutil
 import tempfile
 from pathlib import Path
-from urllib.parse import urljoin, unquote
+from urllib.parse import parse_qs, urlencode, urljoin, unquote
 
 from .media import probe, probe_music
 from .public_network import direct_connection, https_url
@@ -64,6 +64,11 @@ def save_url(url, owner):
     parsed = https_url(url)
     # Fragments are client-side and must never supply extractor options.
     url = parsed._replace(fragment="").geturl()
+    if parsed.hostname in {"youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be"}:
+        params = parse_qs(parsed.query)
+        video_id = parsed.path[1:] if parsed.hostname == "youtu.be" else params.get("v", [""])[0]
+        if (parsed.path == "/watch" or parsed.hostname == "youtu.be") and "list" in params and re.fullmatch(r"[\w-]{11}", video_id, re.ASCII):
+            url = "https://www.youtube.com/watch?" + urlencode({"v": video_id})
     if Path(parsed.path).suffix.lower() in {".mp4", ".mov", ".mkv", ".webm", ".avi", ".mpeg", ".mpg", ".flv", ".ts", ".ogv", ".m4v"}:
         with contextlib.closing(public_url(url)) as responses:
             stream, length, name = next(responses)

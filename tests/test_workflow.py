@@ -56,12 +56,15 @@ class Workflow(unittest.TestCase):
     def start_worker(cls):
         prefix = shlex.split(os.environ.get("FRAMEFOLD_TEST_WORKER_PREFIX", ""))
         cls.worker = subprocess.Popen([*prefix, sys.executable, "-m", "framefold.worker"], env=cls.env,
-                                      stdout=cls.log, stderr=cls.log, start_new_session=True)
+                                      stdout=cls.log, stderr=cls.log, start_new_session=os.name != "nt")
 
     @classmethod
     def stop_worker(cls):
         if cls.worker.poll() is None:
-            os.killpg(cls.worker.pid, signal.SIGTERM)
+            if os.name == "nt":
+                cls.worker.terminate()
+            else:
+                os.killpg(cls.worker.pid, signal.SIGTERM)
             cls.worker.wait(timeout=5)
 
     @classmethod

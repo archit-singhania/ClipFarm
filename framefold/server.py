@@ -371,7 +371,7 @@ def main():
     init()
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
         process = None if args.no_worker else subprocess.Popen([sys.executable, "-m", "framefold.worker"],
-                                                              start_new_session=True)
+                                                              start_new_session=os.name != "nt")
         print(f"ClipFarm · http://127.0.0.1:{server.server_port}", flush=True)
         try:
             server.serve_forever()
@@ -379,7 +379,10 @@ def main():
             pass
         finally:
             if process and process.poll() is None:
-                os.killpg(process.pid, signal.SIGTERM)
+                if os.name == "nt":
+                    process.terminate()
+                else:
+                    os.killpg(process.pid, signal.SIGTERM)
                 process.wait()
 
 

@@ -1,5 +1,5 @@
 """Single local worker with crash-safe stage and per-clip checkpoints."""
-import fcntl
+import errno
 import json
 import os
 import shutil
@@ -129,15 +129,35 @@ def public_error(exc, default):
     return message if isinstance(exc, ValueError) and not message.startswith("Media processing failed.") else default
 
 
+def lock_worker(lock):
+    if os.name == "nt":
+        import msvcrt
+        lock.seek(0)
+        try:
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError as exc:
+            if exc.errno != errno.EACCES:
+                raise
+            raise BlockingIOError("Worker lock is held") from exc
+    else:
+        import fcntl
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
 def serve():
     init()
     with (ROOT / "worker.lock").open("a") as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            lock_worker(lock)
         except BlockingIOError:
             raise SystemExit("The worker is already running for this data directory.")
         for temporary in ROOT.glob("*/*.tmp.mp4"):
-            temporary.unlink(missing_ok=True)
+            try:
+                temporary.unlink(missing_ok=True)
+            except PermissionError as exc:
+                # An encoder from the interrupted worker may still be finishing.
+                if getattr(exc, "winerror", None) != 32:
+                    raise
         next_cleanup = 0
         while True:
             jobs = query("""SELECT jobs.*,sources.metadata FROM jobs JOIN sources ON sources.id=jobs.source
@@ -158,7 +178,7 @@ def serve():
 def online():
     with (ROOT / "worker.lock").open("a") as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            lock_worker(lock)
             return False
         except BlockingIOError:
             return True

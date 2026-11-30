@@ -6,6 +6,28 @@ Upload a video or paste a public recording link, choose **3, 5, 10, 15, 20, 50, 
 
 ## Start
 
+### Windows (PowerShell)
+
+Install Python 3.11 or newer. Install the media tools once, then open a new PowerShell window so it picks up the updated PATH.
+
+```powershell
+winget install --id Gyan.FFmpeg --exact --scope user
+```
+
+From the project folder, run the following commands. Calling the virtual environment's Python directly works without PowerShell script activation.
+
+```powershell
+ffmpeg -version
+ffprobe -version
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m clipfarm
+```
+
+On later starts, run only the last command from the project folder. Open [the generator](http://127.0.0.1:8765/) and check [worker health](http://127.0.0.1:8765/api/health) for `"online": true`. Press Ctrl+C in the server terminal to stop a foreground run.
+
+### macOS and Linux
+
 Use Python 3.11+, FFmpeg and FFprobe on macOS or Linux. FFmpeg needs its `libx264` encoder. The Python requirements include yt-dlp for recording links and Pillow for caption rendering.
 
 ```sh
@@ -78,7 +100,22 @@ The speech test additionally uses `FRAMEFOLD_WHISPER_MODEL` and macOS `say`, or 
 3. When the run finishes, play a pick. Choose **Download all**, unzip the archive, and compare the number of MP4s with the ready count in Results. Reopen **My runs** in the same browser to verify that the run is saved.
 4. For a longer test, select **New run**, then **Upload file**. Choose a recording with many distinct moments, set the target to **100**, and keep the tab open during transfer. Results shows how many original picks finished. A short or repetitive recording can yield fewer than the target.
 
-### Clip duration
+### Manual acceptance checks
+
+| Feature | Action | What to check |
+|---|---|---|
+| Duration | Upload a varied recording. Repeat with Auto, Target 10 s, Exact 5 s, and Range 4–8 s. | In Results, inspect measured lengths. Exact should be within 0.05 s. Target allows 20% variation and Range respects its configured interval, with up to 0.25 s of container timing tolerance. |
+| Export presets | Use a moving subject. Try all five aspect ratios, Fit, Center crop and Follow subject. Include an HD export and a UHD copy. | Play the files. Fit shows the full image, Center crop fills the frame, and Follow subject follows clear motion or falls back on ambiguous scenes. UHD doubles each HD dimension for the same ratio. |
+| Audio and captions | Test a silent video and a spoken recording. For transcription first complete the whisper.cpp setup above. Attach a short soundtrack to a spoken clip. | The silent original plays without speech captions. Check subtitle timing against speech, inspect SRT/VTT, and listen for music looping and dropping under the voice. |
+| Revisions and feedback | In Details trim a ready pick, change crop or captions and save a copy. Rate the original and export feedback. | Both versions play. Original count stays the same. The feedback JSONL contains the rating and your training permission. |
+| Selection and scale | Run the same source with General highlights and the film-trailer model. Try each clip target. For 100, use a long recording with many distinct events. | Inspect the selection and original count. Download an early ready clip while later ones render. Compare the final ZIP and Results. Fewer picks are valid when there are too few distinct moments. |
+| Recovery | On a long run, restart the foreground app after several clips finish. On a separate run choose Cancel. If a clip reports an export failure, correct the cause and select Retry clip. | Reopen My runs in the same browser. Completed clips should still play, unfinished work should resume after restart, and cancellation should preserve ready downloads. |
+| Input handling | Try a finished public recording link, an unavailable link, a non-video upload and a static video. | The supported public recording imports if available from your network. Invalid inputs show an error. Low-signal footage can finish with no matches. |
+| History and theme | Change Theme, refresh, and open a second tab. Then open the site in a private browser window. | The same browser profile retains the theme and history. The private session starts with its own run history. |
+
+For a repeatable maximum-batch check in PowerShell, set `$env:CLIPFARM_TEST_LARGE_BATCH='1'` and run `.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_workflow.py -k two_hour -v`. Allow time and disk space for a two-hour upload and 100 exports. The test checks the downloaded files by SHA-256.
+
+### Duration tolerances
 
 Choose **Auto** for natural highlights, or choose a preset or custom length between one second and five minutes. **Target** permits a 20% deviation to reach a timed sentence ending or fit the source. **Exact** selects the requested interval and verifies the rendered file within 50 milliseconds, allowing for the 30 fps output and container timing. **Range** keeps source intervals between the specified minimum and maximum. Target and Range share the existing 250 ms container verification tolerance. All bounds are stored as integer milliseconds.
 

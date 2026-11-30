@@ -39,6 +39,9 @@ class RecordingImport(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "test"):
                 imports.save_url("youtu.be/jNQXAC9IVRw#fragment", "owner")
             self.assertEqual(fetch.call_args.args[0], "https://youtu.be/jNQXAC9IVRw")
+            with self.assertRaisesRegex(ValueError, "test"):
+                imports.save_url("https://www.youtube.com/watch?v=ZA-tUyM_y7s&list=example", "owner")
+            self.assertEqual(fetch.call_args.args[0], "https://www.youtube.com/watch?v=ZA-tUyM_y7s")
         self.assertFalse(list(self.root.glob(".recording-*")))
 
     def test_public_only_network_and_pinned_tls(self):

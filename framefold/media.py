@@ -8,6 +8,7 @@ import re
 import statistics
 import subprocess
 import tempfile
+import uuid
 from pathlib import Path
 
 from .config import setting
@@ -328,7 +329,7 @@ def render(source, metadata, clip, directory, speech):
     start, end = clip["start_ms"], clip["end_ms"]
     duration = (end-start) / 1000
     destination = directory / (clip["id"] + ".mp4")
-    staging = destination.with_suffix(".tmp.mp4")
+    staging = destination.with_suffix(f".{uuid.uuid4().hex}.tmp.mp4")
     cues = [(max(start, s["start"])-start, min(end, s["end"])-start, s["text"])
             for s in speech if s["start"] < end and s["end"] > start] if options["captions"] else []
     for suffix, separator in (("srt", ","), ("vtt", ".")):
