@@ -414,7 +414,8 @@ function runView(job) {
   const selectedModel = filmSelection
     ? (job.selector.startsWith("rules-") ? " · General fallback" : " · Film-trailer model")
     : "";
-  main.querySelector("#run-caption").textContent = caption + selectedModel;
+  main.querySelector("#run-caption").textContent = caption + (job.selector === "minilm-transcript-1"
+    ? " · Transcript highlights" : selectedModel);
   sync(main.querySelector("#run-actions"), `${active ? '<button type="button" id="cancel">Cancel run</button>' : '<a class="button" href="#/">New run</a>'}
     ${ready ? `<a class="button primary" href="/api/jobs/${job.id}/download">↓ Download all</a>` : ""}`);
   const progress = main.querySelector("#run-progress");
@@ -438,7 +439,9 @@ function runView(job) {
     partial: "Verified clips are available. Retry a failed clip from its card.",
     failed: job.error || "The worker could not export these clips. Retry any failed clip below.",
     cancelled: "Generation stopped. Previously verified clips remain available.",
-    no_matches: "No strong clips found. Try footage with distinct actions or complete spoken moments.",
+    no_matches: job.selector === "minilm-transcript-1"
+      ? "No complete spoken passage matched this duration. Try Auto or a wider range."
+      : "No strong clips found. Try footage with distinct actions or complete spoken moments.",
   }[job.state] || (active && !job.online ? "Waiting for the worker. This run resumes when the worker restarts." : "");
   status.hidden = !message && !job.notice;
   sync(status, `${message ? `<p>${escapeHTML(message)}</p>` : ""}${job.notice ? `<p class="muted">${escapeHTML(job.notice)}</p>` : ""}`);

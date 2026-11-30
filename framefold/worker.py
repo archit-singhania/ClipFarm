@@ -6,7 +6,7 @@ import shutil
 import sqlite3
 import time
 
-from . import analysis, media
+from . import analysis, media, transcript
 from .storage import ROOT, db, encode, execute, identifier, init, query
 
 ACTIVE = ("queued", "running")
@@ -73,7 +73,16 @@ def process(job):
         if cancelled(job):
             return
         if job["stage"] < 3:
-            if indexed:
+            semantic = None
+            if settings.get("selector", "auto") == "auto" and not media.setting("RANKER"):
+                speech = analysis.cues(path, 0, info["duration_ms"]) if indexed else result["speech"]
+                try:
+                    semantic = transcript.select(speech, info["duration_ms"], settings["count"], settings.get("duration"), ROOT)
+                except (ImportError, RuntimeError) as exc:
+                    raise ValueError("The local transcript model could not run. Check its installation and start a new run.") from exc
+            if semantic is not None:
+                picks, selector = semantic, transcript.VERSION
+            elif indexed:
                 picks, selector = analysis.picks(path, settings["count"]), result["selector"]
             else:
                 picks, selector = media.select(result, info["duration_ms"], settings["count"], settings.get("selector"))

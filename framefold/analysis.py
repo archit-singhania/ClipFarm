@@ -122,6 +122,18 @@ def cues(directory, start, end):
 def candidate_features(path, duration, match=None):
     """Read training candidates from current jobs and original flat JSON checkpoints."""
     analysis = json.loads(path.read_text())
+    if match and match[2].startswith("Complete spoken passage selected"):
+        start, end, reason = match
+        origin, signals = 0, analysis
+        if analysis.get("format") == FORMAT:
+            with reader(path.parent) as db:
+                size = db.execute("SELECT window_ms FROM config").fetchone()[0]
+                origin = start // size * size
+                blocks = db.execute("SELECT start,signals FROM windows WHERE start>=? AND start<? ORDER BY start",
+                                    (origin, end))
+                signals = media.combine((at-origin, json.loads(zlib.decompress(blob))) for at, blob in blocks)
+        yield start, end, reason, features(signals, (start-origin, end-origin, 12, reason))
+        return
     if analysis.get("format") == FORMAT:
         with reader(path.parent) as db:
             sql = "SELECT start,end,reason,features FROM candidates"

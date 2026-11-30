@@ -53,6 +53,18 @@ curl -fL https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.en.
 
 Under **Export settings → Highlight selection**, General highlights is the default. The experimental film-trailer model uses a small local LightGBM ranker trained on matches between openly licensed films and their official trailers. The server records the selected model for each run. For the training evidence and limitations see the [model workflow](ml/README.md).
 
+For English spoken footage, General highlights can use the free local MiniLM sentence encoder. It ranks complete passages against the full transcript and skips overlapping or semantically repetitive picks. Auto or Target gives the editor room to finish a thought. Exact keeps the requested length and can return fewer picks if the extra time would cross another sentence. Without a timed transcript or installed sentence model, General highlights uses the existing signal-based selector. The Results header identifies transcript-ranked runs.
+
+For a fresh install, enable Whisper above, install the Python requirements, then download these two files once. In PowerShell use:
+
+```powershell
+$dir = 'data/models/all-MiniLM-L6-v2'
+$base = 'https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41'
+New-Item -ItemType Directory -Force $dir | Out-Null
+curl.exe -fL "$base/tokenizer.json" -o "$dir/tokenizer.json"
+curl.exe -fL "$base/onnx/model_quint8_avx2.onnx" -o "$dir/model.onnx"
+```
+
 An original pick has an optional **Rate this pick** form in Details. Record a 0–3 judgment, genre and training permission, then export that run's JSONL locally. For blinded review of all proposed windows, use the review tool under `ml/`. When combining exports, group alternate edits of the same source together before evaluating the model.
 
 The renderer uses FFmpeg's libass subtitles filter where available, with a Pillow overlay fallback. `CLIPFARM_CAPTION_FONT` can specify a local font with the required glyph coverage. Captions are burned where detected and included as SRT and VTT. There is no paid API dependency. Decoding and encoding use the host's CPU, disk and electricity.
