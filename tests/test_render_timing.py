@@ -28,7 +28,7 @@ class RenderTiming(unittest.TestCase):
             artifact = media.render(source, media.probe(source), clip, run, cues)
             self.assertEqual(artifact["duration_ms"], 3000)
             self.assertEqual(artifact["caption_bounds_ms"], [1500, 2500])
-            self.assertEqual(artifact["framing_applied"], "fit")
+            self.assertEqual(artifact["framing_applied"], "crop")
             self.assertTrue(artifact["soundtrack"] and artifact["audio"])
             self.assertIn("00:00:01,500 --> 00:00:02,500", (run / "late.srt").read_text())
             self.assertNotIn("Early", (run / "late.vtt").read_text())

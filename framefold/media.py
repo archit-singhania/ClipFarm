@@ -91,6 +91,27 @@ def ffmpeg(source, *args, seek=None, input_duration=None, decoder_threads=2, **k
                     "-threads", str(decoder_threads), "-filter_threads", "2", *INPUT, *seek_args, "-i", str(source), *args], **kwargs)
 
 
+def transcribe_interval(source, directory, model, start, span):
+    wav = directory / "speech.wav"
+    prefix = directory / "speech"
+    try:
+        ffmpeg(source, "-map", "0:a:0", "-vn", "-t", str(span/1000), "-ac", "1", "-af",
+               "aresample=16000:async=1:first_pts=0", str(wav), seek=start/1000, input_duration=span/1000, timeout=900)
+        local_cli = directory.parent / "tools" / "whisper" / "Release" / "whisper-cli.exe"
+        cli = setting("WHISPER_CLI", str(local_cli) if local_cli.is_file() else "whisper-cli")
+        command([cli, "-m", str(model), "-f", str(wav), "-oj", "-of", str(prefix),
+                 "-l", "auto", "-ng", "-ml", "32", "-sow"], timeout=3600)
+        output = json.loads(prefix.with_suffix(".json").read_text(encoding="utf-8"))
+        speech = [{"start": max(0, s["offsets"]["from"]), "end": min(span, s["offsets"]["to"]),
+                   "text": s["text"].strip()} for s in output["transcription"]
+                  if max(0, s["offsets"]["from"]) < min(span, s["offsets"]["to"])
+                  and s["text"].strip() and not re.fullmatch(r"\s*[\[(].*[\])]\s*", s["text"])]
+    finally:
+        wav.unlink(missing_ok=True)
+        prefix.with_suffix(".json").unlink(missing_ok=True)
+    return speech
+
+
 def analyze_window(source, metadata, directory, start, end, *, transcribe=True):
     """Decode one source window. Returned speech and signal times are local."""
     previous = min(500, start)
@@ -144,21 +165,7 @@ def analyze_window(source, metadata, directory, start, end, *, transcribe=True):
             cached = directory.parent / "models" / "ggml-tiny.en.bin"
             model = Path(setting("WHISPER_MODEL", cached)).expanduser().resolve()
             if model.is_file():
-                wav = directory / "speech.wav"
-                prefix = directory / "speech"
-                try:
-                    ffmpeg(source, "-map", "0:a:0", "-vn", "-t", str(span/1000), "-ac", "1", "-af",
-                           "aresample=16000:async=1:first_pts=0", str(wav), **bounds, timeout=900)
-                    command(["whisper-cli", "-m", str(model), "-f", str(wav), "-oj", "-of", str(prefix),
-                             "-l", "auto", "-ng"], timeout=3600)
-                    output = json.loads(prefix.with_suffix(".json").read_text())
-                    speech = [{"start": max(0, s["offsets"]["from"]), "end": min(span, s["offsets"]["to"]),
-                               "text": s["text"].strip()} for s in output["transcription"]
-                              if max(0, s["offsets"]["from"]) < min(span, s["offsets"]["to"])
-                              and s["text"].strip() and not re.fullmatch(r"\s*[\[(].*[\])]\s*", s["text"])]
-                finally:
-                    wav.unlink(missing_ok=True)
-                    prefix.with_suffix(".json").unlink(missing_ok=True)
+                speech = transcribe_interval(source, directory, model, start, span)
             else:
                 notice = "Audio is present. Set up a local speech model and start a new run to generate captions."
     return {"motion": motion, "motion_cues": motion_cues, "energy": energy, "speech": speech, "notice": notice, "fingerprints": fingerprints}
@@ -297,7 +304,7 @@ def frame_filters(source, metadata, start, duration, width, height, framing, tem
         tracked = tracking_filter(frames, metadata["width"], metadata["height"], width, height, temporary)
         if tracked:
             return "track", tracked
-        framing = "fit"
+        framing = "crop" if width * 16 == height * 9 else "fit"
     direction = "increase" if framing == "crop" else "decrease"
     filters = f"scale={width}:{height}:force_original_aspect_ratio={direction}:force_divisible_by=2"
     filters += f",crop={width}:{height}" if framing == "crop" else f",pad={width}:{height}:(ow-iw)/2:(oh-ih)/2"
@@ -330,6 +337,11 @@ def render(source, metadata, clip, directory, speech):
         width, height = width * 2, height * 2
     start, end = clip["start_ms"], clip["end_ms"]
     duration = (end-start) / 1000
+    if options["captions"] and metadata["audio"] and not any(s["start"] < end and s["end"] > start for s in speech):
+        model = Path(setting("WHISPER_MODEL", directory.parent / "models" / "ggml-tiny.en.bin")).expanduser()
+        if model.is_file():
+            local = transcribe_interval(source, directory, model, start, end-start)
+            speech = [cue | {"start": start + cue["start"], "end": start + cue["end"]} for cue in local]
     destination = directory / (clip["id"] + ".mp4")
     staging = destination.with_suffix(f".{uuid.uuid4().hex}.tmp.mp4")
     cues = [(max(start, s["start"])-start, min(end, s["end"])-start, s["text"])
@@ -338,7 +350,7 @@ def render(source, metadata, clip, directory, speech):
         if cues:
             body = "\n".join(f"{i}\n{timestamp(a, separator)} --> {timestamp(b, separator)}\n{t}\n"
                              for i, (a, b, t) in enumerate(cues, 1))
-            destination.with_suffix("." + suffix).write_text(("WEBVTT\n\n" if suffix == "vtt" else "") + body)
+            destination.with_suffix("." + suffix).write_text(("WEBVTT\n\n" if suffix == "vtt" else "") + body, encoding="utf-8")
         else:
             destination.with_suffix("." + suffix).unlink(missing_ok=True)
     music_id = options.get("music_id")
@@ -354,7 +366,7 @@ def render(source, metadata, clip, directory, speech):
             if cues:
                 if has_subtitles_filter(FFMPEG):
                     srt = destination.with_suffix(".srt").name
-                    video += f",subtitles={srt}:force_style='Alignment=2,MarginV=36,FontSize=18,Outline=2'"
+                    video += f",subtitles={srt}:force_style='FontName=Arial,Bold=-1,Alignment=2,MarginV=36,FontSize=13,PrimaryColour=&H00FFFFFF,OutlineColour=&H00141010,Outline=1.4,Shadow=0.7'"
                 else:
                     extra_inputs.extend(overlay_inputs(cues, temporary, width, height, duration))
                     graph.append(video + "[base]")

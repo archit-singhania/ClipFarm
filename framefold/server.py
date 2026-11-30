@@ -36,6 +36,8 @@ def settings(values):
             or options["framing"] not in ("fit", "crop", "track") or type(options["count"]) is not int
             or not 1 <= options["count"] <= 100 or type(options["captions"]) is not bool):
         raise ValueError("Select valid export settings.")
+    if options["ratio"] == "9:16" and "framing" not in values:
+        options["framing"] = "track"
     selector = values.get("selector", "auto")
     if selector not in ("auto", "editorial"):
         raise ValueError("Select an available highlight model.")
