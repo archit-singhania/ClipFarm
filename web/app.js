@@ -167,6 +167,28 @@ function uploadVideo(file) {
     upload.send(file);
   });
 }
+async function importLink(url) {
+  const transfer = uid().replaceAll("-", "");
+  let active = true;
+  let timer;
+  async function refresh() {
+    try {
+      const { message } = await api(`transfers/${transfer}`);
+      if (active && message && message !== draft.importLabel) importLabel(message);
+    } catch {
+      // The source request reports any terminal connection error.
+    } finally {
+      if (active) timer = setTimeout(refresh, 1500);
+    }
+  }
+  timer = setTimeout(refresh, 1000);
+  try {
+    return await post("sources", { url, transfer });
+  } finally {
+    active = false;
+    clearTimeout(timer);
+  }
+}
 async function soundtrack(file) {
   const uploaded = await api("music", { method: "POST", body: file, headers: {
     "Content-Type": "application/octet-stream", "X-File-Name": encodeURIComponent(file.name),
@@ -305,14 +327,16 @@ function generator() {
     const options = formSettings(form);
     importLabel(draft.mode === "link" ? "Finding and downloading video…" : "Uploading video…");
     try {
-      let source;
-      if (draft.mode === "link") {
+      const input = draft.mode === "link" ? draft.url.trim() : draft.file;
+      let source = draft.imported?.input === input ? draft.imported.source : null;
+      if (!source && draft.mode === "link") {
         const value = draft.url.trim();
         const url = /^[a-z][a-z\d+.-]*:/i.test(value) ? value : "https://" + value.replace(/^\/\//, "");
-        source = await post("sources", { url });
-      } else {
+        source = await importLink(url);
+      } else if (!source) {
         source = await uploadVideo(draft.file);
       }
+      draft.imported = {input, source};
       if (music) {
         importLabel("Importing music…");
         options.music_id = draft.musicId || await soundtrack(music);
@@ -321,7 +345,7 @@ function generator() {
       importLabel("Creating run…");
       const job = await post("jobs", { source: source.id, key, settings: options });
       if (draft.preview) URL.revokeObjectURL(draft.preview);
-      Object.assign(draft, { url: "", file: null, preview: "", key: null, music: null, musicId: null });
+      Object.assign(draft, { url: "", file: null, preview: "", key: null, music: null, musicId: null, imported: null });
       location.hash = runPath(job.id);
     } catch (err) {
       draft.importError = err.message;
@@ -401,8 +425,11 @@ function runView(job) {
       : '<div class="preview-placeholder">Preparing source preview…</div>' );
     sync(progress.querySelector("ol"), stages.map(([name, text], index) => {
       const stage = index + 1;
+      const detail = stage === 2 && job.stage === 2 && Number.isFinite(job.analyzed_ms)
+        ? `${sourceDuration(job.analyzed_ms)} of ${sourceDuration(job.metadata.duration_ms)} analyzed`
+        : text;
       return `<li${job.stage === stage ? ' aria-current="step"' : ""}><span class="step" aria-hidden="true">${job.stage > stage ? "✓" : stage}</span>
-        <div><strong>${name}</strong><p>${job.stage > stage ? "Complete" : text}</p></div></li>`;
+        <div><strong>${name}</strong><p>${job.stage > stage ? "Complete" : detail}</p></div></li>`;
     }).join(""));
   }
   const status = main.querySelector("#run-status");

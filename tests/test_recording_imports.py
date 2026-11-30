@@ -3,6 +3,8 @@ import socket
 import subprocess
 import tempfile
 import unittest
+from concurrent.futures import Future, ThreadPoolExecutor
+from threading import Event
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -43,6 +45,30 @@ class RecordingImport(unittest.TestCase):
                 imports.save_url("https://www.youtube.com/watch?v=ZA-tUyM_y7s&list=example", "owner")
             self.assertEqual(fetch.call_args.args[0], "https://www.youtube.com/watch?v=ZA-tUyM_y7s")
         self.assertFalse(list(self.root.glob(".recording-*")))
+
+    def test_concurrent_link_requests_share_transfer_within_owner(self):
+        downloading, joined = Event(), Event()
+
+        class ObservedFuture(Future):
+            def result(self, timeout=None):
+                joined.set()
+                return super().result(timeout)
+
+        def fetch(url, owner):
+            if owner == "first":
+                downloading.set()
+                self.assertTrue(joined.wait(5))
+            return {"id": owner}
+
+        url = "https://example.com/movie.mp4"
+        with patch.object(imports, "Future", ObservedFuture), patch.object(imports, "import_link", side_effect=fetch) as transfer:
+            with ThreadPoolExecutor(2) as pool:
+                a = pool.submit(imports.save_url, url, "first")
+                self.assertTrue(downloading.wait(5))
+                self.assertEqual(imports.save_url(url, "second"), {"id": "second"})
+                b = pool.submit(imports.save_url, url, "first")
+                self.assertEqual(a.result(), b.result())
+            self.assertEqual(transfer.call_count, 2)
 
     def test_public_only_network_and_pinned_tls(self):
         for url in ("file:///etc/hosts", "https://example.org:99", "https://user@host/media",

@@ -6,6 +6,9 @@ import http.client
 import re
 import shutil
 import tempfile
+from concurrent.futures import Future
+from contextvars import ContextVar
+from threading import Lock
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urljoin, unquote
 
@@ -16,6 +19,9 @@ from .storage import ROOT, db, encode, identifier
 RESERVE = 512 * 1024**2
 BLOCK = 1024**2
 FORMATS = {"mov", "mp4", "matroska", "webm", "avi", "mpeg", "mpegts", "flv", "ogg"}
+_active_links = {}
+_links_lock = Lock()
+report_progress = ContextVar("import_progress", default=lambda message: None)
 
 
 def public_url(url):
@@ -69,7 +75,28 @@ def save_url(url, owner):
         video_id = parsed.path[1:] if parsed.hostname == "youtu.be" else params.get("v", [""])[0]
         if (parsed.path == "/watch" or parsed.hostname == "youtu.be") and "list" in params and re.fullmatch(r"[\w-]{11}", video_id, re.ASCII):
             url = "https://www.youtube.com/watch?" + urlencode({"v": video_id})
-    if Path(parsed.path).suffix.lower() in {".mp4", ".mov", ".mkv", ".webm", ".avi", ".mpeg", ".mpg", ".flv", ".ts", ".ogv", ".m4v"}:
+    key = (owner, url)
+    with _links_lock:
+        pending = _active_links.get(key)
+        if pending is None:
+            transfer = _active_links[key] = Future()
+    if pending is not None:
+        report_progress.get()("Waiting for the recording download already in progress…")
+        return pending.result()
+    try:
+        result = import_link(url, owner)
+        transfer.set_result(result)
+        return result
+    except BaseException as exc:
+        transfer.set_exception(exc)
+        raise
+    finally:
+        with _links_lock:
+            del _active_links[key]
+
+
+def import_link(url, owner):
+    if Path(https_url(url).path).suffix.lower() in {".mp4", ".mov", ".mkv", ".webm", ".avi", ".mpeg", ".mpg", ".flv", ".ts", ".ogv", ".m4v"}:
         with contextlib.closing(public_url(url)) as responses:
             stream, length, name = next(responses)
             return save(stream, length, name, "link", owner)
@@ -79,6 +106,7 @@ def save_url(url, owner):
         raise ValueError("The recording importer needs its dependencies. Install requirements.txt and restart ClipFarm.") from exc
     with tempfile.TemporaryDirectory(prefix=".recording-", dir=ROOT) as scratch:
         path, name = recording(url, Path(scratch))
+        report_progress.get()("Checking downloaded recording…")
         with path.open("rb") as source:
             digest = hashlib.file_digest(source, "sha256").hexdigest()
         return store_source(path, name, digest, "link", owner)
@@ -132,6 +160,8 @@ def stream_file(stream, length, staging, limit=None):
                 require_space(staging.parent, len(chunk))
                 target.write(chunk)
                 digest.update(chunk)
+                if size // (8 * BLOCK) != (size - len(chunk)) // (8 * BLOCK):
+                    report_progress.get()(f"Downloading recording · {size // BLOCK} MiB")
     except OSError as exc:
         if exc.errno == errno.ENOSPC:
             raise StorageError("The disk filled during transfer. Free storage and retry.") from exc

@@ -4,6 +4,7 @@ from functools import lru_cache
 import hashlib
 import json
 import math
+import os
 import re
 import statistics
 import subprocess
@@ -82,12 +83,12 @@ def probe_music(path):
     return round(duration * 1000)
 
 
-def ffmpeg(source, *args, seek=None, input_duration=None, **kwargs):
+def ffmpeg(source, *args, seek=None, input_duration=None, decoder_threads=2, **kwargs):
     seek_args = ["-ss", str(seek)] if seek is not None else []
     if input_duration is not None:
         seek_args += ["-t", str(input_duration)]
     return command([FFMPEG, "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
-                    "-threads", "2", "-filter_threads", "2", *INPUT, *seek_args, "-i", str(source), *args], **kwargs)
+                    "-threads", str(decoder_threads), "-filter_threads", "2", *INPUT, *seek_args, "-i", str(source), *args], **kwargs)
 
 
 def analyze_window(source, metadata, directory, start, end, *, transcribe=True):
@@ -98,7 +99,8 @@ def analyze_window(source, metadata, directory, start, end, *, transcribe=True):
     frames = ffmpeg(source, "-map", f"0:{metadata['video_index']}", "-an", "-vf",
                     "fps=2:start_time=0,scale=32:24,format=gray", "-t", str((span+previous)/1000),
                     "-f", "rawvideo", "-",
-                    seek=(start-previous)/1000, input_duration=(span+previous)/1000, timeout=900)
+                    seek=(start-previous)/1000, input_duration=(span+previous)/1000,
+                    decoder_threads=min(8, os.cpu_count() or 2), timeout=900)
     size = 32 * 24
     fingerprints = []
     motion = [0.0]
@@ -135,7 +137,7 @@ def analyze_window(source, metadata, directory, start, end, *, transcribe=True):
         samples = ffmpeg(source, "-map", "0:a:0", "-vn", "-t", str(span/1000), "-ac", "1", "-af",
                          "aresample=2000:async=1:first_pts=0", "-f", "s16le", "-", **bounds, timeout=900)
         pcm = array.array("h", samples)
-        energy = [math.sqrt(statistics.mean(value * value for value in pcm[i:i+1000]))
+        energy = [math.sqrt(sum(value * value for value in pcm[i:i+1000]) / min(1000, len(pcm)-i))
                   for i in range(0, len(pcm), 1000)]
         energy = energy[:bins] + [0.0] * max(0, bins-len(energy))
         if transcribe and max(energy, default=0) > 160:

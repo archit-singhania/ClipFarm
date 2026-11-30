@@ -10,19 +10,22 @@ import signal
 import subprocess
 import sys
 import tempfile
+from threading import Lock
 import zipfile
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from . import feedback, imports, media, worker
+from . import analysis, feedback, imports, media, worker
 from .storage import ROOT, db, encode, execute, identifier, init, query
 from .upstream import format_seconds
 
 WEB = Path(__file__).resolve().parents[1] / "web"
 TOKEN = re.compile(r"[a-f0-9]{32}\Z")
 DEFAULTS = {"ratio": "9:16", "quality": "HD", "count": 3, "framing": "fit", "captions": True}
+import_status = {}
+status_lock = Lock()
 
 
 def settings(values):
@@ -177,7 +180,24 @@ class Handler(BaseHTTPRequestHandler):
             url = data.get("url", "")
             if not isinstance(url, str) or not url.strip() or len(url) > 16384:
                 raise ValueError("Paste a public video or recording link.")
-            result = imports.save_url(url.strip(), self.owner)
+            token = data.get("transfer")
+            if token is None:
+                result = imports.save_url(url.strip(), self.owner)
+            else:
+                if not isinstance(token, str) or not TOKEN.fullmatch(token):
+                    raise ValueError("Invalid transfer identifier.")
+                key = self.owner, token
+                def update(message):
+                    with status_lock:
+                        import_status[key] = message
+                update("Finding recording…")
+                context = imports.report_progress.set(update)
+                try:
+                    result = imports.save_url(url.strip(), self.owner)
+                finally:
+                    imports.report_progress.reset(context)
+                    with status_lock:
+                        import_status.pop(key, None)
         else:
             size = int(self.headers.get("Content-Length", "0"))
             name = Path(unquote(self.headers.get("X-File-Name", "Uploaded video"))).name
@@ -251,6 +271,9 @@ class Handler(BaseHTTPRequestHandler):
                     job[key] = json.loads(job[key])
                 job.pop("owner")
                 job.pop("request_key")
+                duration = job["metadata"]["duration_ms"]
+                if job["stage"] == 2 and duration > media.WINDOW_MS:
+                    job["analyzed_ms"] = analysis.analyzed_ms(ROOT / uid, duration)
                 return self.reply({**job, "clips": clips, "online": worker.online(), "notice": worker.ready_notice(job)})
         if self.command == "POST" and action == "cancel":
             execute("""UPDATE jobs SET cancelled=1,state='cancelled' WHERE id=?
@@ -335,6 +358,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def api(self, parts):
         if self.command == "GET":
+            if len(parts) == 2 and parts[0] == "transfers":
+                with status_lock:
+                    message = import_status.get((self.owner, parts[1]))
+                return self.reply({"message": message})
             if parts == ["health"]:
                 return self.reply({"online": worker.online(), "version": media.VERSION})
             if parts == ["jobs"]:

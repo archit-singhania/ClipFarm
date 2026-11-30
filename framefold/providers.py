@@ -12,7 +12,7 @@ from yt_dlp.networking._urllib import RedirectHandler, UrllibRH, UrllibResponseA
 from yt_dlp.networking.exceptions import RequestError
 from yt_dlp.utils import DownloadError, determine_protocol
 
-from .imports import BLOCK, RESERVE, StorageError, require_space
+from .imports import BLOCK, RESERVE, StorageError, report_progress, require_space
 from .media import FFMPEG, INPUT, command
 from .public_network import PublicHTTPSConnection, https_url
 
@@ -193,9 +193,19 @@ def download_track(client, track, path):
               "hls_media_playlist_data", "extra_param_to_segment_url", "extra_param_to_key_url",
               "hls_aes", "format_index")
     info = {key: track[key] for key in fields if key in track}
+    # YouTube supplies a byte range size for direct tracks to avoid throttling.
+    chunk = (track.get("downloader_options") or {}).get("http_chunk_size")
+    if protocol == "https" and type(chunk) is int and 0 < chunk <= 16 * 1024**2:
+        info["downloader_options"] = {"http_chunk_size": chunk}
     info["protocol"] = protocol
     fd = downloader(client, client.params)
-    fd.add_progress_hook(lambda _: require_space(path.parent))
+    report = report_progress.get()
+    def progress(status):
+        require_space(path.parent)
+        size = status.get("downloaded_bytes") or 0
+        kind = "audio" if track.get("vcodec") == "none" else "video"
+        report(f"Downloading {kind} · {size // BLOCK} MiB")
+    fd.add_progress_hook(progress)
     if not fd.download(str(path), info)[0] or not path.is_file() or path.stat().st_size == 0:
         raise ValueError("The provider transfer ended early. Retry or upload the recording.")
 
@@ -235,6 +245,7 @@ def recording(url, directory):
         "quiet": True, "no_warnings": True, "noprogress": True, "logger": QuietLogger(),
         "noplaylist": True, "cachedir": False, "proxy": "", "socket_timeout": 30,
         "external_downloader": "native", "hls_prefer_native": True, "skip_unavailable_fragments": False,
+        "concurrent_fragment_downloads": 4,
         "retries": 2, "fragment_retries": 2, "extractor_retries": 1, "buffersize": 65536,
         "noresizebuffer": True, "updatetime": False,
     }
@@ -264,6 +275,7 @@ def recording(url, directory):
     # network protocols before opening either. Stream-copy preserves quality.
     require_space(directory, sum(p.stat().st_size for p in paths))
     merged = directory / "recording.mkv"
+    report_progress.get()("Combining video and audio…")
     inputs = []
     for path in paths:
         inputs.extend([*INPUT, "-format_whitelist", "mov,matroska,webm,mpegts,aac,ogg,mp3", "-i", str(path)])

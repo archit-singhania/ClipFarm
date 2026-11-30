@@ -18,6 +18,18 @@ def reader(directory):
     return closing(sqlite3.connect(index_path(directory).resolve().as_uri() + "?mode=ro", uri=True))
 
 
+def analyzed_ms(directory, duration):
+    if not index_path(directory).is_file():
+        return 0
+    try:
+        with reader(directory) as db:
+            size, count = db.execute("SELECT window_ms, (SELECT count(*) FROM windows) FROM config").fetchone() or (0, 0)
+        return min(duration, size * count)
+    except sqlite3.OperationalError:
+        # The worker may still be initializing the checkpoint tables.
+        return 0
+
+
 def save_window(db, source, metadata, directory, start, end):
     signals = media.analyze_window(source, metadata, directory, start, end)
     blob = zlib.compress(json.dumps(signals, separators=(",", ":")).encode(), 1)
