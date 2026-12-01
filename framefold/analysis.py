@@ -36,9 +36,9 @@ def save_window(db, source, metadata, directory, start, end):
     with db:
         db.execute("INSERT INTO windows(start,signals,notice) VALUES (?,?,?)",
                    (start, blob, signals["notice"]))
-        db.executemany("INSERT INTO speech VALUES(?,?,?)", (
-            (start+cue["start"], start+cue["end"], cue["text"]) for cue in signals["speech"]
-        ))
+        rows = [media.offset_cue(cue, start) for cue in signals["speech"]]
+        db.executemany("INSERT INTO speech(start,end,text,words) VALUES(?,?,?,?)",
+                       ((cue["start"],cue["end"],cue["text"],json.dumps(cue["words"])) for cue in rows))
 
 
 def score_window(db, start, size, duration, selector, preference=None):
@@ -78,10 +78,12 @@ def build(source, metadata, directory, selector, is_cancelled, preference=None):
                 PRIMARY KEY(start, end, reason)
             );
             CREATE INDEX IF NOT EXISTS ranked ON candidates(score DESC, start, end, reason);
-            CREATE TABLE IF NOT EXISTS speech (start INTEGER, end INTEGER, text TEXT);
+            CREATE TABLE IF NOT EXISTS speech (start INTEGER, end INTEGER, text TEXT, words TEXT);
             CREATE INDEX IF NOT EXISTS speech_start ON speech(start);
         """)
         with db:
+            if "words" not in {column[1] for column in db.execute("PRAGMA table_info(speech)")}:
+                db.execute("ALTER TABLE speech ADD COLUMN words TEXT")
             db.execute("INSERT INTO config SELECT ? WHERE NOT EXISTS (SELECT 1 FROM config)", (media.WINDOW_MS,))
         size = db.execute("SELECT window_ms FROM config").fetchone()[0]
         for start in range(0, duration, size):
@@ -114,9 +116,29 @@ def picks(directory, count):
 def cues(directory, start, end):
     with reader(directory) as db:
         size = db.execute("SELECT window_ms FROM config").fetchone()[0]
-        rows = db.execute("SELECT start,end,text FROM speech WHERE start>=? AND start<? AND end>? ORDER BY start",
+        words = "words" if "words" in {column[1] for column in db.execute("PRAGMA table_info(speech)")} else "NULL"
+        rows = db.execute(f"SELECT start,end,text,{words} FROM speech WHERE start>=? AND start<? AND end>? ORDER BY start",
                           (max(0, start-size), end, start))
-        return [{"start": a, "end": b, "text": text} for a, b, text in rows]
+        return [{"start": a, "end": b, "text": text, **({"words": json.loads(tokens)} if tokens else {})}
+                for a, b, text, tokens in rows]
+
+
+def interval_evidence(directory, candidates):
+    with reader(directory) as db:
+        size = db.execute("SELECT window_ms FROM config").fetchone()[0]
+        windows = {}
+        for candidate in candidates:
+            start, end = candidate["start_ms"], candidate["end_ms"]
+            motion, energy = [], []
+            for origin in range(start//size*size, end, size):
+                if origin not in windows:
+                    row = db.execute("SELECT signals FROM windows WHERE start=?", (origin,)).fetchone()
+                    windows[origin] = json.loads(zlib.decompress(row[0])) if row else {}
+                lo, hi = max(0,start-origin)//500, (end-origin+499)//500
+                motion.extend(windows[origin].get("motion", [])[lo:hi])
+                energy.extend(windows[origin].get("energy", [])[lo:hi])
+            candidate["scene_changes"] = sum(value >= 20 for value in motion)
+            candidate["audio_peak"] = round(max(energy, default=0))
 
 
 def candidate_features(path, duration, match=None):

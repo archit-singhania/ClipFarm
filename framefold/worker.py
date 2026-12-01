@@ -35,6 +35,7 @@ def cancelled(job):
 
 
 def process(job):
+    from . import local_ranker
     job_id = job["id"]
     source = ROOT / (job["source"] + ".source")
     info = json.loads(job["metadata"])
@@ -74,14 +75,35 @@ def process(job):
             return
         if job["stage"] < 3:
             semantic = None
-            if settings.get("selector", "auto") == "auto" and not media.setting("RANKER"):
+            ratings = {}
+            def score_passages(candidates):
+                checkpoint = path / (local_ranker.VERSION + ".json")
+                if checkpoint.is_file():
+                    ratings.update({int(key): value for key, value in json.loads(checkpoint.read_text()).items()})
+                else:
+                    if indexed:
+                        analysis.interval_evidence(path, candidates)
+                    else:
+                        for candidate in candidates:
+                            lo, hi = candidate["start_ms"]//500, (candidate["end_ms"]+499)//500
+                            candidate["scene_changes"] = sum(value >= 20 for value in result["motion"][lo:hi])
+                            candidate["audio_peak"] = round(max(result["energy"][lo:hi], default=0))
+                    ratings.update(local_ranker.scores(candidates, ROOT))
+                    if ratings:
+                        pending = checkpoint.with_suffix(".tmp")
+                        pending.write_text(encode(ratings), encoding="utf-8")
+                        pending.replace(checkpoint)
+                return ratings
+
+            if settings.get("selector", "auto") in ("auto", "local") and not media.setting("RANKER"):
                 speech = analysis.cues(path, 0, info["duration_ms"]) if indexed else result["speech"]
                 try:
-                    semantic = transcript.select(speech, info["duration_ms"], settings["count"], settings.get("duration"), ROOT)
+                    semantic = transcript.select(speech, info["duration_ms"], settings["count"], settings.get("duration"), ROOT,
+                                                 editorial=score_passages if settings.get("selector") == "local" else None)
                 except (ImportError, RuntimeError) as exc:
-                    raise ValueError("The local transcript model could not run. Check its installation and start a new run.") from exc
+                    print(f"Transcript ranking unavailable: {exc}", flush=True)
             if semantic is not None:
-                picks, selector = semantic, transcript.VERSION
+                picks, selector = semantic, local_ranker.VERSION if ratings else transcript.VERSION
             elif indexed:
                 picks, selector = analysis.picks(path, settings["count"]), result["selector"]
             else:

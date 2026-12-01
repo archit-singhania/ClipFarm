@@ -42,7 +42,7 @@ def rank(signals, candidates, selector=None):
     directory = os.environ.get("CLIPFARM_RANKER", os.environ.get("FRAMEFOLD_RANKER"))
     if selector == "editorial":
         directory = "editorial"
-    elif selector == "rules":
+    elif selector in ("rules", "local"):
         directory = None
     elif selector not in (None, "auto"):
         raise ValueError("Choose a supported highlight selector.")
@@ -53,6 +53,8 @@ def rank(signals, candidates, selector=None):
                     if bundled else Path(directory))
             metadata = json.loads((path / "model.json").read_text())
             model = (path / "ranker.txt").read_bytes()
+            if bundled:
+                model = model.replace(b"\r\n", b"\n")
             digest = hashlib.sha256(model).hexdigest()
             if (metadata["feature_version"] != FEATURE_VERSION or tuple(metadata["features"]) != FEATURES
                     or metadata["model_sha256"] != digest):

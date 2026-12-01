@@ -78,7 +78,7 @@ async function main() {
       await page.waitForURL(/#\/runs\/[a-f0-9]{32}$/, {timeout:180000});
       id=page.url().split("/").pop();
       if(mode==="file") {
-        assert.ok(await page.evaluate(()=>window.effects.has("tunnel")));
+        await page.waitForFunction(()=>window.effects.has("tunnel"));
         launch(["-m","framefold.worker"]);
       }
       job=await ready(context.request,base,id);
@@ -91,10 +91,18 @@ async function main() {
       await page.locator("#revision").waitFor();
       assert.ok(await page.evaluate(()=>window.effects.has("reveal-still")));
       await page.locator("#end").fill(String((job.clips[0].start_ms+2000)/1000));
+      await page.getByLabel("Framing",{exact:true}).selectOption("split");
+      await page.getByLabel("Split layout").selectOption("equal");
+      await page.getByText("Caption style",{exact:true}).click();
+      await page.getByLabel("Caption preset").selectOption("contrast");
+      await page.getByLabel("Caption position").selectOption("top");
+      assert.equal(await page.locator(".layout-preview").getAttribute("data-framing"),"split");
       await page.getByRole("button",{name:"Save edited copy"}).click();
       const originalUrl=base+"/#/runs/"+id+"/"+job.clips[0].id;
       await page.waitForURL(url=>url.href!==originalUrl);
       await page.locator("#revision").waitFor({timeout:90000});
+      assert.equal(await page.getByLabel("Framing",{exact:true}).inputValue(),"split");
+      assert.equal(await page.getByLabel("Caption position").inputValue(),"top");
       const download=page.waitForEvent("download");
       await page.getByRole("link",{name:"Download clip"}).click();
       assert.ok((await download).suggestedFilename().endsWith(".mp4"));

@@ -60,14 +60,14 @@ def sentences(cues, duration):
     return rows
 
 
-def select(cues, duration, count, preference, root):
+def select(cues, duration, count, preference, root, editorial=None):
     """None denotes unavailable transcript/model. An empty list denotes no suitable passage."""
     directory = Path(setting("SENTENCE_MODEL", root / "models" / "all-MiniLM-L6-v2"))
     if not cues or not all((directory / f).is_file() for f in ("model.onnx", "tokenizer.json")):
         return None
     rows = sentences(cues, duration)
     if not rows:
-        return []
+        return None
     import numpy as np
 
     vectors = embeddings([row[2] for row in rows], directory)
@@ -79,7 +79,7 @@ def select(cues, duration, count, preference, root):
     for i, (start, _, opening, before, _) in enumerate(rows):
         vector = np.zeros_like(topic)
         words = 0
-        best = None
+        variants = []
         for j in range(i, len(rows)):
             a, end, closing, _, after = rows[j]
             if end-start > high or (j > i and (a-rows[j-1][1] > 3500 or rows[j-1][4] < a)):
@@ -108,17 +108,39 @@ def select(cues, duration, count, preference, root):
                      + .2*float(vectors[i] @ direction) + .25*min(words/35, 1)
                      + .4*bool(EXPLANATION.search(opening)) - .6*bool(TRANSITION.search(opening))
                      - .25*abs(length-target)/max(target, 1) - .25*bool(DEPENDENT.match(opening)))
-            if best is None or score > best[0]:
-                best = (score, start-lead, end+needed-lead, direction.copy())
-        if best:
-            candidates.append(best)
+            variants.append((score, start-lead, end+needed-lead, direction.copy(), i, j))
+        candidates.extend(sorted(variants,key=lambda row:-row[0])[:2 if editorial else 1])
     picks, chosen = [], []
-    for _, start, end, vector in sorted(candidates, key=lambda row: -row[0]):
+    ordered = sorted(candidates, key=lambda row: -row[0])
+    def passage(i, j):
+        text = " ".join(row[2] for row in rows[i:j+1])
+        return text if len(text) <= 360 else text[:170] + " … " + text[-170:]
+
+    shortlist = []
+    for index, (_, start, end, _, i, j) in enumerate(ordered):
+        if sum(left < end and right > start for _, left, right in shortlist) >= 2:
+            continue
+        shortlist.append((index,start,end))
+        if len(shortlist) == 12:
+            break
+    prompt = []
+    for n, (index, start, end) in enumerate(shortlist):
+        i, j = ordered[index][4:6]
+        prompt.append({"id": n, "passage": passage(i, j), "start_ms": start, "end_ms": end,
+                       "before": rows[i-1][2][-75:] if i else "",
+                       "after": rows[j+1][2][:75] if j+1 < len(rows) else ""})
+    raw = editorial(prompt) if editorial and shortlist else {}
+    ratings = {shortlist[n][0]: rating for n, rating in raw.items() if 0 <= n < len(shortlist)}
+    ranked = sorted(enumerate(ordered), key=lambda pair: -(pair[1][0] + .28*ratings.get(pair[0], 2)))
+    for index, (_, start, end, vector, _, _) in ranked:
+        if ratings.get(index) == 0:
+            continue
         if any((start < b and end > a) or float(vector @ other) > .91 for a,b,other in chosen):
             continue
         chosen.append((start,end,vector))
-        picks.append({"start_ms": start, "end_ms": end,
-                      "reason": "Complete spoken passage selected for topic relevance and sentence continuity."})
+        reason = ("Local editorial model ranked this complete passage for standalone meaning."
+                  if index in ratings else "Complete spoken passage selected for topic relevance and sentence continuity.")
+        picks.append({"start_ms": start, "end_ms": end, "reason": reason})
         if len(picks) == count:
             break
     return picks

@@ -76,7 +76,7 @@ async function run() {
       await page.locator("[name=lengthPreset]").selectOption(useMusic ? "10" : "auto");
       if (useMusic) {
         await page.getByLabel("Duration mode").selectOption("exact");
-        await page.locator("summary").click();
+        await page.getByText("Export settings", {exact:true}).click();
         await page.getByLabel("Framing", { exact: true }).selectOption("track");
         await page.locator("#music").setInputFiles(music);
       }

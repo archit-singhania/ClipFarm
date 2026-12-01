@@ -1,6 +1,5 @@
 """FFmpeg analysis and rendering for source-relative millisecond ranges."""
 import array
-from functools import lru_cache
 import hashlib
 import json
 import math
@@ -15,7 +14,8 @@ from pathlib import Path
 from .config import setting
 from .durations import bounds, windows
 
-from .captions import overlay_inputs
+from .captions import caption_style, overlay_inputs
+from . import tracking
 from .ranking import rank
 from .tracking import GRID_H, GRID_W, SAMPLE_FPS, tracking_filter
 from .upstream import METADATA_SCRUB
@@ -99,17 +99,42 @@ def transcribe_interval(source, directory, model, start, span):
                "aresample=16000:async=1:first_pts=0", str(wav), seek=start/1000, input_duration=span/1000, timeout=900)
         local_cli = directory.parent / "tools" / "whisper" / "Release" / "whisper-cli.exe"
         cli = setting("WHISPER_CLI", str(local_cli) if local_cli.is_file() else "whisper-cli")
-        command([cli, "-m", str(model), "-f", str(wav), "-oj", "-of", str(prefix),
+        command([cli, "-m", str(model), "-f", str(wav), "-ojf", "-of", str(prefix),
                  "-l", "auto", "-ng", "-ml", "32", "-sow"], timeout=3600)
         output = json.loads(prefix.with_suffix(".json").read_text(encoding="utf-8"))
         speech = [{"start": max(0, s["offsets"]["from"]), "end": min(span, s["offsets"]["to"]),
-                   "text": s["text"].strip()} for s in output["transcription"]
+                   "text": s["text"].strip(), "words": timed_words(s)} for s in output["transcription"]
                   if max(0, s["offsets"]["from"]) < min(span, s["offsets"]["to"])
                   and s["text"].strip() and not re.fullmatch(r"\s*[\[(].*[\])]\s*", s["text"])]
     finally:
         wav.unlink(missing_ok=True)
         prefix.with_suffix(".json").unlink(missing_ok=True)
     return speech
+
+
+def timed_words(segment):
+    words = []
+    for token in segment.get("tokens", []):
+        text = token.get("text", "")
+        if not text.strip() or text.startswith("[_"):
+            continue
+        offset = token.get("offsets", {})
+        start = offset.get("from", -1)
+        end = offset.get("to", -1)
+        if start < 0 or end <= start:
+            return []
+        if text[0].isspace() or not words:
+            words.append({"start": start, "end": end, "text": text.strip()})
+        else:
+            words[-1]["text"] += text
+            words[-1]["end"] = max(words[-1]["end"], end)
+    return words if " ".join(word["text"] for word in words) == segment["text"].strip() else []
+
+
+def offset_cue(cue, offset):
+    return cue | {"start": cue["start"]+offset, "end": cue["end"]+offset,
+                  "words": [word | {"start": word["start"]+offset, "end": word["end"]+offset}
+                            for word in cue.get("words", [])]}
 
 
 def analyze_window(source, metadata, directory, start, end, *, transcribe=True):
@@ -177,8 +202,7 @@ def combine(windows):
     for offset, signals in windows:
         for key in ("motion", "motion_cues", "energy", "fingerprints"):
             combined[key].extend(signals[key])
-        combined["speech"].extend({**cue, "start": cue["start"]+offset, "end": cue["end"]+offset}
-                                  for cue in signals["speech"])
+        combined["speech"].extend(offset_cue(cue, offset) for cue in signals["speech"])
         combined["notice"] = combined["notice"] or signals["notice"]
     return combined
 
@@ -305,10 +329,107 @@ def frame_filters(source, metadata, start, duration, width, height, framing, tem
         if tracked:
             return "track", tracked
         framing = "crop" if width * 16 == height * 9 else "fit"
+    if framing == "fit":
+        return framing, fit_filter(width, height)
     direction = "increase" if framing == "crop" else "decrease"
     filters = f"scale={width}:{height}:force_original_aspect_ratio={direction}:force_divisible_by=2"
     filters += f",crop={width}:{height}" if framing == "crop" else f",pad={width}:{height}:(ow-iw)/2:(oh-ih)/2"
     return framing, filters
+
+
+def fit_filter(width, height):
+    return (f"scale={width}:{height}:force_original_aspect_ratio=decrease:force_divisible_by=2,"
+            f"pad={width}:{height}:(ow-iw)/2:(oh-ih)/2")
+
+
+def split_filters(input_label, width, height, equal, inset=None):
+    vertical = height >= width
+    extent = height if vertical else width
+    first = round(extent * (.5 if equal else .7) / 2) * 2
+    second = extent - first
+    primary = (width, first) if vertical else (first, height)
+    secondary = (width, second) if vertical else (second, height)
+    if inset:
+        x, y, w, h = inset
+        crop = f"crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},"
+        main = ""
+    else:
+        crop = "crop=iw/2:ih:iw/2:0,"
+        main = "crop=iw/2:ih:0:0,"
+    stack = "vstack" if vertical else "hstack"
+    return [
+        input_label + "split=2[primary][secondary]",
+        f"[primary]{main}{fit_filter(*primary)},setsar=1[main]",
+        f"[secondary]{crop}{fit_filter(*secondary)},setsar=1[second]",
+    ], f"[main][second]{stack},setsar=1,fps=30"
+
+
+def auto_frame(source, metadata, start, duration, width, height, temporary, label, equal):
+    source_width, source_height = metadata["width"], metadata["height"]
+    fit = ([], label + fit_filter(width, height) + ",setsar=1,fps=30", "fit")
+    nearly_matched = abs(source_width/source_height - width/height) < .08
+    detector = tracking.visual_detector() if source_width > source_height else None
+    if nearly_matched and not detector:
+        return fit
+    cache = temporary.parent / f"framing-v1-{start}-{round(duration*1000)}.gray"
+    if cache.is_file():
+        frames = cache.read_bytes()
+    else:
+        frames = ffmpeg(source, "-t", str(duration), "-map", f"0:{metadata['video_index']}", "-an",
+                        "-vf", f"fps={SAMPLE_FPS},scale={GRID_W}:{GRID_H},format=gray",
+                        "-f", "rawvideo", "-", seek=start/1000, timeout=300)
+        pending = temporary / "sample.gray"
+        pending.write_bytes(frames)
+        pending.replace(cache)
+    ranges = tracking.shot_ranges(frames)
+    if not ranges or len(ranges) > 12:
+        return fit
+    graph, applied, outputs = [], [], []
+    if len(ranges) > 1:
+        graph.append(label + f"split={len(ranges)}" + "".join(f"[shot{i}]" for i in range(len(ranges))))
+    size = GRID_W*GRID_H
+    for i, (first, last) in enumerate(ranges):
+        branch = label if len(ranges) == 1 else f"[shot{i}]"
+        end = duration if i == len(ranges)-1 else last/SAMPLE_FPS
+        span = end-first/SAMPLE_FPS
+        inset, faces, multiple_faces = None, [], False
+        if detector and span >= 1.5 and source_width > source_height:
+            sample_rate = min(2, 8/span)
+            pictures = ffmpeg(source, "-t", str(span), "-map", f"0:{metadata['video_index']}", "-an",
+                              "-vf", f"fps={sample_rate},scale=320:180,format=gray", "-frames:v", "8",
+                              "-f", "rawvideo", "-", seek=start/1000+first/SAMPLE_FPS, timeout=45)
+            inset, faces, multiple_faces = tracking.face_context(pictures, detector, 320, 180)
+        if len(ranges)>1:
+            graph.append(f"{branch}trim=start={first/SAMPLE_FPS}:end={end},setpts=PTS-STARTPTS[section{i}]")
+            branch = f"[section{i}]"
+        if inset:
+            parts, video = split_filters(branch, width, height, equal, inset)
+            names = ("primary", "secondary", "main", "second")
+            for tag in names:
+                parts = [part.replace(f"[{tag}]", f"[{tag}{i}]") for part in parts]
+                video = video.replace(f"[{tag}]", f"[{tag}{i}]")
+            graph.extend(parts)
+            applied.append("split")
+        else:
+            sample = frames[first*size:last*size]
+            # Crops need a sustained compact target with limited movement across the frame.
+            path = tracking.crop_path(sample)
+            detailed = tracking.contains_dense_detail(sample)
+            stable = (not nearly_matched and path and max(x for x,_ in path)-min(x for x,_ in path) < .55
+                      and not detailed and not multiple_faces)
+            if stable and faces:
+                stable = abs(statistics.median(x for x,_,_ in faces)-statistics.median(x for x,_ in path)) < .22
+            camera = tracking_filter(sample, source_width, source_height, width, height, temporary,
+                                     script_name=f"camera-{i}.txt") if stable else None
+            video = branch + (camera or fit_filter(width, height)) + ",setsar=1,fps=30"
+            applied.append("track" if camera else "fit")
+        if len(ranges)==1:
+            return graph, video, applied[0]
+        output = f"[framed{i}]"
+        graph.append(video + output)
+        outputs.append(output)
+    return graph, "".join(outputs) + f"concat=n={len(outputs)}:v=1:a=0", (
+        applied[0] if len(set(applied))==1 else "auto")
 
 
 def mix_filters(track_index, duration, source_audio):
@@ -325,11 +446,6 @@ def mix_filters(track_index, duration, source_audio):
     ]
 
 
-@lru_cache(maxsize=1)
-def has_subtitles_filter(binary):
-    return bool(re.search(rb"\bsubtitles\s+V->V", command([binary, "-hide_banner", "-filters"])))
-
-
 def render(source, metadata, clip, directory, speech):
     options = json.loads(clip["options"])
     width, height = PRESETS[options["ratio"]]
@@ -341,7 +457,7 @@ def render(source, metadata, clip, directory, speech):
         model = Path(setting("WHISPER_MODEL", directory.parent / "models" / "ggml-tiny.en.bin")).expanduser()
         if model.is_file():
             local = transcribe_interval(source, directory, model, start, end-start)
-            speech = [cue | {"start": start + cue["start"], "end": start + cue["end"]} for cue in local]
+            speech = [offset_cue(cue, start) for cue in local]
     destination = directory / (clip["id"] + ".mp4")
     staging = destination.with_suffix(f".{uuid.uuid4().hex}.tmp.mp4")
     cues = [(max(start, s["start"])-start, min(end, s["end"])-start, s["text"])
@@ -357,21 +473,46 @@ def render(source, metadata, clip, directory, speech):
     try:
         with tempfile.TemporaryDirectory(dir=directory, prefix="render-") as runtime:
             temporary = Path(runtime)
-            framing, filters = frame_filters(source, metadata, start, duration, width, height,
-                                             options["framing"], temporary)
             extra_inputs = []
             graph = []
-            video = f"[0:{metadata['video_index']}]{filters},setsar=1,fps=30"
+            label = f"[0:{metadata['video_index']}]"
+            framing = options["framing"]
+            if framing == "split":
+                graph, video = split_filters(label, width, height, options.get("split") == "equal")
+            elif framing == "auto":
+                graph, video, framing = auto_frame(source, metadata, start, duration, width, height,
+                                                   temporary, label, options.get("split") == "equal")
+            else:
+                framing, filters = frame_filters(source, metadata, start, duration, width, height, framing, temporary)
+                video = f"{label}{filters},setsar=1,fps=30"
             next_input = 1
             if cues:
-                if has_subtitles_filter(FFMPEG):
-                    srt = destination.with_suffix(".srt").name
-                    video += f",subtitles={srt}:force_style='FontName=Arial,Bold=-1,Alignment=2,MarginV=36,FontSize=13,PrimaryColour=&H00FFFFFF,OutlineColour=&H00141010,Outline=1.4,Shadow=0.7'"
-                else:
-                    extra_inputs.extend(overlay_inputs(cues, temporary, width, height, duration))
-                    graph.append(video + "[base]")
-                    video = f"[base][1:v]overlay=x=0:y=H-h-{round(height*.075)}:eof_action=pass"
-                    next_input += 1
+                style = caption_style(options.get("caption_style", {}))
+                if style["position"] != "custom":
+                    style["y"] = {"top": 19, "middle": 50, "bottom": 83,
+                                  "auto": 30 if framing == "split" and height >= width else 83}[style["position"]]
+                overlays = cues
+                if style["emphasis"] == "word":
+                    overlays = []
+                    for segment in speech:
+                        a,b = max(start,segment["start"]),min(end,segment["end"])
+                        if b <= a:
+                            continue
+                        cursor = a
+                        for word in segment.get("words", []):
+                            w1,w2 = max(cursor,word["start"]),min(b,word["end"])
+                            if w2 <= w1:
+                                continue
+                            if w1 > cursor:
+                                overlays.append((cursor-start,w1-start,segment["text"]))
+                            overlays.append((w1-start,w2-start,segment["text"],word["text"]))
+                            cursor = w2
+                        if cursor < b:
+                            overlays.append((cursor-start,b-start,segment["text"]))
+                extra_inputs.extend(overlay_inputs(overlays, temporary, width, height, duration, style))
+                graph.append(video + "[base]")
+                video = f"[base][1:v]overlay=x=0:y=(H*{style['y']/100})-h/2:eof_action=pass"
+                next_input += 1
             graph.append(video + "[out]")
             audio_map = "0:a:0?"
             if music_id:

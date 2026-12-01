@@ -83,14 +83,96 @@ function monitor() {
     <figcaption><span>Surf study</span><button type="button" class="guide-switch" aria-pressed="true">9:16 guide</button></figcaption>
   </figure>`;
 }
+const captionPresets = {
+  bold: {font:"bold",size:6.5,color:"#ffffff",outline:3,shadow:2,background:false},
+  clean: {font:"regular",size:5.5,color:"#ffffff",outline:2,shadow:0,background:false},
+  contrast: {font:"bold",size:6.5,color:"#ffffff",outline:3,shadow:0,background:true},
+};
+function savedCaptions() {
+  try { return JSON.parse(localStorage.getItem("clipfarm-caption-style")) || {}; }
+  catch { return {}; }
+}
+function captionOptions(values) {
+  const style = {...captionPresets.bold, highlight:"#ffbf55", position:"auto", x:50, y:83, emphasis:"word", ...values};
+  const select = (key, label, choices) => `<label>${label}<select name="caption_${key}">${Object.entries(choices)
+    .map(([value,name])=>`<option value="${value}"${(style[key] || "bold")===value?" selected":""}>${name}</option>`).join("")}</select></label>`;
+  const slider = (key,label,min,max,step=1) => `<label>${label}<input name="caption_${key}" type="range" min="${min}" max="${max}" step="${step}" value="${escapeHTML(style[key])}"></label>`;
+  return `<details class="settings caption-settings"><summary>Caption style</summary>
+    <div class="options">
+    ${select("preset","Caption preset",{bold:"Bold",clean:"Clean",contrast:"High contrast"})}
+    ${select("font","Caption font",{bold:"Barlow Condensed",regular:"DM Sans",mono:"Monospace"})}
+    ${select("position","Caption position",{auto:"Auto",top:"Top",middle:"Middle",bottom:"Bottom",custom:"Custom"})}
+    ${select("emphasis","Caption emphasis",{line:"Line",word:"Timed words when available"})}
+    ${slider("size","Text size",3,9,.5)}${slider("outline","Outline",0,6)}${slider("shadow","Shadow",0,6)}
+    <label>Text color<input type="color" name="caption_color" value="${escapeHTML(style.color)}"></label>
+    <label>Highlight color<input type="color" name="caption_highlight" value="${escapeHTML(style.highlight)}"></label>
+    <label class="check"><input type="checkbox" name="caption_background"${style.background?" checked":""}>Dark caption background</label>
+    ${slider("x","Horizontal position",10,90)}${slider("y","Vertical position",15,85)}
+    </div><div class="caption-preview" aria-hidden="true"><div class="layout-preview"></div><span>Sample caption</span></div></details>`;
+}
+function bindExportPreview(form, still="/surf-study.jpg") {
+  const panel=form.querySelector(".caption-settings");
+  const preview=panel.querySelector(".caption-preview");
+  const layout=preview.querySelector(".layout-preview");
+  const sample=preview.querySelector("span");
+  layout.style.setProperty("--preview-still",`url("${still}")`);
+  const field=key=>form.elements["caption_"+key];
+  function paint() {
+    const position=field("position").value;
+    const x=position==="custom"?field("x").value:50;
+    const [w,h]=form.elements.ratio.value.split(":").map(Number);
+    const framing=form.elements.framing.value;
+    const y=position==="custom"?field("y").value:({top:19,middle:50,bottom:83,auto:framing==="split" && h>=w?30:83}[position]);
+    const size=Number(field("size").value);
+    preview.style.aspectRatio=form.elements.ratio.value.replace(":"," / ");
+    layout.dataset.framing=framing;
+    layout.dataset.stack=h>=w?"vertical":"horizontal";
+    layout.style.setProperty("--primary-share",form.elements.split.value==="equal"?"50%":"70%");
+    sample.style.left=`clamp(${size*2.9}%, ${x}%, ${100-size*2.9}%)`;
+    sample.style.top=y+"%";
+    sample.style.fontSize=size+"cqmin";
+    sample.style.fontFamily={mono:"monospace",regular:"var(--body)",bold:"var(--display)"}[field("font").value];
+    sample.style.fontWeight=field("font").value==="bold"?"600":"400";
+    sample.style.color=field("color").value;
+    sample.style.setProperty("--caption-highlight",field("highlight").value);
+    sample.classList.toggle("word-emphasis",field("emphasis").value==="word");
+    sample.style.background=field("background").checked?"#111016e8":"transparent";
+    const stroke=field("outline").value*.08;
+    sample.style.textShadow=[
+      ...[[-1,-1],[-1,1],[1,-1],[1,1]].map(([x,y])=>`${x*stroke}cqmin ${y*stroke}cqmin 0 #111016`),
+      `0 ${field("shadow").value*.1}cqmin .2cqmin #111016`
+    ].join(",");
+  }
+  field("preset").addEventListener("change",()=>{
+    for(const [key,value] of Object.entries(captionPresets[field("preset").value])) {
+      if(key==="background") field(key).checked=value;
+      else field(key).value=value;
+    }
+    panel.dispatchEvent(new Event("input",{bubbles:true}));
+  });
+  function place(event) {
+    const box=preview.getBoundingClientRect();
+    field("position").value="custom";
+    field("x").value=Math.max(10,Math.min(90,Math.round((event.clientX-box.left)/box.width*100)));
+    field("y").value=Math.max(15,Math.min(85,Math.round((event.clientY-box.top)/box.height*100)));
+    panel.dispatchEvent(new Event("input",{bubbles:true}));
+  }
+  preview.onpointerdown=event=>{preview.setPointerCapture(event.pointerId);place(event);};
+  preview.onpointermove=event=>{if(preview.hasPointerCapture(event.pointerId))place(event);};
+  form.addEventListener("input",paint);
+  paint();
+}
 function formatOptions(values = {}, selectedMusic = null) {
   const options = (items, selected) => items.map(s => `<option${s === selected ? " selected" : ""}>${s}</option>`).join("");
   return `<div class="options">
     <div class="field"><label for="ratio">Aspect ratio</label><select name="ratio" id="ratio">${options(["9:16","16:9","1:1","4:5","3:4"], values.ratio)}</select></div>
     <div class="field"><label for="quality">Resolution</label><select name="quality" id="quality">${options(["HD","UHD"], values.quality)}</select></div>
     <div class="field"><label for="framing">Framing</label><select name="framing" id="framing">
-    <option value="fit">Fit entire frame</option><option value="track"${(values.framing || "track") === "track" ? " selected" : ""}>Follow subject</option><option value="crop"${values.framing === "crop" ? " selected" : ""}>Center crop</option></select></div>
+    ${Object.entries({auto:"Auto Frame",fit:"Fit entire frame",track:"Follow subject",crop:"Center crop",split:"Split"})
+      .map(([value,label])=>`<option value="${value}"${(values.framing || "auto")===value?" selected":""}>${label}</option>`).join("")}</select></div>
+    <div class="field"><label for="split">Split layout</label><select name="split" id="split"><option value="adaptive">Adaptive</option><option value="equal"${values.split==="equal"?" selected":""}>Equal</option></select></div>
     <label class="check"><input type="checkbox" name="captions"${values.captions !== false ? " checked" : ""}> Speech captions</label>
+    ${captionOptions(values.caption_style)}
     <div class="field music-field"><label for="music">Background music <span>(optional)</span></label>
       <input id="music" name="music" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac">
       <span class="field-hint">Music lowers under the source audio.</span>
@@ -144,7 +226,12 @@ function formSettings(form) {
   const data = new FormData(form);
   return { ...(form.elements.lengthPreset ? readDuration(form) : {}), ...(data.has("count") ? { count: Number(data.get("count")) } : {}),
     ...(data.has("selector") ? { selector: data.get("selector") } : {}),
-    ratio: data.get("ratio"), quality: data.get("quality"), framing: data.get("framing"), captions: data.has("captions") };
+    ratio: data.get("ratio"), quality: data.get("quality"), framing: data.get("framing"), split:data.get("split"),
+    captions: data.has("captions"), caption_style:Object.fromEntries(
+      ["preset","font","size","color","highlight","outline","shadow","background","position","x","y","emphasis"].map(key=>{
+        const name="caption_"+key;
+        return [key,key==="background"?data.has(name):["size","outline","shadow","x","y"].includes(key)?Number(data.get(name)):data.get(name)];
+      })) };
 }
 function importLabel(message) {
   draft.importLabel = message;
@@ -227,9 +314,10 @@ function generator() {
           `<label><input type="radio" name="count" value="${count}"${count === (draft.settings.count || 3) ? " checked" : ""}><span>${count}</span></label>`).join("")}</div>
         <p class="field-hint" id="target-hint">ClipFarm exports up to your target, depending on how many distinct highlights it finds.</p>
       </fieldset>
-      <details class="settings"><summary><span>Export settings</span><span class="meta" id="preset-label"></span></summary>${formatOptions(draft.settings, draft.music)}
+      <details class="settings"><summary><span>Export settings</span><span class="meta" id="preset-label"></span></summary>${formatOptions({caption_style:savedCaptions(), ...draft.settings}, draft.music)}
         <div class="field"><label for="selector">Highlight selection</label>
         <select name="selector" id="selector"><option value="auto">General highlights</option>
+          <option value="local"${draft.settings.selector === "local" ? " selected" : ""}>Local editorial AI</option>
           <option value="editorial"${draft.settings.selector === "editorial" ? " selected" : ""}>Experimental film-trailer model</option>
         </select></div></details>      <div class="actions generate-actions"><button class="primary" type="submit">Generate clips →</button>
       </div>
@@ -238,6 +326,10 @@ function generator() {
     </form></div><aside><div id="generator-preview"></div><div class="config-summary"><h2>Output</h2><p id="output-summary"></p></div></aside>
   </section><section class="section"><div class="heading-row"><h2>Recent clips</h2><a class="text-action" href="#/runs">View all runs <span aria-hidden="true">↗</span></a></div><div id="recent"></div></section>`;
   const form = main.querySelector("form");
+  bindExportPreview(form);
+  form.querySelector(".caption-settings").addEventListener("input",()=>{
+    try { localStorage.setItem("clipfarm-caption-style",JSON.stringify(formSettings(form).caption_style)); } catch {}
+  });
   form.querySelector("#clear-music")?.addEventListener("click", event => {
     draft.music = draft.musicId = draft.key = null;
     form.elements.music.value = "";
@@ -434,8 +526,10 @@ function runView(job) {
   const selectedModel = filmSelection
     ? (job.selector.startsWith("rules-") ? " · General fallback" : " · Film-trailer model")
     : "";
-  main.querySelector("#run-caption").textContent = caption + (job.selector === "minilm-transcript-1"
-    ? " · Transcript highlights" : selectedModel);
+  main.querySelector("#run-caption").textContent = caption + (job.selector === "qwen-transcript-1"
+    ? " · Local editorial AI" : job.selector === "minilm-transcript-1"
+      ? " · Transcript highlights" : job.settings.selector === "local" && job.stage >= 3
+        ? " · Scene highlights" : selectedModel);
   const sampleAction = job.stage === 2 ? "Select sample moments" : job.stage === 3 ? "Reveal sample clips" : "Replay sample run";
   sync(main.querySelector("#run-actions"), `${sample ? `<button type="button" class="primary" id="advance-preview">${sampleAction}</button>`
     : active ? '<button type="button" id="cancel">Cancel run</button>' : '<a class="button" href="#/">New run</a>'}
@@ -565,7 +659,7 @@ function detail(job, clip) {
   const title = escapeHTML(clipTitle(clip, job.name));
   const ready = clip.state === "ready";
   const framing = clip.artifact?.framing_applied || clip.options.framing;
-  const framingLabel = { fit: "Full frame", crop: "Center crop", track: "Subject tracking" }[framing];
+  const framingLabel = { auto:"Auto Frame",fit: "Full frame", crop: "Center crop", track: "Subject tracking",split:"Split framing" }[framing];
   main.innerHTML = `<a class="back" href="${runPath(job.id)}">← Back to clips</a>
     <div class="heading-row"><div><h1 class="wrap">${title}</h1><p class="meta">${clip.range_label} · ${seconds(clip.end_ms - clip.start_ms)}s${ready ? ` · ${framingLabel}${clip.artifact.soundtrack ? " · Music mixed" : ""}` : ""}</p></div>
     ${ready ? `<a class="button primary" href="/api/clips/${clip.id}/download">↓ Download clip</a>` : ""}</div>
@@ -574,6 +668,7 @@ function detail(job, clip) {
       <figure class="detail-screen" data-ratio="${escapeHTML(clip.options.ratio)}"><video class="detail-video" controls playsinline preload="metadata" src="/api/clips/${clip.id}/play"${clip.artifact.poster ? ` poster="/api/clips/${clip.id}/poster"` : ""} aria-label="${title}"></video></figure>
       <div><h2>Why this clip</h2><p>${escapeHTML(clip.reason)}</p>
       ${clip.artifact.captions ? `<div class="actions"><a class="button" href="/api/clips/${clip.id}/srt">↓ SRT</a><a class="button" href="/api/clips/${clip.id}/vtt">↓ VTT</a></div>` : ""}
+      ${clip.options.captions && !clip.artifact.captions ? '<p class="field-hint">No speech captions were generated for this range. Check the source audio and local speech model, then try a different range.</p>' : ""}
       <p class="field-hint">The player shows the verified export. Save a copy to render your changes.</p>
       <div class="section"><h2>Edit a copy</h2><form id="revision">
       <fieldset class="options"><legend>Source range</legend>
@@ -588,6 +683,7 @@ function detail(job, clip) {
   Cinema.reveal(main.querySelector(".detail-video"));
   const editor = main.querySelector("#revision");
   if (editor) {
+    bindExportPreview(editor, sourcePoster(job));
     const updateTrim = () => {
       const start = Math.round(editor.elements.start.valueAsNumber*1000);
       const end = Math.round(editor.elements.end.valueAsNumber*1000);

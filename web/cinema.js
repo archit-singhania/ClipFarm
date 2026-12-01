@@ -238,8 +238,13 @@ const Cinema = (() => {
         const speed = event.type === "pointerup" && event.timeStamp-drag.time < 100 ? drag.speed : 0;
         // Read position before restoring native snapping, which otherwise jumps backwards.
         const projected = strip.scrollLeft + (reduced.matches ? 0 : speed*190);
-        const target = Math.round(projected/gap())*gap();
-        coast(target,speed);
+        const spacing = gap();
+        const start = Math.round(drag.origin/spacing);
+        let target = Math.round(projected/spacing);
+        if (target === start && Math.abs(speed) > .12 && Math.abs(drag.x-drag.last) > 48) {
+          target += Math.sign(drag.x-drag.last);
+        }
+        coast(target*spacing,speed);
         release(drag.pull);
       }
       strip.classList.remove("dragging");

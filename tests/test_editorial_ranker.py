@@ -21,7 +21,8 @@ class EditorialModel(unittest.TestCase):
     def test_bundled_ranker_loads_and_per_run_choice_overrides_environment(self):
         metadata = json.loads((MODEL / "model.json").read_text())
         self.assertEqual(tuple(metadata["features"]), FEATURES)
-        self.assertEqual(hashlib.sha256((MODEL / "ranker.txt").read_bytes()).hexdigest(),
+        model = (MODEL / "ranker.txt").read_bytes().replace(b"\r\n", b"\n")
+        self.assertEqual(hashlib.sha256(model).hexdigest(),
                          metadata["model_sha256"])
         signals = {"motion": [0,2,8,24,10,20]*8, "energy": [250]*48, "speech": []}
         candidates = [(0,5000,6,"motion"), (5000,13000,5,"energy")]

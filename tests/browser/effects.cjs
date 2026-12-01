@@ -54,9 +54,11 @@ module.exports = async function checkEffects(context, base) {
     const rect = await strip.boundingBox();
     const x=rect.x+rect.width*.65, y=rect.y+60;
     await page.mouse.move(x,y); await page.mouse.down();
-    await page.mouse.move(x-95,y,{steps:4}); await page.mouse.up();
-    const release = await strip.evaluate(s=>s.scrollLeft);
-    await page.waitForFunction(left=>document.querySelector(".history-strip").scrollLeft>left+8,release);
+    await page.mouse.move(x-240,y,{steps:4}); await page.mouse.up();
+    await page.waitForFunction(()=>{
+      const reel=document.querySelector(".history-strip");
+      return reel.scrollLeft>(reel.scrollWidth-reel.clientWidth)*.95;
+    });
     assert.ok(page.url().endsWith("#/effects"));
     await page.getByRole("link",{name:"Start sample run"}).click();
     await painted("tunnel");

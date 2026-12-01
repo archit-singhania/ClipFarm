@@ -3,6 +3,7 @@ import array
 import hashlib
 import math
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 import http.cookiejar
 import io
 import json
@@ -264,7 +265,7 @@ class Workflow(unittest.TestCase):
         # Place a failed clip at its durable checkpoint to isolate concurrent API retries.
         self.stop_worker()
         try:
-            with sqlite3.connect(self.root / "data" / "framefold.sqlite") as connection:
+            with closing(sqlite3.connect(self.root / "data" / "framefold.sqlite")) as connection, connection:
                 connection.execute("UPDATE clips SET state='failed', artifact=NULL WHERE id=?", (clip["id"],))
                 connection.execute("UPDATE jobs SET state='failed' WHERE id=?", (run["id"],))
             with ThreadPoolExecutor(max_workers=4) as pool:

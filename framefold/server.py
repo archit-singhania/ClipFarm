@@ -18,12 +18,13 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from . import analysis, feedback, imports, media, worker
+from .captions import caption_style
 from .storage import ROOT, db, encode, execute, identifier, init, query
 from .upstream import format_seconds
 
 WEB = Path(__file__).resolve().parents[1] / "web"
 TOKEN = re.compile(r"[a-f0-9]{32}\Z")
-DEFAULTS = {"ratio": "9:16", "quality": "HD", "count": 3, "framing": "fit", "captions": True}
+DEFAULTS = {"ratio": "9:16", "quality": "HD", "count": 3, "framing": "auto", "captions": True}
 import_status = {}
 status_lock = Lock()
 
@@ -33,13 +34,17 @@ def settings(values):
         raise ValueError("Select valid export settings.")
     options = DEFAULTS | {key: values[key] for key in DEFAULTS.keys() & values.keys()}
     if (options["ratio"] not in tuple(media.PRESETS) or options["quality"] not in ("HD", "UHD")
-            or options["framing"] not in ("fit", "crop", "track") or type(options["count"]) is not int
+            or options["framing"] not in ("auto", "fit", "crop", "track", "split") or type(options["count"]) is not int
             or not 1 <= options["count"] <= 100 or type(options["captions"]) is not bool):
         raise ValueError("Select valid export settings.")
-    if options["ratio"] == "9:16" and "framing" not in values:
-        options["framing"] = "track"
+    split = values.get("split", "adaptive")
+    if split not in ("adaptive", "equal"):
+        raise ValueError("Choose a valid split layout.")
+    options["split"] = split
+    if "caption_style" in values:
+        options["caption_style"] = caption_style(values["caption_style"])
     selector = values.get("selector", "auto")
-    if selector not in ("auto", "editorial"):
+    if selector not in ("auto", "editorial", "local"):
         raise ValueError("Select an available highlight model.")
     if selector != "auto":
         options["selector"] = selector
