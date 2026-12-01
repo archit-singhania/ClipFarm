@@ -31,7 +31,14 @@ function readySummary(ready, originals, requested) {
   return `${originals} of ${requested} requested clips ready${extra}`;
 }
 const uid = () => crypto.randomUUID();
-const runPath = id => `#/runs/${id}`;
+const previewSources = new Map([
+  ["preview-surf", {name:"Surf study", poster:"/surf-study.jpg"}],
+  ["preview-studio", {name:"Studio study", poster:"/example.jpg"}],
+]);
+const previewStages = new Map();
+const runPath = id => previewSources.has(id) ? `#/effects/${id}` : `#/runs/${id}`;
+const sourcePoster = job => previewSources.get(job.id)?.poster || `/api/jobs/${job.id}/preview`;
+const clipPoster = clip => previewSources.get(clip.job)?.poster || `/api/clips/${clip.id}/poster`;
 const api = async (path, options) => {
   let response;
   try {
@@ -197,7 +204,8 @@ async function soundtrack(file) {
 }
 function generator() {
   main.innerHTML = `<div class="studio-title"><h1>Clip <em>generator</em></h1>
-    <p class="lede">Find the highlights in your footage. Cut, reframe, and caption them in one run.</p></div>
+    <div><p class="lede">Find the highlights in your footage. Cut, reframe, and caption them in one run.</p>
+    <a class="effects-link" href="#/effects">Preview the 10 effects ↗</a></div></div>
     <section class="split generator"><div class="form-wrap">
     <form id="generate"><fieldset class="generator-controls"><legend class="sr-only">New clip run</legend>
       <div class="modes" role="group" aria-label="Source type">
@@ -250,7 +258,7 @@ function generator() {
   };
   const showPreview = () => {
     preview.innerHTML = draft.mode === "upload" && draft.preview
-      ? `<figure class="monitor"><div class="monitor-top"><span class="monitor-title">Source monitor</span><span class="monitor-kind">Local file</span></div><div class="monitor-image"><video controls preload="metadata" src="${draft.preview}" aria-label="Uploaded source preview"></video></div><figcaption><span class="filename wrap">${escapeHTML(draft.file.name)}</span></figcaption></figure>`
+      ? `<figure class="monitor"><div class="monitor-top"><span class="monitor-title">Source monitor</span><span class="monitor-kind">Local file</span></div><div class="monitor-image"><video controls playsinline preload="auto" src="${draft.preview}" aria-label="Uploaded source preview"></video></div><figcaption><span class="filename wrap">${escapeHTML(draft.file.name)}</span></figcaption></figure>`
       : monitor();
     preview.querySelector(".guide-switch")?.addEventListener("click", () => {
       guideVisible = !guideVisible;
@@ -347,8 +355,8 @@ function generator() {
       const job = await post("jobs", { source: source.id, key, settings: options });
       if (draft.preview) URL.revokeObjectURL(draft.preview);
       Object.assign(draft, { url: "", file: null, preview: "", key: null, music: null, musicId: null, imported: null });
-      Cinema.tunnel();
       location.hash = runPath(job.id);
+      requestAnimationFrame(() => Cinema.tunnel());
     } catch (err) {
       draft.importError = err.message;
       alertMessage(err, main.querySelector("#generate [role=alert]"));
@@ -374,17 +382,23 @@ function card(clip, name) {
   const root = `/api/clips/${clip.id}`;
   const title = escapeHTML(clipTitle(clip, name));
   const ready = clip.state === "ready";
-  const poster = clip.artifact?.poster ? `/api/clips/${clip.id}/poster` : "";
+  const poster = clip.artifact?.poster ? clipPoster(clip) : "";
+  const sample = previewSources.has(clip.job);
+  const detailUrl = runPath(clip.job)+"/"+clip.id;
+  const openPoster = sample ? `<a class="poster-play" href="${detailUrl}" aria-label="Open ${title}">`
+    : `<button type="button" class="poster-play" data-src="${root}/play" aria-label="Play ${title}">`;
   return `<article class="card" data-ratio="${escapeHTML(clip.options.ratio)}" data-clip="${clip.id}">
-    ${ready ? `<div class="card-art"><button type="button" class="poster-play" data-src="${root}/play" aria-label="Play ${title}">${poster ? `<img loading="lazy" alt="" src="${poster}">` : ""}<span aria-hidden="true">▶</span></button>
-      <div class="flip-back" hidden><strong>Clip info</strong><p>${escapeHTML(clip.reason)}</p><p>${clip.range_label} · ${clip.options.ratio} · ${escapeHTML(clip.options.quality)}</p></div>
-    <span class="badge">${seconds(clip.artifact.duration_ms)} s</span></div>` : ""}
+    ${ready ? `<div class="card-art"><div class="poster-plane"><div class="poster-front">
+      ${openPoster}${poster ? `<img loading="lazy" alt="" src="${poster}">` : ""}<span aria-hidden="true">${sample ? "↗" : "▶"}</span>${sample ? "</a>" : "</button>"}
+      <span class="badge">${seconds(clip.artifact.duration_ms)} s</span></div>
+      <div id="info-${clip.id}" class="flip-back" inert aria-hidden="true"><strong>Pick ${String(clip.rank).padStart(2,"0")}</strong><p>${escapeHTML(clip.reason)}</p><p class="meta">${clip.range_label} · ${clip.options.ratio} · ${escapeHTML(clip.options.quality)}${clip.artifact.captions ? " · Captioned" : ""}</p></div>
+    </div></div>` : ""}
     <div class="card-body"><h3 class="wrap">${title}</h3>
     <p class="meta">${clip.range_label} · ${clip.options.ratio}
     ${ready ? ` · ${clip.artifact.width} × ${clip.artifact.height}${clip.artifact.captions ? " · Captioned" : ""}${clip.artifact.upscale ? " · Upscaled" : ""}` : ""}</p>
-    <p>${escapeHTML(clip.reason)}</p>
-    ${ready ? `<div class="actions"><a class="button" href="${root}/download" aria-label="Download ${title}">↓ Download</a>
-    <button type="button" class="flip" aria-pressed="false">Clip info</button><a href="${runPath(clip.job)}/${clip.id}">Details ↗</a></div>`
+    ${ready ? "" : `<p>${escapeHTML(clip.reason)}</p>`}
+    ${ready ? `<div class="actions">${sample ? "" : `<a class="button" href="${root}/download" aria-label="Download ${title}">↓ Download</a>`}
+    <button type="button" class="flip" aria-expanded="false" aria-controls="info-${clip.id}">Clip info</button><a href="${detailUrl}">Details ↗</a></div>`
     : clip.state === "failed" ? `<p class="error">${escapeHTML(clip.error)}</p><button type="button" data-retry="${clip.id}">Retry clip</button>`
     : "<p>Waiting to render</p>"}</div></article>`;
 }
@@ -414,21 +428,24 @@ function runView(job) {
   const displayedState = active && !job.online ? "Waiting for the worker" : labels[job.state];
   const caption = `${job.name} · ${sourceDuration(job.metadata.duration_ms)} source · ${summary} · ${durationLabel(job.settings.duration)} · ${job.settings.ratio} ${job.settings.quality} · ${labels[job.state]}`;
   const title = active ? "Making your <em>clips.</em>" : ready ? "Your <em>clips.</em>" : "Run <em>summary.</em>";
-  sync(main.querySelector("#run-heading"), title);
+  const sample = previewSources.has(job.id);
+  sync(main.querySelector("#run-heading"), sample ? "Sample <em>run.</em>" : title);
   const filmSelection = job.settings.selector === "editorial" && job.stage >= 3 && job.clips.length;
   const selectedModel = filmSelection
     ? (job.selector.startsWith("rules-") ? " · General fallback" : " · Film-trailer model")
     : "";
   main.querySelector("#run-caption").textContent = caption + (job.selector === "minilm-transcript-1"
     ? " · Transcript highlights" : selectedModel);
-  sync(main.querySelector("#run-actions"), `${active ? '<button type="button" id="cancel">Cancel run</button>' : '<a class="button" href="#/">New run</a>'}
+  const sampleAction = job.stage === 2 ? "Select sample moments" : job.stage === 3 ? "Reveal sample clips" : "Replay sample run";
+  sync(main.querySelector("#run-actions"), `${sample ? `<button type="button" class="primary" id="advance-preview">${sampleAction}</button>`
+    : active ? '<button type="button" id="cancel">Cancel run</button>' : '<a class="button" href="#/">New run</a>'}
     <button type="button" id="overview">View run overview</button>
-    ${ready ? `<a class="button primary" href="/api/jobs/${job.id}/download">↓ Download all</a>` : ""}`);
+    ${ready && !sample ? `<a class="button primary" href="/api/jobs/${job.id}/download">↓ Download all</a>` : ""}`);
   const progress = main.querySelector("#run-progress");
   progress.hidden = !active;
   if (active) {
     sync(main.querySelector("#source-preview"), job.stage >= 2
-      ? artwork(`/api/jobs/${job.id}/preview`, job.name, "SOURCE FRAME")
+      ? artwork(sourcePoster(job), job.name, "SOURCE FRAME")
       : '<div class="preview-placeholder">Preparing source preview…</div>' );
     sync(progress.querySelector("ol"), stages.map(([name, text], index) => {
       const stage = index + 1;
@@ -454,6 +471,8 @@ function runView(job) {
   const results = main.querySelector("#run-results");
   results.hidden = !job.clips.length;
   const grid = results.querySelector(".grid");
+  const wasRunning = grid.dataset.active === "true";
+  grid.dataset.active = String(active);
   // Preserve playing videos and keyboard focus when adjacent clips become ready.
   for (const clip of job.clips) {
     const existing = grid.querySelector(`[data-clip="${clip.id}"]`);
@@ -462,11 +481,9 @@ function runView(job) {
     template.innerHTML = card(clip, job.name);
     const node = template.content.firstElementChild;
     node.dataset.renderState = clip.state;
-    if (existing) {
-      existing.replaceWith(node);
-      if (clip.state === "ready") Cinema.particles(node);
-    }
+    if (existing) existing.replaceWith(node);
     else grid.append(node);
+    if (clip.state === "ready" && (existing || wasRunning)) Cinema.particles(node);
   }
   const filter = results.querySelector("#clip-filter");
   const applyFilter = () => {
@@ -554,7 +571,7 @@ function detail(job, clip) {
     ${ready ? `<a class="button primary" href="/api/clips/${clip.id}/download">↓ Download clip</a>` : ""}</div>
     <p role="alert" class="error"></p>
     ${ready ? `<section class="section split detail">
-      <video class="detail-video" controls playsinline preload="metadata" src="/api/clips/${clip.id}/play"${clip.artifact.poster ? ` poster="/api/clips/${clip.id}/poster"` : ""} aria-label="${title}"></video>
+      <figure class="detail-screen" data-ratio="${escapeHTML(clip.options.ratio)}"><video class="detail-video" controls playsinline preload="metadata" src="/api/clips/${clip.id}/play"${clip.artifact.poster ? ` poster="/api/clips/${clip.id}/poster"` : ""} aria-label="${title}"></video></figure>
       <div><h2>Why this clip</h2><p>${escapeHTML(clip.reason)}</p>
       ${clip.artifact.captions ? `<div class="actions"><a class="button" href="/api/clips/${clip.id}/srt">↓ SRT</a><a class="button" href="/api/clips/${clip.id}/vtt">↓ VTT</a></div>` : ""}
       <p class="field-hint">The player shows the verified export. Save a copy to render your changes.</p>
@@ -643,18 +660,98 @@ main.addEventListener("click", async event => {
   } catch (error) { alertMessage(error); }
   finally { button.disabled = false; }
 });
+function effectsHome() {
+  main.innerHTML = `<div class="studio-title"><h1>Effects <em>preview.</em></h1>
+    <p class="lede">Try the editing controls with sample stills. Everything here runs in this tab.</p></div>
+    <section class="split effects-intro"><div id="sample-monitor">${monitor()}</div><div>
+      <h2>Try a sample run</h2>
+      <p>Move across the source to inspect the crop, or select Compare framing. Then start the run to step through selection and export.</p>
+      <p class="field-hint motion-note" hidden>Your device has reduced motion enabled. Each control shows its end state immediately.</p>
+      <a class="button primary" id="sample-launch" href="${runPath("preview-surf")}">Start sample run →</a>
+    </div></section><div id="preview-history"></div>`;
+  const container=main.querySelector("#sample-monitor");
+  const guide=container.querySelector(".guide-switch");
+  guide.onclick=()=>{
+    const on=guide.getAttribute("aria-pressed")!=="true";
+    guide.setAttribute("aria-pressed",String(on));
+    container.querySelector(".crop-guide").hidden=!on;
+  };
+  main.querySelector(".motion-note").hidden=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+  Cinema.compare(container,()=>"9:16");
+  Cinema.history(main.querySelector("#preview-history"),
+    Array.from(previewSources,([id,source])=>({id,name:source.name,ready:3})));
+  main.querySelector("#sample-launch").onclick = () => {
+    previewStages.set("preview-surf",2);
+    Cinema.tunnel();
+  };
+}
+function previewRun(id, pick) {
+  const source=previewSources.get(id);
+  const options={count:3, ratio:"9:16", quality:"HD", framing:"crop"};
+  const reasons=["The opening shot establishes the scene.","The middle passage isolates the action.","The final passage gives the sequence a clear ending."];
+  const clips=reasons.map((reason,index)=>({
+    id:"pick-"+(index+1),job:id,rank:index+1,options,reason,
+    range_label:["00:03–00:11","00:19–00:27","00:37–00:45"][index],
+    start_ms:[3000,19000,37000][index],end_ms:[11000,27000,45000][index],
+    state:"ready",artifact:{poster:true,duration_ms:8000,width:1080,height:1920},
+  }));
+  const clip=clips.find(c=>c.id===pick);
+  if(clip) {
+    previewStages.set(id,4);
+    main.innerHTML=`<a class="back" href="${runPath(id)}">← Back to sample run</a>
+      <div class="heading-row"><h1>Sample pick <em>${clip.rank}.</em></h1></div>
+      <section class="split section detail"><figure class="detail-screen" data-ratio="9:16"><img class="detail-video" src="${source.poster}" alt="${source.name} sample still"></figure>
+      <div><h2>Clip details</h2><p>${clip.reason}</p><p class="meta">${clip.range_label} · 8 seconds · 9:16</p>
+      <p>This preview uses a still. Open a generated clip to play, trim, and download your footage.</p><a class="button" href="#/">Open generator</a></div></section>`;
+    Cinema.reveal(main.querySelector(".detail-video"));
+    return;
+  }
+  let stage=previewStages.get(id) ?? 2;
+  function layout() {
+    runSkeleton();
+    const back=main.querySelector(".back");
+    back.href="#/effects";
+    back.textContent="← All effects";
+    const hint=document.createElement("p");
+    hint.className="field-hint";
+    hint.textContent="Advance the sample stages yourself. Scroll past the source to fold it into the header.";
+    main.querySelector("#build-canvas").before(hint);
+  }
+  function render() {
+    previewStages.set(id,stage);
+    runView({id,name:source.name,state:stage<4?"running":"ready",stage,settings:options,
+      selector:"sample",metadata:{duration_ms:48000},analyzed_ms:stage===2?16000:48000,online:true,
+      clips:stage===2?[]:stage===3?clips.map(c=>({...c,state:"queued",artifact:null})):clips});
+    const advance=main.querySelector("#advance-preview");
+    advance.onclick=()=>{
+      if(stage===4) {Cinema.dispose(); layout(); stage=2; Cinema.tunnel();}
+      else stage++;
+      render();
+      if(stage===4) main.querySelector("#run-results").scrollIntoView({block:"start"});
+      else main.querySelector("#advance-preview").focus({preventScroll:true});
+    };
+  }
+  layout();
+  render();
+}
 async function route(navigate = false) {
   Cinema.dispose();
+  if (navigate) window.scrollTo(0,0);
   const token = ++turn;
   clearTimeout(timer);
   const [, section, id, clip] = location.hash.split("/");
-  document.querySelector("#nav-generate").toggleAttribute("aria-current", section !== "runs");
+  main.classList.toggle("effects-preview",section==="effects");
+  document.querySelector("#nav-generate").toggleAttribute("aria-current", section !== "runs" && section !== "effects");
   document.querySelector("#nav-runs").toggleAttribute("aria-current", section === "runs");
   document.querySelectorAll("nav [aria-current]").forEach(link => link.setAttribute("aria-current", "page"));
   api("health").then(status => online(status.online)).catch(() => online(false));
-  document.title = "ClipFarm — " + (section !== "runs" ? "Clip generator" : clip ? "Clip details" : id ? "Run" : "My runs");
+  document.title = "ClipFarm — " + (section === "effects" ? "Effects preview" : section !== "runs" ? "Clip generator" : clip ? "Clip details" : id ? "Run" : "My runs");
   document.querySelector("#context").textContent = document.title.split(" — ")[1];
-  if (section !== "runs") generator();
+  if (section === "effects") {
+    if(previewSources.has(id)) previewRun(id,clip);
+    else effectsHome();
+  }
+  else if (section !== "runs") generator();
   else if (id) {
     runSkeleton();
     poll(id, clip, token);
@@ -665,10 +762,10 @@ async function route(navigate = false) {
       Cinema.history(main.querySelector("#history"), jobs);
       main.querySelector("#history").innerHTML = jobs.length ? jobs.map(job =>
         `<div class="run-row"><a href="${runPath(job.id)}">${escapeHTML(job.name)}</a><span class="run-meta"><span class="run-state">${labels[job.state]}</span><span class="meta">${readySummary(job.ready, job.ready_originals, job.requested)} · ${durationLabel(JSON.parse(job.duration_json || "null"))}</span></span></div>`
-      ).join("") : '<div class="empty">No runs yet. <a href="#/">Generate your first clips</a>.</div>';
+      ).join("") : '<div class="empty">No runs yet. <a href="#/">Generate your first clips</a> or <a href="#/effects">preview the 10 effects</a>.</div>';
     }).catch(error => { if (token === turn) alertMessage(error); });
   }
-  if (navigate) { window.scrollTo(0, 0); main.focus(); }
+  if (navigate) main.focus({preventScroll:true});
 }
 addEventListener("hashchange", () => route(true));
 route();

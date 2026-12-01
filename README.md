@@ -95,15 +95,36 @@ Serve the generated folder over HTTP. Supply `--credit` when publishing material
 ```sh
 python3 -m compileall -q framefold ml
 node --check web/app.js
+node --check web/cinema.js
 node --check web/theme.js
 python3 -m unittest discover -s tests -v
 ```
 
 The optional browser matrix uses `npm ci --prefix tests/browser` and `npm test --prefix tests/browser` with Chrome installed.
 
+With FFmpeg on PATH, set `CHROME_PATH` to the Chrome executable and `PYTHON` to the project Python executable. Run `node tests/browser/cinema.cjs` to exercise the ten effects, touch controls, rendering, revisions, and downloads in a temporary library. Set `CLIPFARM_LIVE_LINK` to a short public video URL to include a real provider import.
+
 Set `CLIPFARM_TEST_LARGE_BATCH=1` to include the two-hour, 100-export HTTP test. It transfers more than 1 GiB and verifies the SHA-256 of each MP4 in the ZIP.
 
 The speech test additionally uses `FRAMEFOLD_WHISPER_MODEL` and macOS `say`, or a permitted direct video link set in `FRAMEFOLD_TEST_SPEECH_URL`. See the [implementation summary](IMPLEMENTATION.md), [upstream audit](third_party/README.md) and [local ranker workflow](ml/README.md).
+
+### Try the ten effects
+
+Open **Preview the 10 effects** on the generator. The preview uses local stills and lets you advance each stage yourself. A real run advances when the worker reports progress. [Open the effects preview](http://127.0.0.1:8765/#/effects)
+
+| Action | What to look for |
+| --- | --- |
+| Move the mouse left and right across the source. On touch or keyboard, activate **Compare framing**. | The crop lens shows the part of the source under the pointer. Compare holds the crop in the center. |
+| Flick a poster in **Recent footage** and release. | The strip keeps moving briefly and settles. A plain click opens that sample run. |
+| Choose **Start sample run**. | A short tunnel leads into the run timeline. |
+| Choose **Select sample moments**, then **Reveal sample clips**. | The timeline gains three selected ranges, then three ready links. A field of particles clears from a visible poster as the clips appear. |
+| Scroll past the source, then back up. | The source folds into the header thumbnail and expands again on return. |
+| Choose **View run overview** and use **Next** twice. | The view moves through the source, selected moments and verified clips in depth. Escape returns to the run. |
+| Click **Clip info** on a poster, then click it again. | The poster flips to its reason, time range and settings, then back to its image. During real playback, the same button shows the information beside the player and preserves the playhead. |
+| Select **Reel view**. Drag, swipe, or use the arrow buttons or arrow keys. | The posters rotate around the center pick. A tap on the centered poster opens it. |
+| Open **Details** from a poster. | The larger image reveals outward. Use **Back to sample run** and **Replay sample run** to repeat the transitions. |
+
+When your device uses reduced motion, the same controls move directly to their end states. The preview creates no media files or saved runs.
 
 ### Test it manually
 

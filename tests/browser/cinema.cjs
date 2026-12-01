@@ -37,6 +37,8 @@ async function main() {
     execFileSync("ffmpeg",["-v","error","-f","lavfi","-i","life=size=320x180:rate=15:random_seed=4","-t","12","-c:v","libx264","-pix_fmt","yuv420p",file]);
     browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true});
     const context=await browser.newContext({viewport:{width:1360,height:900}});
+    await require("./effects.cjs")(context,base);
+    await require("./effects.cjs").checkTouch(browser,base);
     await context.addInitScript(()=>{
       window.policyErrors=[];
       document.addEventListener("securitypolicyviolation",e=>window.policyErrors.push(e.violatedDirective));
@@ -63,6 +65,11 @@ async function main() {
       if(mode==="file") {
         await page.getByRole("button",{name:"Upload file"}).click();
         await page.getByLabel("Choose a video").setInputFiles(file);
+        await page.getByRole("button",{name:"Compare framing"}).click();
+        await page.waitForFunction(()=>{
+          const lens=document.querySelector(".crop-lens.shown");
+          return lens && lens.getContext("2d").getImageData(Math.floor(lens.width/2),Math.floor(lens.height/2),1,1).data[3]>0;
+        });
       } else {
         await page.getByRole("button",{name:"Video link"}).click();
         await page.getByLabel("Public video link").fill(process.env.CLIPFARM_LIVE_LINK);
@@ -100,7 +107,7 @@ async function main() {
     }
     const api=base+"/api/jobs/"+id;
     // Deterministic approaching-completion snapshot, followed by the same 100 ready cards.
-    const first=job.clips[0], second=job.clips[1];
+    const first=job.clips[0];
     const clips=Array.from({length:100},(_,i)=>({...first,id:i<2?job.clips[i].id:i.toString(16).padStart(32,"0"),rank:i+1}));
     let active=true;
     await page.route(api,route=>route.fulfill({json:{...job,state:active?"running":"ready",clips:clips.map((c,i)=>
@@ -117,15 +124,8 @@ async function main() {
     await page.waitForFunction(()=>document.querySelectorAll(".poster-play").length===99);
     assert.ok(await page.evaluate(()=>document.querySelector("video")===window.playerBeforePoll &&
       document.activeElement===document.querySelector(".flip") && window.playerBeforePoll.currentTime>.05));
-    // Explicitly bring a queued neighbor into view for the one's-on-screen particle budget.
-    if(!await page.evaluate(()=>window.effects.has("particle-field"))) {
-      await page.locator(".card").nth(1).scrollIntoViewIfNeeded();
-      await page.evaluate(({job,second})=>{
-        const running={...job,state:"running",clips:job.clips.map(c=>c.id===second.id?{...c,state:"queued",artifact:null}:c)};
-        runView(running);runView(job);
-      },{job,second});
-    }
-    assert.ok(await page.evaluate(()=>window.effects.has("particle-field")));
+    await page.locator(".card").nth(1).scrollIntoViewIfNeeded();
+    await page.waitForFunction(()=>window.effects.has("particle-field"));
     await page.getByRole("button",{name:"Reel view"}).click();
     assert.ok(await page.locator(".cylinder").isVisible());
     const center=await page.locator("[data-center]").textContent();
