@@ -78,7 +78,7 @@ class Handler(BaseHTTPRequestHandler):
                   and parts[1] in {"barlow-condensed-semibold.woff2", "dm-sans.woff2",
                                    "OFL-BarlowCondensed.txt", "OFL-DMSans.txt"}):
                 self.file(WEB / "fonts" / parts[1])
-            elif self.command == "GET" and parts[0] in ("", "app.js", "style.css", "theme.js", "example.jpg", "surf-study.jpg"):
+            elif self.command == "GET" and parts[0] in ("", "app.js", "style.css", "cinema.css", "cinema.js", "theme.js", "example.jpg", "surf-study.jpg"):
                 if len(parts) != 1:
                     raise LookupError
                 self.file(WEB / (parts[0] or "index.html"))

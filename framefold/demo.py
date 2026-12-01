@@ -54,10 +54,10 @@ def build(archive, output, name, credit=""):
             </article>""")
     if not cards:
         raise ValueError("The archive contains no verified clips.")
-    index = (WEB / "index.html").read_text()
+    index = (WEB / "index.html").read_text(encoding="utf-8")
     header = index[index.index('  <header'):index.index('</header>') + len('</header>')]
     header = re.sub(r'<a class="button primary rail-new".*?</a>', '', header)
-    header = re.sub(r'<nav.*?</nav>', '', header)
+    header = re.sub(r'<nav.*?</nav>', '', header, flags=re.S)
     header = header.replace('href="#/"', 'href="./"').replace('Checking worker', 'Example run')
     page = f"""<!doctype html>
 <html lang="en" data-theme="charcoal">
@@ -66,7 +66,7 @@ def build(archive, output, name, credit=""):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ClipFarm · Example run</title>
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cinema.css">
 </head>
 <body>
 {header}
@@ -82,8 +82,8 @@ def build(archive, output, name, credit=""):
 </body>
 </html>
 """
-    (output / "index.html").write_text(page)
-    for asset in ("theme.js", "style.css"):
+    (output / "index.html").write_text(page, encoding="utf-8")
+    for asset in ("theme.js", "style.css", "cinema.css"):
         shutil.copy2(WEB / asset, output / asset)
     shutil.copytree(WEB / "fonts", output / "fonts")
     shutil.copy2(archive, output / "clipfarm-clips.zip")
