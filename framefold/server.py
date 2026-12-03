@@ -17,7 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from . import analysis, feedback, imports, media, worker
+from . import analysis, feedback, imports, media, worker, publishing, publishing_api
 from .captions import caption_style
 from .storage import ROOT, db, encode, execute, identifier, init, query
 from .upstream import format_seconds
@@ -79,11 +79,15 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if parts[0] == "api":
                 self.api(parts[1:])
+            elif self.command == "GET" and parts == ["publishing-setup"]:
+                data = (WEB.parent / "docs/publishing-setup.md").read_bytes()
+                self.headers_for(200, "text/plain; charset=utf-8", len(data))
+                self.wfile.write(data)
             elif (self.command == "GET" and len(parts) == 2 and parts[0] == "fonts"
                   and parts[1] in {"barlow-condensed-semibold.woff2", "dm-sans.woff2",
                                    "OFL-BarlowCondensed.txt", "OFL-DMSans.txt"}):
                 self.file(WEB / "fonts" / parts[1])
-            elif self.command == "GET" and parts[0] in ("", "app.js", "style.css", "cinema.css", "cinema.js", "theme.js", "example.jpg", "surf-study.jpg"):
+            elif self.command == "GET" and parts[0] in ("", "app.js", "style.css", "cinema.css", "cinema.js", "theme.js", "publishing.js", "publishing.css", "example.jpg", "surf-study.jpg"):
                 if len(parts) != 1:
                     raise LookupError
                 self.file(WEB / (parts[0] or "index.html"))
@@ -364,6 +368,8 @@ class Handler(BaseHTTPRequestHandler):
         raise LookupError
 
     def api(self, parts):
+        if parts and parts[0] == "publishing":
+            return publishing_api.handle(self, parts[1:])
         if self.command == "GET":
             if len(parts) == 2 and parts[0] == "transfers":
                 with status_lock:
@@ -396,28 +402,74 @@ class Handler(BaseHTTPRequestHandler):
         raise LookupError
 
 
+class _ServerStop(BaseException):
+    """Leave serve_forever from a signal handler without shutdown() deadlocking."""
+
+
+def _request_stop(signum, frame):
+    raise _ServerStop
+
+
+def _stop_children(children):
+    """Stop only children started by this server, including their media tools."""
+    running = []
+    for child in children:
+        if child.poll() is not None:
+            continue
+        running.append(child)
+        try:
+            if os.name == "nt":
+                child.terminate()
+            else:
+                os.killpg(child.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass  # The child exited between poll() and signal delivery.
+    for child in running:
+        try:
+            child.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            try:
+                if os.name == "nt":
+                    child.kill()
+                else:
+                    os.killpg(child.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            child.wait(timeout=5)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-worker", action="store_true")
+    parser.add_argument("--no-publisher", action="store_true")
     args = parser.parse_args()
     os.umask(0o077)
     init()
-    with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
-        process = None if args.no_worker else subprocess.Popen([sys.executable, "-m", "framefold.worker"],
-                                                              start_new_session=os.name != "nt")
-        print(f"ClipFarm · http://127.0.0.1:{server.server_port}", flush=True)
-        try:
-            server.serve_forever()
-        except KeyboardInterrupt:
-            pass
-        finally:
-            if process and process.poll() is None:
-                if os.name == "nt":
-                    process.terminate()
-                else:
-                    os.killpg(process.pid, signal.SIGTERM)
-                process.wait()
+    publishing.init()
+    previous_term = signal.getsignal(signal.SIGTERM)
+    signal.signal(signal.SIGTERM, _request_stop)
+    try:
+        with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
+            children = []
+            try:
+                if not args.no_worker:
+                    children.append(subprocess.Popen([sys.executable, "-m", "framefold.worker"],
+                                                     start_new_session=os.name != "nt"))
+                if not args.no_publisher:
+                    children.append(subprocess.Popen(
+                        [sys.executable, str(WEB.parent / "clipfarm_publish.py"), "--data", str(ROOT)],
+                        start_new_session=os.name != "nt"))
+                print(f"ClipFarm · http://127.0.0.1:{server.server_port}", flush=True)
+                server.serve_forever()
+            except (KeyboardInterrupt, _ServerStop):
+                pass
+            finally:
+                # A repeated SIGTERM must not interrupt cleanup of the other child.
+                signal.signal(signal.SIGTERM, signal.SIG_IGN)
+                _stop_children(children)
+    finally:
+        signal.signal(signal.SIGTERM, previous_term)
 
 
 if __name__ == "__main__":

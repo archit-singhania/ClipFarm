@@ -41,6 +41,14 @@ Open [ClipFarm locally](http://127.0.0.1:8765). The server starts a separate wor
 
 Select **Theme** in the header to change the workspace palette. The five dark options are Charcoal, Oxblood, Petrol, Ultraviolet and Ember. The five light options are Forest, Navy, Porcelain, Matcha and Rosé. Your browser remembers the selection and applies it across open ClipFarm tabs on the same site.
 
+### Publish and schedule videos
+
+Open **Publishing** to attach finished videos, import completed runs, edit post captions and hashtags, and schedule Instagram Reels and YouTube Shorts. Review the actual files, destination text, audience and times, then arm the queue. Missed times are held for rescheduling. The publishing worker runs independently of video rendering.
+
+Follow the [account setup and scheduler guide](docs/publishing-setup.md) for macOS Keychain credentials, Google authorization, the Meta HTTPS helper, and absolute cron/daemon commands. Accounts start disconnected. The Mac must be awake and online when it dispatches posts. Use `--no-publisher` if running the publishing CLI separately; `--no-worker` disables only the clip renderer.
+
+The animation batch renderer at `scripts/final_cartoon_edition.py` rebuilds clean source footage with English character subtitles, or AI film narration when an edit has no dialogue. Word highlights cycle through yellow, cyan and pink. Separate transcript JSON files identify character dialogue and AI narration; source and music attribution stays in posting descriptions, with no on-screen footer. Embedded music is cleared for reuse with attribution; it does not include unlicensed commercial chart recordings.
+
 ### Enable keyless speech captions
 
 Install [whisper.cpp](https://github.com/ggml-org/whisper.cpp) so `whisper-cli` is on PATH. Put the English tiny weights at `data/models/ggml-tiny.en.bin`, or set `CLIPFARM_WHISPER_MODEL` to an absolute path for a compatible local model. The service uses these files offline. A multilingual model is needed for multilingual transcription. When a model is missing, the app can still select visual/audio candidates and displays a caption setup message. Sources without audio skip speech recognition.

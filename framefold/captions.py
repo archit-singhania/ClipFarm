@@ -20,7 +20,7 @@ def caption_style(value):
         raise ValueError("Choose a valid caption style.")
     preset = value.get("preset", "bold")
     defaults = PRESETS[preset] | {"preset": preset, "highlight": "#ffbf55", "position": "auto",
-                                "x": 50, "y": 83, "emphasis": "word"}
+                                "x": 50, "y": 83, "emphasis": "word", "highlight_colors": []}
     style = defaults | {key: value[key] for key in defaults.keys() & value.keys()}
     if (style["font"] not in ("bold", "regular", "mono") or style["position"] not in
             ("auto", "top", "middle", "bottom", "custom") or style["emphasis"] not in ("line", "word")
@@ -32,6 +32,11 @@ def caption_style(value):
     for key in ("color", "highlight"):
         if not isinstance(style[key], str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", style[key]):
             raise ValueError("Choose a valid caption color.")
+    palette = style["highlight_colors"]
+    if (not isinstance(palette, list) or len(palette) > 8 or any(
+            not isinstance(color, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", color)
+            for color in palette)):
+        raise ValueError("Choose up to eight valid caption highlight colors.")
     return style
 
 
@@ -107,7 +112,8 @@ def overlay_inputs(cues, directory, width, height, duration, style):
                     widest = max(draw.textlength(row, font=font) for row in lines.splitlines())
                     start_x = x-left+(widest-length)/2+draw.textlength(line[:match.start()],font=font)
                     mask_draw.text((start_x,y-top+line_index*baseline),match.group(),font=font,fill=255)
-                    image.paste(style["highlight"], (0,0,width,strip), mask)
+                    palette = style.get("highlight_colors") or [style["highlight"]]
+                    image.paste(palette[index % len(palette)], (0,0,width,strip), mask)
                     break
         image.save(directory / name)
         show(name, end-start)

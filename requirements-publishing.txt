@@ -1,0 +1,2 @@
+# Explicit native macOS Keychain backend; no plaintext fallback is used.
+keyring>=25,<26

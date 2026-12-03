@@ -832,18 +832,23 @@ function previewRun(id, pick) {
 }
 async function route(navigate = false) {
   Cinema.dispose();
+  Publishing.dispose();
   if (navigate) window.scrollTo(0,0);
   const token = ++turn;
   clearTimeout(timer);
   const [, section, id, clip] = location.hash.split("/");
   main.classList.toggle("effects-preview",section==="effects");
-  document.querySelector("#nav-generate").toggleAttribute("aria-current", section !== "runs" && section !== "effects");
+  document.querySelector("#nav-generate").toggleAttribute("aria-current", section !== "runs" && section !== "effects" && section !== "publishing");
   document.querySelector("#nav-runs").toggleAttribute("aria-current", section === "runs");
+  document.querySelector("#nav-publishing").toggleAttribute("aria-current", section === "publishing");
   document.querySelectorAll("nav [aria-current]").forEach(link => link.setAttribute("aria-current", "page"));
   api("health").then(status => online(status.online)).catch(() => online(false));
-  document.title = "ClipFarm — " + (section === "effects" ? "Effects preview" : section !== "runs" ? "Clip generator" : clip ? "Clip details" : id ? "Run" : "My runs");
+  document.title = "ClipFarm — " + (section === "publishing" ? "Publishing" : section === "effects" ? "Effects preview" : section !== "runs" ? "Clip generator" : clip ? "Clip details" : id ? "Run" : "My runs");
   document.querySelector("#context").textContent = document.title.split(" — ")[1];
-  if (section === "effects") {
+  if (section === "publishing") {
+    Publishing.mount(main, id || "library", clip);
+  }
+  else if (section === "effects") {
     if(previewSources.has(id)) previewRun(id,clip);
     else effectsHome();
   }
