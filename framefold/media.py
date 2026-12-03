@@ -67,7 +67,7 @@ def probe(path, restricted=True):
     return {"duration_ms": round(duration * 1000), "width": width, "height": height,
             "codec": video["codec_name"], "format": data["format"]["format_name"],
             "video_index": video["index"], "rotation": rotation, "time_base": video["time_base"],
-            "tracks": [{"index": s["index"], "type": s["codec_type"], "codec": s["codec_name"]}
+            "tracks": [{"index": s["index"], "type": s["codec_type"], "codec": s.get("codec_name", "unknown")}
                        for s in data["streams"]],
             "audio": any(s["codec_type"] == "audio" for s in data["streams"])}
 
