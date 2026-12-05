@@ -293,6 +293,11 @@ async function run() {
     await page.evaluate(() => { document.body.style.zoom = "200%"; });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.ok(await page.getByRole("button", { name: /Generate clips/ }).isVisible());
+    await page.locator("#theme-button").click();
+    const zoomedPicker = await page.locator("#theme-picker").boundingBox();
+    assert.ok(zoomedPicker.x >= 0 && zoomedPicker.x + zoomedPicker.width <= 640,
+      "The theme picker must remain entirely visible at 200% zoom.");
+    await page.keyboard.press("Escape");
     const denied = await browser.newContext({ reducedMotion: "reduce" });
     await denied.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new Error("Storage blocked"); } }));
     const fresh = await denied.newPage();

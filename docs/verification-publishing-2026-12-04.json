@@ -1,0 +1,102 @@
+{
+  "started_at": "2026-12-04T02:42:17.911Z",
+  "mode": "isolated HTTP and browser; fake social providers",
+  "checks": [
+    {
+      "name": "Streaming video upload and content-hash deduplication",
+      "passed": true
+    },
+    {
+      "name": "Video range playback, attachment download, owner isolation and origin guard",
+      "passed": true
+    },
+    {
+      "name": "Actual browser video decode and playback",
+      "passed": true
+    },
+    {
+      "name": "Timezone and cron schedule preview through UI",
+      "passed": true
+    },
+    {
+      "name": "Caption template persistence",
+      "passed": true
+    },
+    {
+      "name": "Draft creation with separate post captions, hashtags, audience and platform overrides",
+      "passed": true
+    },
+    {
+      "name": "Per-post editing and reorder preserve chosen publishing slots",
+      "passed": true
+    },
+    {
+      "name": "Review and arm gate, private preparation, pause and resume, both destinations published exactly once",
+      "passed": true
+    },
+    {
+      "name": "Delivery history contains per-platform links and attempt records",
+      "passed": true
+    },
+    {
+      "name": "Missed slots hold without catchup and require a fresh schedule and review",
+      "passed": true
+    },
+    {
+      "name": "Individual post and remaining batch cancellation",
+      "passed": true
+    },
+    {
+      "name": "Unknown publication result is held, explicitly reconciled and never blindly reposted",
+      "passed": true
+    },
+    {
+      "name": "Queue owner isolation over actual HTTP",
+      "passed": true
+    },
+    {
+      "name": "All five Publishing screens fit320 and390pixels plus640pixels at200percent zoom",
+      "passed": true
+    },
+    {
+      "name": "No uncaught browser JavaScript exceptions",
+      "passed": true
+    },
+    {
+      "name": "Actual app publisher health and setup guide respond; no real account mutations",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "/tmp/clipfarm-audit-publishing-desktop-library.png",
+    "/tmp/clipfarm-audit-publishing-desktop-history.png",
+    "/tmp/clipfarm-audit-publishing-mobile-accounts.png"
+  ],
+  "accessibility": [
+    {
+      "screen": "desktop library",
+      "violations": []
+    },
+    {
+      "screen": "desktop composer",
+      "violations": []
+    },
+    {
+      "screen": "desktop delivery history",
+      "violations": []
+    },
+    {
+      "screen": "mobile accounts",
+      "violations": []
+    }
+  ],
+  "live": {
+    "publisher_online": true,
+    "connected_accounts": 0,
+    "setup_guide_http": 200
+  },
+  "accessibility_severe_count": 0,
+  "passed": true,
+  "completed_at": "2026-12-04T02:42:28.845Z",
+  "server_stderr": ""
+}

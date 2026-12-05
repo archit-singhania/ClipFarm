@@ -2,6 +2,6 @@
   "name": "clipfarm-browser-checks",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "test": "node check.cjs" },
+  "scripts": { "test": "node check.cjs", "test:cinema": "node cinema.cjs", "test:effects-slow": "node effects-slow.cjs", "test:publishing": "node publishing-e2e.cjs", "test:gallery": "node gallery-e2e.cjs" },
   "devDependencies": { "axe-core": "4.10.3", "playwright-core": "1.56.1" }
 }

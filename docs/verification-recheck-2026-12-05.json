@@ -1,0 +1,126 @@
+{
+  "review_date_local": "2026-12-05",
+  "timezone": "Asia/Kolkata",
+  "recorded_at_utc": "2026-12-05T00:55:07.244643+00:00",
+  "scope": "User selected local checks first; no social accounts connected or real posts sent.",
+  "passed": true,
+  "python": {
+    "cases": 94,
+    "skipped": 0,
+    "seconds": 359.073
+  },
+  "browser": {
+    "responsive_theme_route_checks": 240,
+    "automated_accessibility_scans": 86,
+    "publishing_scenario_groups": 16,
+    "publishing_accessibility_findings": 0,
+    "real_video_playbacks": 100,
+    "decoded_seek_frames": 300,
+    "film_filters": 14,
+    "all_ten_effects": true,
+    "controlled_slow_frame_regression": true
+  },
+  "native_keychain_dummy_roundtrip": true,
+  "scheduler_cli_from_unrelated_directory": {
+    "exit_code": 0,
+    "operations": 0
+  },
+  "media": {
+    "count": 100,
+    "distinct_sha256": 100,
+    "character_dialogue_clips": 40,
+    "ai_narration_clips": 60,
+    "music_tracks": 21,
+    "passed": true
+  },
+  "archive": {
+    "path": "/Users/architsinghania/Documents/ClipFarm/data/exports/ClipFarm-100-HD-Animation-Shorts.zip",
+    "bytes": 1962544432,
+    "sha256": "24e54710eb324019fd073e69b534aa7bf025b33fef6620e3d0c840245297dba0",
+    "video_entries": 100,
+    "crc_passed": true,
+    "all_600_media_sidecar_hashes_match": true,
+    "unique_entry_names": true,
+    "refreshed_gallery_matches_folder": true,
+    "gallery_rechecked_at_utc": "2026-12-04T15:06:18.763514+00:00"
+  },
+  "live_services": {
+    "publisher_online": true,
+    "connected_accounts": 0,
+    "setup_guide_http": 200
+  },
+  "remaining_live_checks": [
+    "Account authorization",
+    "Instagram HTTPS helper deployment and actual callback",
+    "Provider token refresh",
+    "Approved real upload/publication",
+    "Unattended cron/session access"
+  ],
+  "music_scope": "21 licensed tracks; not every commercial trending recording from2020\u20132026.",
+  "animation_observer_proof": [
+    {
+      "observer": "original",
+      "particle_events": [
+        {
+          "type": "actual-paint",
+          "time": 844.5,
+          "elapsed": 0.09999990463256836,
+          "observed": 0
+        },
+        {
+          "type": "actual-paint",
+          "time": 1347.7000000476837,
+          "elapsed": 503.2999999523163,
+          "observed": 0
+        },
+        {
+          "type": "removed",
+          "elapsed": 1006.7000000476837,
+          "observed": 1
+        }
+      ],
+      "passed": false,
+      "error": "page.waitForFunction: Timeout 5000ms exceeded.\n    at painted (/Users/architsinghania/Documents/ClipFarm/tests/browser/effects.cjs:36:32)\n    at checkEffects (/Users/architsinghania/Documents/ClipFarm/tests/browser/effects.cjs:69:11)\n    at async /private/tmp/clipfarm-effects-observer-proof.cjs:23:8"
+    },
+    {
+      "observer": "initial-snapshot",
+      "particle_events": [
+        {
+          "type": "actual-paint",
+          "time": 589.5999999046326,
+          "elapsed": 0.09999990463256836,
+          "observed": 0
+        },
+        {
+          "type": "actual-paint",
+          "time": 1092,
+          "elapsed": 502.40000009536743,
+          "observed": 1
+        },
+        {
+          "type": "removed",
+          "elapsed": 1004.2999999523163,
+          "observed": 2
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "framefold/gallery.py": "74fa1d6be071552d17670f2adce121444e017c2112c238b3607d7e3013dd4e0e",
+    "framefold/server.py": "d5fe4a9a8f59f98ada50dc0f8618a44298e2bb44c933e3e3a008a5d0605aa317",
+    "framefold/publisher.py": "4aaf52365ff86d9b3c957bb40433fcafa9b0403ff4e5d8f506c217ff28ef4097",
+    "framefold/publishing.py": "e7b31203fd8bf7c9b79a02c67fe7644d87829872d5c20588798c0425518c4752",
+    "framefold/social_providers.py": "5cd6fa9ecccd7844246eca47f0e37012d9ff6527016b26a2c1df566f179291dc",
+    "web/app.js": "ec1688d8a87bbc72aaab9fb4a598fb35dd65f4f51d773b92301c6ea92b9a0f75",
+    "web/cinema.js": "477e2ca8b92ac89b6039c8d4d6bae087efb18ea639860166d542498e6d65c7c8",
+    "web/cinema.css": "f41ec2503386c943d7e2d04ae66b25d00bb838c139a1ac9f61c4cd83e8a74c32",
+    "web/publishing.js": "d7e7f9fd27d84928ca482db81458baa854a289064c9a03af2eecdec63fa4a256",
+    "web/publishing.css": "dd77710107e37ffcebc0ee27f52f5ebe35d75de5e23c82d297fb1393b53691cb",
+    "tests/browser/effects.cjs": "9f5fb0923c84439a888ef248d96e8b9873a92864dfb77c491704bb3917428d3c",
+    "tests/browser/effects-slow.cjs": "4886c0c02eaadedd5bfe78a57b70c7aa72081ee74e141209da2fd51fe5aa26b6",
+    "docs/premium-ui-action-plan.md": "cc5edfa66420986b0d5b62b8ecc19fc15ea3c6dc3492953dd07969febecf20de"
+  },
+  "premium_ui_plan": "docs/premium-ui-action-plan.md",
+  "redesign_implemented": false
+}

@@ -29,7 +29,9 @@ module.exports = async function checkEffects(context, base) {
           if(hash && !frames.includes(hash)) frames.push(hash);
           requestAnimationFrame(sample);
         }
-        requestAnimationFrame(sample);
+        // paintEffect draws once synchronously. Capture it before the next RAF
+        // replaces it; otherwise two real paints can look like a single frame.
+        sample();
       }
     }).observe(document,{childList:true,subtree:true});
   });

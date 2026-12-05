@@ -49,6 +49,8 @@ Follow the [account setup and scheduler guide](docs/publishing-setup.md) for mac
 
 The animation batch renderer at `scripts/final_cartoon_edition.py` rebuilds clean source footage with English character subtitles, or AI film narration when an edit has no dialogue. Word highlights cycle through yellow, cyan and pink. Separate transcript JSON files identify character dialogue and AI narration; source and music attribution stays in posting descriptions, with no on-screen footer. Embedded music is cleared for reuse with attribution; it does not include unlicensed commercial chart recordings.
 
+To browse the completed 100-clip batch, run `.venv/bin/python -m framefold.gallery --port 8877` from the project folder, then open [the gallery](http://127.0.0.1:8877/). Its read-only server supports byte ranges for seeking. The gallery does not run the publishing queue.
+
 ### Enable keyless speech captions
 
 Install [whisper.cpp](https://github.com/ggml-org/whisper.cpp) so `whisper-cli` is on PATH. Put the English tiny weights at `data/models/ggml-tiny.en.bin`, or set `CLIPFARM_WHISPER_MODEL` to an absolute path for a compatible local model. The service uses these files offline. A multilingual model is needed for multilingual transcription. When a model is missing, the app can still select visual/audio candidates and displays a caption setup message. Sources without audio skip speech recognition.

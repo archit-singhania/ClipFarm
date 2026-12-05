@@ -1,0 +1,2685 @@
+{
+  "checked_at_utc": "2026-12-04T14:59:58.291Z",
+  "base": "http://127.0.0.1:8877",
+  "clips": [
+    {
+      "number": 1,
+      "file": "001-the-gentle-giant-trick.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 2,
+      "file": "002-a-hero-without-a-speech.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 3,
+      "file": "003-why-the-quiet-moment-matters.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 4,
+      "file": "004-tiny-trouble-huge-confidence.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 5,
+      "file": "005-the-reaction-is-the-punchline.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 6,
+      "file": "006-watch-the-ears.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 7,
+      "file": "007-when-patience-finally-runs-out.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 8,
+      "file": "008-revenge-needs-a-blueprint.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 4,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 6,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 8,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 9,
+      "file": "009-big-paws-precise-work.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 10,
+      "file": "010-confidence-before-the-reversal.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 4,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 6,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 8,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 11,
+      "file": "011-the-forest-becomes-the-prop.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 12,
+      "file": "012-the-pause-before-impact.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 13,
+      "file": "013-a-chase-needs-clear-shapes.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 14,
+      "file": "014-bring-back-the-peaceful-bunny.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 15,
+      "file": "015-a-journey-begins-with-a-question.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 16,
+      "file": "016-the-cost-of-the-mountain.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 17,
+      "file": "017-why-the-stranger-listens.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 18,
+      "file": "018-the-smallest-rescue.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 19,
+      "file": "019-a-dragon-that-feels-like-a-pet.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 20,
+      "file": "020-trust-is-built-in-small-moments.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 7,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 9,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 21,
+      "file": "021-make-the-world-feel-enormous.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 22,
+      "file": "022-the-journey-changes-its-mood.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 23,
+      "file": "023-determination-has-a-shadow.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 24,
+      "file": "024-the-cave-controls-the-reveal.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 25,
+      "file": "025-a-familiar-shape-a-new-scale.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 26,
+      "file": "026-action-with-an-emotional-question.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 27,
+      "file": "027-the-danger-of-certainty.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 28,
+      "file": "028-what-the-ending-leaves-behind.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 29,
+      "file": "029-fairy-tale-with-a-modern-engine.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 30,
+      "file": "030-red-hair-as-a-visual-anchor.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 31,
+      "file": "031-why-limited-movement-can-work.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.054688,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 32,
+      "file": "032-an-ordinary-goodbye-in-an-odd-world.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 33,
+      "file": "033-the-machine-changes-the-mood.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 34,
+      "file": "034-boots-before-the-big-reveal.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 35,
+      "file": "035-closeups-make-a-decision-feel-larger.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 36,
+      "file": "036-the-room-tells-a-second-story.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 37,
+      "file": "037-small-person-enormous-machine.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 38,
+      "file": "038-the-hand-makes-the-machine-personal.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 39,
+      "file": "039-curiosity-can-become-the-obstacle.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 40,
+      "file": "040-a-reveal-should-change-the-question.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 41,
+      "file": "041-a-fantasy-world-without-a-lecture.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 7,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 9,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 42,
+      "file": "042-a-dog-makes-the-world-believable.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 43,
+      "file": "043-the-forest-is-part-of-the-cast.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 44,
+      "file": "044-make-the-human-feel-small.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 7,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 9,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 45,
+      "file": "045-light-can-be-an-instruction.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 46,
+      "file": "046-the-courage-is-in-continuing.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 47,
+      "file": "047-let-the-landscape-deliver-the-payoff.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 48,
+      "file": "048-a-season-changes-the-whole-feeling.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 49,
+      "file": "049-a-guide-is-not-always-a-safe-guide.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 50,
+      "file": "050-the-world-is-made-of-connections.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 51,
+      "file": "051-a-conversation-inside-a-machine.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 52,
+      "file": "052-beautiful-does-not-mean-comfortable.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 53,
+      "file": "053-an-impossible-space-still-needs-clarity.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 54,
+      "file": "054-walking-can-reveal-a-relationship.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 55,
+      "file": "055-when-explanations-stop-reassuring.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 8,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 10,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 12,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 56,
+      "file": "056-look-at-the-difference-in-posture.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 57,
+      "file": "057-a-world-built-around-a-belief.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 58,
+      "file": "058-the-argument-becomes-the-action.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 59,
+      "file": "059-control-is-different-from-understanding.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 60,
+      "file": "060-a-huge-landscape-can-feel-lonely.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 61,
+      "file": "061-fur-can-carry-a-performance.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 62,
+      "file": "062-the-weather-is-doing-emotional-work.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 63,
+      "file": "063-the-stranger-changes-the-rhythm.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 64,
+      "file": "064-a-sales-pitch-in-a-strange-place.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 65,
+      "file": "065-the-reaction-tells-us-how-to-listen.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 7,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 9,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 66,
+      "file": "066-a-choice-needs-room-to-breathe.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 67,
+      "file": "067-the-object-that-changes-the-story.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 7,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 9,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 68,
+      "file": "068-the-last-quiet-moment-before-change.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 69,
+      "file": "069-a-transformation-needs-a-point-of-view.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 70,
+      "file": "070-change-the-world-keep-the-question.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.054688,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 71,
+      "file": "071-a-plan-already-looks-suspicious.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 72,
+      "file": "072-confidence-is-a-dangerous-prop.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 73,
+      "file": "073-two-personalities-one-problem.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 7,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 9,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 74,
+      "file": "074-let-the-machine-complicate-the-joke.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 75,
+      "file": "075-why-cartoon-physics-needs-consistency.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 76,
+      "file": "076-a-world-explained-through-wear.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 77,
+      "file": "077-a-silhouette-can-make-the-threat.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 78,
+      "file": "078-speed-needs-a-contrast.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 79,
+      "file": "079-machines-can-have-body-language.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 80,
+      "file": "080-the-chase-is-also-worldbuilding.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 81,
+      "file": "081-the-ordinary-place-is-the-disguise.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 82,
+      "file": "082-suspicion-is-a-way-of-looking.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 4,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 6,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 8,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 83,
+      "file": "083-a-fight-needs-readable-geography.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 4,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 6,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 8,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 84,
+      "file": "084-a-prop-can-finish-the-joke.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 10,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 12,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 14,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 85,
+      "file": "085-a-bold-shape-tells-a-fast-story.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 10,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 12,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 14,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 86,
+      "file": "086-the-pose-is-part-of-the-action.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 87,
+      "file": "087-exaggeration-can-make-motion-clearer.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 88,
+      "file": "088-an-action-beat-needs-a-response.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 4,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 6,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 8,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 89,
+      "file": "089-an-argument-you-can-read-without-words.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 4,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 6,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 8,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 90,
+      "file": "090-the-listener-can-steal-the-scene.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 6,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 8,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 10,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 91,
+      "file": "091-being-right-can-become-the-joke.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 92,
+      "file": "092-a-memory-does-not-move-in-a-straight-line.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 93,
+      "file": "093-why-a-changing-background-can-hurt.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 94,
+      "file": "094-an-ordinary-object-can-hold-the-story.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 95,
+      "file": "095-one-small-goal-is-enough.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 96,
+      "file": "096-the-smallest-character-changes-the-balance.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 97,
+      "file": "097-the-best-solution-changes-the-attitude.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 98,
+      "file": "098-a-tiny-obstacle-can-own-the-frame.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 4,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 6,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 8,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 99,
+      "file": "099-every-attempt-should-change-something.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "number": 100,
+      "file": "100-a-payoff-needs-a-clear-before-and-after.mp4",
+      "width": 1080,
+      "height": 1920,
+      "duration": 60.021354,
+      "range_bytes_verified": true,
+      "decoded_frame_samples": [
+        {
+          "time": 0.254688,
+          "presentedFrames": 3,
+          "error": null
+        },
+        {
+          "time": 30.021354,
+          "presentedFrames": 5,
+          "error": null
+        },
+        {
+          "time": 58.521354,
+          "presentedFrames": 7,
+          "error": null
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "filters": [
+    {
+      "film": "big-buck-bunny",
+      "count": 14,
+      "passed": true
+    },
+    {
+      "film": "sintel",
+      "count": 14,
+      "passed": true
+    },
+    {
+      "film": "morevna-english",
+      "count": 12,
+      "passed": true
+    },
+    {
+      "film": "spring",
+      "count": 8,
+      "passed": true
+    },
+    {
+      "film": "elephants-dream",
+      "count": 11,
+      "passed": true
+    },
+    {
+      "film": "cosmos-laundromat",
+      "count": 11,
+      "passed": true
+    },
+    {
+      "film": "wing-it",
+      "count": 5,
+      "passed": true
+    },
+    {
+      "film": "charge",
+      "count": 5,
+      "passed": true
+    },
+    {
+      "film": "agent-327",
+      "count": 4,
+      "passed": true
+    },
+    {
+      "film": "hero",
+      "count": 4,
+      "passed": true
+    },
+    {
+      "film": "glass-half",
+      "count": 3,
+      "passed": true
+    },
+    {
+      "film": "coffee-run",
+      "count": 3,
+      "passed": true
+    },
+    {
+      "film": "caminandes-3",
+      "count": 3,
+      "passed": true
+    },
+    {
+      "film": "caminandes-2",
+      "count": 3,
+      "passed": true
+    }
+  ],
+  "summary": {
+    "clips": 100,
+    "film_filters": 14,
+    "decoded_frame_samples": 300,
+    "passed": true
+  }
+}

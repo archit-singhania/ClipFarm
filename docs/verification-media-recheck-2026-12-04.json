@@ -1,0 +1,6858 @@
+{
+  "checked_at_utc": "2026-12-04T14:59:15.022715+00:00",
+  "edition": "cartoon-dialogue-narration-4",
+  "method": "Independent actual-file ffprobe, full ffmpeg -xerror video/audio decode with decoded astats, subtitle parsers, MP4 atom layout, SHA-256 and ZIP CRC.",
+  "limitations": [
+    "Automated full decoding is not human review of every spoken word or every scene.",
+    "Black-edge checks sample six decoded frames per clip; the 100 caption-time visual samples support a footer inspection.",
+    "This audit verifies media deliverables; live social publication and account authorization require separate connected-account tests.",
+    "Embedded music is the licensed 21-track selection, not a complete set of commercial trending recordings from 2020 through 2026."
+  ],
+  "clips": [
+    {
+      "number": 1,
+      "file": "001-the-gentle-giant-trick.mp4",
+      "sha256": "94830258215992708bb1d2fb6eef9a20ce603d3791bab9b8dc4f7d4f7fa4640c",
+      "bytes": 20035890,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122035,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.338025,
+        "rms_dbfs": -18.631989,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 16,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Monkeys Spinning Monkeys",
+      "sampled_edge_luma": [
+        {
+          "top": 93.17078189300412,
+          "bottom": 143.49382716049385
+        },
+        {
+          "top": 207.27366255144034,
+          "bottom": 199.31995884773664
+        },
+        {
+          "top": 201.21399176954733,
+          "bottom": 70.47222222222221
+        },
+        {
+          "top": 202.34979423868313,
+          "bottom": 91.09567901234568
+        },
+        {
+          "top": 103.38683127572017,
+          "bottom": 237.8456790123457
+        },
+        {
+          "top": 123.55658436213992,
+          "bottom": 120.89609053497942
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.85,
+      "seconds_to_audit": 4.94
+    },
+    {
+      "number": 2,
+      "file": "002-a-hero-without-a-speech.mp4",
+      "sha256": "f8c9b289b8bb9da9985f9b7927fd17f3c336f315041eba466f90201cba674c39",
+      "bytes": 20345019,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122045,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.409647,
+        "rms_dbfs": -18.76491,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 14,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Fluffing a Duck",
+      "sampled_edge_luma": [
+        {
+          "top": 145.59053497942386,
+          "bottom": 154.36625514403292
+        },
+        {
+          "top": 110.0895061728395,
+          "bottom": 118.37654320987654
+        },
+        {
+          "top": 205.73868312757202,
+          "bottom": 85.67592592592592
+        },
+        {
+          "top": 205.74074074074073,
+          "bottom": 85.75617283950618
+        },
+        {
+          "top": 224.37860082304528,
+          "bottom": 184.5956790123457
+        },
+        {
+          "top": 199.37962962962965,
+          "bottom": 113.84156378600824
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 4.94
+    },
+    {
+      "number": 3,
+      "file": "003-why-the-quiet-moment-matters.mp4",
+      "sha256": "0a00d44a6b68220e898b7367979cc788815902654a6a891ff6fd57840542ee25",
+      "bytes": 21150530,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122117,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.114687,
+        "rms_dbfs": -18.789058,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 13,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Sneaky Snitch",
+      "sampled_edge_luma": [
+        {
+          "top": 205.74074074074073,
+          "bottom": 85.75617283950618
+        },
+        {
+          "top": 224.2098765432099,
+          "bottom": 184.58333333333334
+        },
+        {
+          "top": 199.38065843621396,
+          "bottom": 113.88271604938272
+        },
+        {
+          "top": 154.12037037037035,
+          "bottom": 143.00925925925927
+        },
+        {
+          "top": 72.87962962962963,
+          "bottom": 157.5761316872428
+        },
+        {
+          "top": 74.6574074074074,
+          "bottom": 156.64197530864197
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 5.15
+    },
+    {
+      "number": 4,
+      "file": "004-tiny-trouble-huge-confidence.mp4",
+      "sha256": "9bc14ddc48a5c31e51e846c3261f4889cdc7c62ecc56f283678a62aced4ff548",
+      "bytes": 22356528,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122567,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.311095,
+        "rms_dbfs": -19.20026,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Scheming Weasel (faster version)",
+      "sampled_edge_luma": [
+        {
+          "top": 154.13683127572017,
+          "bottom": 143.0185185185185
+        },
+        {
+          "top": 72.65946502057614,
+          "bottom": 157.40843621399176
+        },
+        {
+          "top": 74.65123456790123,
+          "bottom": 156.64609053497944
+        },
+        {
+          "top": 206.71090534979422,
+          "bottom": 125.03292181069959
+        },
+        {
+          "top": 207.35493827160494,
+          "bottom": 118.41255144032921
+        },
+        {
+          "top": 211.6687242798354,
+          "bottom": 151.14094650205763
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 5.23
+    },
+    {
+      "number": 5,
+      "file": "005-the-reaction-is-the-punchline.mp4",
+      "sha256": "c84f5b65bba2ca281e1111fd9a8eeb3dfb25ee29bed8cd3c4ac93902e91cd5b2",
+      "bytes": 20800635,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122866,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.89796,
+        "rms_dbfs": -18.96111,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 14,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "The Builder",
+      "sampled_edge_luma": [
+        {
+          "top": 206.71707818930042,
+          "bottom": 125.01028806584361
+        },
+        {
+          "top": 207.34979423868313,
+          "bottom": 118.39814814814814
+        },
+        {
+          "top": 211.66975308641975,
+          "bottom": 151.05864197530863
+        },
+        {
+          "top": 202.57921810699588,
+          "bottom": 118.46913580246913
+        },
+        {
+          "top": 220.44650205761317,
+          "bottom": 171.10288065843622
+        },
+        {
+          "top": 218.52880658436212,
+          "bottom": 132.11625514403292
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 6.23
+    },
+    {
+      "number": 6,
+      "file": "006-watch-the-ears.mp4",
+      "sha256": "8d92cd1ac6e6d4a7190431ef0d8f6593f44b8c753ed85a7ab8b802aa20d7be28",
+      "bytes": 20236960,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122223,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.896585,
+        "rms_dbfs": -19.328969,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Merry Go",
+      "sampled_edge_luma": [
+        {
+          "top": 202.50925925925927,
+          "bottom": 118.36213991769547
+        },
+        {
+          "top": 220.4722222222222,
+          "bottom": 171.01234567901236
+        },
+        {
+          "top": 218.52674897119343,
+          "bottom": 132.11625514403292
+        },
+        {
+          "top": 195.66563786008228,
+          "bottom": 157.19238683127574
+        },
+        {
+          "top": 125.57818930041152,
+          "bottom": 139.3456790123457
+        },
+        {
+          "top": 101.90534979423869,
+          "bottom": 128.38477366255142
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 6.28
+    },
+    {
+      "number": 7,
+      "file": "007-when-patience-finally-runs-out.mp4",
+      "sha256": "1df087fb3726beb631b04455109fbd7e6a38e08d8503a7a779854a4290c47628",
+      "bytes": 21844388,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121422,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.198259,
+        "rms_dbfs": -17.78973,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 14,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Carefree",
+      "sampled_edge_luma": [
+        {
+          "top": 195.66563786008228,
+          "bottom": 157.19238683127574
+        },
+        {
+          "top": 125.6059670781893,
+          "bottom": 139.32201646090536
+        },
+        {
+          "top": 101.97427983539096,
+          "bottom": 128.3858024691358
+        },
+        {
+          "top": 68.69650205761316,
+          "bottom": 104.63683127572017
+        },
+        {
+          "top": 104.41152263374487,
+          "bottom": 98.76234567901236
+        },
+        {
+          "top": 104.88888888888887,
+          "bottom": 80.02160493827161
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 7.52
+    },
+    {
+      "number": 8,
+      "file": "008-revenge-needs-a-blueprint.mp4",
+      "sha256": "a1d6a497cc1a972427ec61123c0172b409e972cafa3ddf78c44c86755081c95e",
+      "bytes": 22380533,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121812,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.505974,
+        "rms_dbfs": -19.656965,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 14,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Monkeys Spinning Monkeys",
+      "sampled_edge_luma": [
+        {
+          "top": 68.5462962962963,
+          "bottom": 104.64917695473251
+        },
+        {
+          "top": 104.42798353909465,
+          "bottom": 98.72427983539096
+        },
+        {
+          "top": 104.88786008230453,
+          "bottom": 79.98765432098766
+        },
+        {
+          "top": 113.25925925925925,
+          "bottom": 57.69958847736626
+        },
+        {
+          "top": 235.7685185185185,
+          "bottom": 111.92592592592592
+        },
+        {
+          "top": 73.98662551440329,
+          "bottom": 100.87242798353908
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 7.67
+    },
+    {
+      "number": 9,
+      "file": "009-big-paws-precise-work.mp4",
+      "sha256": "c14db5d78126dba38f2464983d1948e7c805b6d02b3ed00f77578e92422eede1",
+      "bytes": 22410336,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122673,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.359245,
+        "rms_dbfs": -19.835814,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Fluffing a Duck",
+      "sampled_edge_luma": [
+        {
+          "top": 113.26440329218106,
+          "bottom": 57.54526748971193
+        },
+        {
+          "top": 235.7674897119342,
+          "bottom": 111.74074074074072
+        },
+        {
+          "top": 73.98765432098766,
+          "bottom": 100.89300411522633
+        },
+        {
+          "top": 92.96810699588478,
+          "bottom": 155.43621399176956
+        },
+        {
+          "top": 142.2263374485597,
+          "bottom": 72.25823045267491
+        },
+        {
+          "top": 115.49382716049382,
+          "bottom": 139.84465020576133
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 10.13
+    },
+    {
+      "number": 10,
+      "file": "010-confidence-before-the-reversal.mp4",
+      "sha256": "0e7f8230f8e82438adcefdd3bf95aab7f07d8a95c7c293637a0b4e864acc96be",
+      "bytes": 22346099,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122949,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.120118,
+        "rms_dbfs": -18.527273,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Sneaky Snitch",
+      "sampled_edge_luma": [
+        {
+          "top": 93.00308641975307,
+          "bottom": 155.4454732510288
+        },
+        {
+          "top": 142.2829218106996,
+          "bottom": 72.24074074074075
+        },
+        {
+          "top": 115.49382716049382,
+          "bottom": 139.84465020576133
+        },
+        {
+          "top": 71.86213991769547,
+          "bottom": 144.26543209876544
+        },
+        {
+          "top": 103.11522633744856,
+          "bottom": 124.2067901234568
+        },
+        {
+          "top": 101.701646090535,
+          "bottom": 110.1059670781893
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 10.09
+    },
+    {
+      "number": 11,
+      "file": "011-the-forest-becomes-the-prop.mp4",
+      "sha256": "a6ba20de6b9aa8a8167a8729e8ec51cd2fb5edc2a38695686bddbc0f8ecbcc11",
+      "bytes": 21114768,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122490,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.021404,
+        "rms_dbfs": -19.895494,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 14,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Scheming Weasel (faster version)",
+      "sampled_edge_luma": [
+        {
+          "top": 71.82098765432099,
+          "bottom": 144.25720164609052
+        },
+        {
+          "top": 103.09979423868312,
+          "bottom": 124.24382716049384
+        },
+        {
+          "top": 101.68930041152264,
+          "bottom": 109.91666666666667
+        },
+        {
+          "top": 79.03292181069959,
+          "bottom": 74.28909465020577
+        },
+        {
+          "top": 206.3179012345679,
+          "bottom": 82.42078189300412
+        },
+        {
+          "top": 170.86316872427983,
+          "bottom": 116.85185185185185
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 9.48
+    },
+    {
+      "number": 12,
+      "file": "012-the-pause-before-impact.mp4",
+      "sha256": "e0ec8633adcb860d5a1c8c63d2cd3a64eb6a922d146d4fa55e51fbf97f53cf06",
+      "bytes": 20841340,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122113,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.171295,
+        "rms_dbfs": -18.109596,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "The Builder",
+      "sampled_edge_luma": [
+        {
+          "top": 79.01748971193416,
+          "bottom": 74.64197530864197
+        },
+        {
+          "top": 206.3179012345679,
+          "bottom": 82.27263374485597
+        },
+        {
+          "top": 170.83333333333334,
+          "bottom": 116.88477366255144
+        },
+        {
+          "top": 188.7582304526749,
+          "bottom": 135.47530864197532
+        },
+        {
+          "top": 196.8724279835391,
+          "bottom": 151.7417695473251
+        },
+        {
+          "top": 59.668724279835395,
+          "bottom": 47.91152263374485
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.85,
+      "seconds_to_audit": 9.48
+    },
+    {
+      "number": 13,
+      "file": "013-a-chase-needs-clear-shapes.mp4",
+      "sha256": "7cb9ba2d266fe782a95311645efe89ed06374fb2641a102acca2ca7a0d2d54fc",
+      "bytes": 22093829,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121940,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.350795,
+        "rms_dbfs": -19.243105,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Merry Go",
+      "sampled_edge_luma": [
+        {
+          "top": 188.40329218107,
+          "bottom": 135.79526748971193
+        },
+        {
+          "top": 196.8724279835391,
+          "bottom": 151.7417695473251
+        },
+        {
+          "top": 59.59773662551441,
+          "bottom": 47.81481481481482
+        },
+        {
+          "top": 166.16975308641975,
+          "bottom": 188.78497942386832
+        },
+        {
+          "top": 176.59979423868313,
+          "bottom": 178.00925925925927
+        },
+        {
+          "top": 59.79423868312757,
+          "bottom": 126.05452674897121
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.885,
+      "seconds_to_audit": 18.05
+    },
+    {
+      "number": 14,
+      "file": "014-bring-back-the-peaceful-bunny.mp4",
+      "sha256": "f2e5ca7b760732608122364e07d88e652db5b7d317ceb0e6fab8fb084fd6ca63",
+      "bytes": 21367169,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121843,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.283757,
+        "rms_dbfs": -19.968156,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 14,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Carefree",
+      "sampled_edge_luma": [
+        {
+          "top": 166.190329218107,
+          "bottom": 188.9320987654321
+        },
+        {
+          "top": 176.6522633744856,
+          "bottom": 177.97942386831278
+        },
+        {
+          "top": 59.823045267489704,
+          "bottom": 126.1111111111111
+        },
+        {
+          "top": 57.75720164609053,
+          "bottom": 97.54012345679013
+        },
+        {
+          "top": 73.2253086419753,
+          "bottom": 124.49382716049384
+        },
+        {
+          "top": 145.91255144032922,
+          "bottom": 172.5462962962963
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.966,
+      "seconds_to_audit": 18.19
+    },
+    {
+      "number": 15,
+      "file": "015-a-journey-begins-with-a-question.mp4",
+      "sha256": "c3faef133f54015b08e5718170252314fe6a7b01cdacdb6fae6a16a2e30c5fd2",
+      "bytes": 14385539,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121900,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.524286,
+        "rms_dbfs": -19.76247,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Dream Culture",
+      "sampled_edge_luma": [
+        {
+          "top": 199.84362139917695,
+          "bottom": 55.61213991769548
+        },
+        {
+          "top": 195.1543209876543,
+          "bottom": 93.7201646090535
+        },
+        {
+          "top": 185.23559670781893,
+          "bottom": 62.47325102880658
+        },
+        {
+          "top": 97.52674897119341,
+          "bottom": 99.36728395061728
+        },
+        {
+          "top": 91.80041152263374,
+          "bottom": 41.7962962962963
+        },
+        {
+          "top": 133.9866255144033,
+          "bottom": 131.20473251028807
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.908,
+      "seconds_to_audit": 15.73
+    },
+    {
+      "number": 16,
+      "file": "016-the-cost-of-the-mountain.mp4",
+      "sha256": "c23a4f81f958c8bc29b1f63c2ae9650d0cae64f1abf3dc4c66d84bf30501f715",
+      "bytes": 12366864,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122063,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.277348,
+        "rms_dbfs": -19.926523,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 18,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "At Rest",
+      "sampled_edge_luma": [
+        {
+          "top": 133.9866255144033,
+          "bottom": 131.20473251028807
+        },
+        {
+          "top": 130.7716049382716,
+          "bottom": 126.64917695473252
+        },
+        {
+          "top": 46.76543209876544,
+          "bottom": 29.792181069958847
+        },
+        {
+          "top": 24.46502057613169,
+          "bottom": 115.92283950617282
+        },
+        {
+          "top": 66.90123456790123,
+          "bottom": 9.709876543209875
+        },
+        {
+          "top": 19.28497942386831,
+          "bottom": 30.757201646090536
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 22.5,
+      "seconds_to_audit": 14.41
+    },
+    {
+      "number": 17,
+      "file": "017-why-the-stranger-listens.mp4",
+      "sha256": "29fceb112376cc7379ca0708ba6e9fa7ff89c8ff4997649b79c156fcb9eb5019",
+      "bytes": 19312434,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122650,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.097448,
+        "rms_dbfs": -21.077921,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 9,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Heartbreaking",
+      "sampled_edge_luma": [
+        {
+          "top": 19.279835390946502,
+          "bottom": 30.742798353909464
+        },
+        {
+          "top": 121.96090534979425,
+          "bottom": 44.47633744855967
+        },
+        {
+          "top": 115.84156378600824,
+          "bottom": 61.80349794238683
+        },
+        {
+          "top": 170.7469135802469,
+          "bottom": 177.25720164609052
+        },
+        {
+          "top": 95.79012345679013,
+          "bottom": 131.940329218107
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.25,
+      "seconds_to_audit": 11.66
+    },
+    {
+      "number": 18,
+      "file": "018-the-smallest-rescue.mp4",
+      "sha256": "ffa44241010046dbf5339de226a1eea23fe488f5dfa79b43ae44a62d6c902abe",
+      "bytes": 21593764,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 120949,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.385748,
+        "rms_dbfs": -19.201725,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 3,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Chase Pulse",
+      "sampled_edge_luma": [
+        {
+          "top": 95.79012345679013,
+          "bottom": 131.940329218107
+        },
+        {
+          "top": 178.18724279835388,
+          "bottom": 183.85493827160494
+        },
+        {
+          "top": 20.67798353909465,
+          "bottom": 10.090534979423868
+        },
+        {
+          "top": 72.26131687242798,
+          "bottom": 28.661522633744855
+        },
+        {
+          "top": 14.515432098765432,
+          "bottom": 8.675925925925926
+        },
+        {
+          "top": 12.262345679012347,
+          "bottom": 71.22325102880659
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 22.5,
+      "seconds_to_audit": 16.49
+    },
+    {
+      "number": 19,
+      "file": "019-a-dragon-that-feels-like-a-pet.mp4",
+      "sha256": "33413dce24c90faf9d5fad3a67f3b14769cba62296907ae67b7334a652d38ea0",
+      "bytes": 22088843,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 120974,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.332603,
+        "rms_dbfs": -19.025646,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 3,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Volatile Reaction",
+      "sampled_edge_luma": [
+        {
+          "top": 12.262345679012347,
+          "bottom": 71.22325102880659
+        },
+        {
+          "top": 114.03189300411522,
+          "bottom": 17.744855967078188
+        },
+        {
+          "top": 156.50720164609052,
+          "bottom": 35.348765432098766
+        },
+        {
+          "top": 96.01851851851852,
+          "bottom": 172.7222222222222
+        },
+        {
+          "top": 186.1604938271605,
+          "bottom": 42.123456790123456
+        },
+        {
+          "top": 165.2335390946502,
+          "bottom": 59.45164609053498
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 15.6,
+      "seconds_to_audit": 20.14
+    },
+    {
+      "number": 20,
+      "file": "020-trust-is-built-in-small-moments.mp4",
+      "sha256": "f6b59030efe4b3a4530b40a8abc7f886ad9da6322556f7e5585da9f6b43f1290",
+      "bytes": 21541689,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121103,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.630986,
+        "rms_dbfs": -18.66873,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 2,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Dream Culture",
+      "sampled_edge_luma": [
+        {
+          "top": 165.2335390946502,
+          "bottom": 59.45164609053498
+        },
+        {
+          "top": 235.27366255144034,
+          "bottom": 71.73456790123457
+        },
+        {
+          "top": 216.61831275720166,
+          "bottom": 95.70061728395062
+        },
+        {
+          "top": 165.1275720164609,
+          "bottom": 151.8744855967078
+        },
+        {
+          "top": 16.155349794238685,
+          "bottom": 139.22530864197532
+        },
+        {
+          "top": 148.55041152263377,
+          "bottom": 25.99897119341564
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 19.25,
+      "seconds_to_audit": 14.67
+    },
+    {
+      "number": 21,
+      "file": "021-make-the-world-feel-enormous.mp4",
+      "sha256": "943bb01d3050415ce0efc7f21471e505ef022f24c5be393c9b2dce4380e602f1",
+      "bytes": 16456617,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 120609,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.967929,
+        "rms_dbfs": -17.085394,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 1,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "At Rest",
+      "sampled_edge_luma": [
+        {
+          "top": 148.54320987654322,
+          "bottom": 26.016460905349792
+        },
+        {
+          "top": 35.674897119341566,
+          "bottom": 62.8559670781893
+        },
+        {
+          "top": 53.83230452674897,
+          "bottom": 19.180041152263374
+        },
+        {
+          "top": 207.68724279835388,
+          "bottom": 149.83024691358025
+        },
+        {
+          "top": 69.24176954732509,
+          "bottom": 68.86934156378601
+        },
+        {
+          "top": 36.05555555555556,
+          "bottom": 60.254115226337454
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 4.0,
+      "seconds_to_audit": 7.25
+    },
+    {
+      "number": 22,
+      "file": "022-the-journey-changes-its-mood.mp4",
+      "sha256": "135d55ce21d6188e63c5d655f1dd9e72bf186ac91cd87c7f7ccc50f585559452",
+      "bytes": 12277011,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121406,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.99858,
+        "rms_dbfs": -19.285394,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 14,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Heartbreaking",
+      "sampled_edge_luma": [
+        {
+          "top": 35.72222222222222,
+          "bottom": 60.3261316872428
+        },
+        {
+          "top": 166.49485596707817,
+          "bottom": 65.28703703703704
+        },
+        {
+          "top": 227.47942386831275,
+          "bottom": 46.75205761316872
+        },
+        {
+          "top": 176.0895061728395,
+          "bottom": 146.7602880658436
+        },
+        {
+          "top": 210.79835390946502,
+          "bottom": 140.90123456790124
+        },
+        {
+          "top": 2.632716049382716,
+          "bottom": 12.977366255144034
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.85,
+      "seconds_to_audit": 6.49
+    },
+    {
+      "number": 23,
+      "file": "023-determination-has-a-shadow.mp4",
+      "sha256": "4c48f546789e58b4d5711c264cac059fee22e19beefbe4fa53269248f022ec8e",
+      "bytes": 14511097,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121923,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.970532,
+        "rms_dbfs": -18.845047,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 7,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Chase Pulse",
+      "sampled_edge_luma": [
+        {
+          "top": 2.632716049382716,
+          "bottom": 12.977366255144034
+        },
+        {
+          "top": 23.659465020576132,
+          "bottom": 20.46502057613169
+        },
+        {
+          "top": 31.776748971193417,
+          "bottom": 10.696502057613168
+        },
+        {
+          "top": 89.28292181069958,
+          "bottom": 53.35185185185185
+        },
+        {
+          "top": 22.49485596707819,
+          "bottom": 73.73251028806584
+        },
+        {
+          "top": 15.833333333333334,
+          "bottom": 11.665637860082304
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 11.1,
+      "seconds_to_audit": 7.02
+    },
+    {
+      "number": 24,
+      "file": "024-the-cave-controls-the-reveal.mp4",
+      "sha256": "46c7f3f544ace292018207eca0cd7dcae4ce04ec75ea67952ec090bf2ba2bc4f",
+      "bytes": 16909618,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122450,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.882719,
+        "rms_dbfs": -18.955988,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Volatile Reaction",
+      "sampled_edge_luma": [
+        {
+          "top": 15.833333333333334,
+          "bottom": 11.618312757201645
+        },
+        {
+          "top": 7.733539094650205,
+          "bottom": 0.024691358024691357
+        },
+        {
+          "top": 24.85082304526749,
+          "bottom": 10.297325102880658
+        },
+        {
+          "top": 10.789094650205762,
+          "bottom": 0.7674897119341564
+        },
+        {
+          "top": 11.243827160493828,
+          "bottom": 3.141975308641975
+        },
+        {
+          "top": 13.310699588477368,
+          "bottom": 21.029835390946502
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.885,
+      "seconds_to_audit": 7.55
+    },
+    {
+      "number": 25,
+      "file": "025-a-familiar-shape-a-new-scale.mp4",
+      "sha256": "bde7f012bdd89ea8213f0b72fc6c9a35d0452dc8fa4b90c20912f46cdbc385c9",
+      "bytes": 22078494,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121403,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.565703,
+        "rms_dbfs": -18.842416,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 1,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Dream Culture",
+      "sampled_edge_luma": [
+        {
+          "top": 13.310699588477368,
+          "bottom": 21.029835390946502
+        },
+        {
+          "top": 40.349794238683124,
+          "bottom": 44.60185185185185
+        },
+        {
+          "top": 120.34362139917694,
+          "bottom": 21.08127572016461
+        },
+        {
+          "top": 36.48765432098765,
+          "bottom": 7.330246913580247
+        },
+        {
+          "top": 48.47222222222222,
+          "bottom": 63.66975308641975
+        },
+        {
+          "top": 25.57201646090535,
+          "bottom": 0.9506172839506174
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 22.85,
+      "seconds_to_audit": 8.18
+    },
+    {
+      "number": 26,
+      "file": "026-action-with-an-emotional-question.mp4",
+      "sha256": "d99b971832b13a9144b93ded5ab2174624c9454a7c0a2d864da99fa70f6dea05",
+      "bytes": 16860843,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 120656,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.899561,
+        "rms_dbfs": -19.797765,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 2,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "At Rest",
+      "sampled_edge_luma": [
+        {
+          "top": 25.57201646090535,
+          "bottom": 0.9506172839506174
+        },
+        {
+          "top": 2.096707818930041,
+          "bottom": 1.5606995884773662
+        },
+        {
+          "top": 17.52880658436214,
+          "bottom": 35.75
+        },
+        {
+          "top": 57.89711934156378,
+          "bottom": 14.937242798353909
+        },
+        {
+          "top": 10.037037037037036,
+          "bottom": 20.151234567901234
+        },
+        {
+          "top": 11.898148148148147,
+          "bottom": 16.21502057613169
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 36.85,
+      "seconds_to_audit": 7.29
+    },
+    {
+      "number": 27,
+      "file": "027-the-danger-of-certainty.mp4",
+      "sha256": "30b0fc8e673a79d18fb44a164b8051b5ddc2500efe8bd41f7dea43cb15df025f",
+      "bytes": 13698140,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121627,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.770072,
+        "rms_dbfs": -19.820449,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 18,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Heartbreaking",
+      "sampled_edge_luma": [
+        {
+          "top": 11.891975308641975,
+          "bottom": 16.22222222222222
+        },
+        {
+          "top": 11.076131687242798,
+          "bottom": 16.633744855967077
+        },
+        {
+          "top": 12.643004115226338,
+          "bottom": 16.76028806584362
+        },
+        {
+          "top": 4.461934156378601,
+          "bottom": 19.18415637860082
+        },
+        {
+          "top": 168.20884773662553,
+          "bottom": 33.59773662551441
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.85,
+      "seconds_to_audit": 5.89
+    },
+    {
+      "number": 28,
+      "file": "028-what-the-ending-leaves-behind.mp4",
+      "sha256": "d05f77fd923b987e3f7dc7d295c905d081d8e108de886bfa9aa9d79c5937f564",
+      "bytes": 16211793,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122069,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.05526,
+        "rms_dbfs": -18.062892,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 14,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Chase Pulse",
+      "sampled_edge_luma": [
+        {
+          "top": 170.33024691358025,
+          "bottom": 13.549382716049381
+        },
+        {
+          "top": 168.19341563786008,
+          "bottom": 33.52880658436214
+        },
+        {
+          "top": 25.543209876543205,
+          "bottom": 140.4639917695473
+        },
+        {
+          "top": 161.8456790123457,
+          "bottom": 49.03086419753087
+        },
+        {
+          "top": 151.31893004115227,
+          "bottom": 9.695473251028806
+        },
+        {
+          "top": 151.3312757201646,
+          "bottom": 9.626543209876544
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 6.54
+    },
+    {
+      "number": 29,
+      "file": "029-fairy-tale-with-a-modern-engine.mp4",
+      "sha256": "bef86b86d55bcce67a770d1f859bdd563c2b00f1bbcae8e6ff4c6fe5876c1e0d",
+      "bytes": 21039533,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122458,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.327644,
+        "rms_dbfs": -19.27536,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 11,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Cipher",
+      "sampled_edge_luma": [
+        {
+          "top": 144.76543209876544,
+          "bottom": 109.66666666666667
+        },
+        {
+          "top": 133.18930041152262,
+          "bottom": 43.68621399176954
+        },
+        {
+          "top": 185.48045267489712,
+          "bottom": 152.71090534979422
+        },
+        {
+          "top": 66.12962962962963,
+          "bottom": 109.66666666666667
+        },
+        {
+          "top": 149.92489711934158,
+          "bottom": 171.54526748971193
+        },
+        {
+          "top": 198.940329218107,
+          "bottom": 215.49897119341563
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 11.65,
+      "seconds_to_audit": 8.45
+    },
+    {
+      "number": 30,
+      "file": "030-red-hair-as-a-visual-anchor.mp4",
+      "sha256": "e00d4a41c7710a055669dc047ab1d698d03640065012b845721fbad414eab288",
+      "bytes": 20638840,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121264,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.567685,
+        "rms_dbfs": -19.549179,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 19,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Pixelland",
+      "sampled_edge_luma": [
+        {
+          "top": 80.9701646090535,
+          "bottom": 153.1687242798354
+        },
+        {
+          "top": 231.7283950617284,
+          "bottom": 232.82407407407405
+        },
+        {
+          "top": 206.89711934156378,
+          "bottom": 109.31069958847736
+        },
+        {
+          "top": 209.65534979423867,
+          "bottom": 86.41358024691358
+        },
+        {
+          "top": 152.56687242798353,
+          "bottom": 148.87139917695472
+        },
+        {
+          "top": 75.69238683127573,
+          "bottom": 155.09362139917695
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.25,
+      "seconds_to_audit": 9.08
+    },
+    {
+      "number": 31,
+      "file": "031-why-limited-movement-can-work.mp4",
+      "sha256": "188aef1b5b7b25294efa1478ea22f11a25c76cfd2b0e2fd6d9ee87ce5d23e529",
+      "bytes": 19205569,
+      "duration_seconds": 60.054688,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.95602966046572,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 96014,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -2.602348,
+        "rms_dbfs": -20.33069,
+        "samples": 2883584,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 39,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Investigations",
+      "sampled_edge_luma": [
+        {
+          "top": 57.95473251028807,
+          "bottom": 158.80658436213992
+        },
+        {
+          "top": 152.90432098765433,
+          "bottom": 80.48045267489712
+        },
+        {
+          "top": 207.2674897119342,
+          "bottom": 174.0
+        },
+        {
+          "top": 205.56172839506175,
+          "bottom": 174.0
+        },
+        {
+          "top": 203.52777777777774,
+          "bottom": 109.00925925925925
+        },
+        {
+          "top": 130.18827160493828,
+          "bottom": 192.68004115226336
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.02,
+      "seconds_to_audit": 7.45
+    },
+    {
+      "number": 32,
+      "file": "032-an-ordinary-goodbye-in-an-odd-world.mp4",
+      "sha256": "2db45ad902af3bebaff3baf6a01e4c144e5078127572a7346c39e64442ce75b5",
+      "bytes": 18241865,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121399,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.818836,
+        "rms_dbfs": -19.838638,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 26,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Hidden Agenda",
+      "sampled_edge_luma": [
+        {
+          "top": 199.67592592592595,
+          "bottom": 114.98456790123457
+        },
+        {
+          "top": 200.70781893004116,
+          "bottom": 166.02057613168725
+        },
+        {
+          "top": 217.66666666666666,
+          "bottom": 135.2633744855967
+        },
+        {
+          "top": 12.666666666666666,
+          "bottom": 109.65946502057614
+        },
+        {
+          "top": 150.20576131687244,
+          "bottom": 124.04938271604938
+        },
+        {
+          "top": 81.88786008230453,
+          "bottom": 25.909465020576132
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.25,
+      "seconds_to_audit": 6.86
+    },
+    {
+      "number": 33,
+      "file": "033-the-machine-changes-the-mood.mp4",
+      "sha256": "c6f8b38b877b27ea9dc34f5c2b479006723669c74b931ad0e385d1bb3066dce1",
+      "bytes": 15595517,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 123007,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.508945,
+        "rms_dbfs": -19.435402,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 6,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Chase Pulse",
+      "sampled_edge_luma": [
+        {
+          "top": 69.94855967078189,
+          "bottom": 26.68106995884774
+        },
+        {
+          "top": 22.206790123456788,
+          "bottom": 15.734567901234568
+        },
+        {
+          "top": 50.18827160493827,
+          "bottom": 43.3775720164609
+        },
+        {
+          "top": 150.3724279835391,
+          "bottom": 128.89094650205763
+        },
+        {
+          "top": 75.55658436213992,
+          "bottom": 16.0
+        },
+        {
+          "top": 71.03703703703702,
+          "bottom": 66.64506172839506
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.25,
+      "seconds_to_audit": 6.15
+    },
+    {
+      "number": 34,
+      "file": "034-boots-before-the-big-reveal.mp4",
+      "sha256": "323a51c92cc6c7d3c91119e228cb85d0e6bbb43dfd28f5bd6e3d6017292717f1",
+      "bytes": 14557209,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121667,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.653154,
+        "rms_dbfs": -16.055761,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 5,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Marty Gots a Plan",
+      "sampled_edge_luma": [
+        {
+          "top": 75.5843621399177,
+          "bottom": 16.0
+        },
+        {
+          "top": 2.0,
+          "bottom": 0.0
+        },
+        {
+          "top": 0.0,
+          "bottom": 0.0
+        },
+        {
+          "top": 13.666666666666666,
+          "bottom": 0.6193415637860082
+        },
+        {
+          "top": 27.073045267489714,
+          "bottom": 20.554526748971195
+        },
+        {
+          "top": 4.666666666666667,
+          "bottom": 2.781893004115226
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 2.61,
+      "seconds_to_audit": 5.51
+    },
+    {
+      "number": 35,
+      "file": "035-closeups-make-a-decision-feel-larger.mp4",
+      "sha256": "914ddaadbfa64c33226cb3f11fe65f5a08d4e53a096d6c8e1f01a1ab07753b03",
+      "bytes": 11496949,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 123835,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.437059,
+        "rms_dbfs": -17.247729,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 5,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Cipher",
+      "sampled_edge_luma": [
+        {
+          "top": 4.6759259259259265,
+          "bottom": 8.210905349794238
+        },
+        {
+          "top": 45.416666666666664,
+          "bottom": 101.69958847736626
+        },
+        {
+          "top": 13.630658436213992,
+          "bottom": 36.5298353909465
+        },
+        {
+          "top": 5.282921810699588,
+          "bottom": 36.840534979423865
+        },
+        {
+          "top": 3.675925925925926,
+          "bottom": 39.449588477366255
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 1.09,
+      "seconds_to_audit": 4.61
+    },
+    {
+      "number": 36,
+      "file": "036-the-room-tells-a-second-story.mp4",
+      "sha256": "5cb519c256f3c64e90a87fd5f8cf72076f73d2d83dbeda43f23ee197182c80b6",
+      "bytes": 12840357,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 123959,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.652894,
+        "rms_dbfs": -17.665289,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 10,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Pixelland",
+      "sampled_edge_luma": [
+        {
+          "top": 12.666666666666666,
+          "bottom": 109.5843621399177
+        },
+        {
+          "top": 36.07510288065844,
+          "bottom": 0.0
+        },
+        {
+          "top": 68.07201646090535,
+          "bottom": 126.40020576131688
+        },
+        {
+          "top": 37.72633744855967,
+          "bottom": 19.530864197530864
+        },
+        {
+          "top": 86.8641975308642,
+          "bottom": 54.18415637860082
+        },
+        {
+          "top": 62.836419753086425,
+          "bottom": 162.02469135802468
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 23.57,
+      "seconds_to_audit": 4.85
+    },
+    {
+      "number": 37,
+      "file": "037-small-person-enormous-machine.mp4",
+      "sha256": "9ce6758cec867e84d1a4d6f48abbeb3326232bee8155a7d999e7b5374403a46b",
+      "bytes": 17247738,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121431,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.292263,
+        "rms_dbfs": -19.160772,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 16,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Investigations",
+      "sampled_edge_luma": [
+        {
+          "top": 37.88374485596708,
+          "bottom": 19.44753086419753
+        },
+        {
+          "top": 76.26337448559671,
+          "bottom": 56.586419753086425
+        },
+        {
+          "top": 67.63580246913581,
+          "bottom": 12.74074074074074
+        },
+        {
+          "top": 21.477366255144034,
+          "bottom": 22.823045267489714
+        },
+        {
+          "top": 85.59670781893004,
+          "bottom": 36.998971193415635
+        },
+        {
+          "top": 87.96296296296298,
+          "bottom": 37.57201646090535
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.25,
+      "seconds_to_audit": 6.67
+    },
+    {
+      "number": 38,
+      "file": "038-the-hand-makes-the-machine-personal.mp4",
+      "sha256": "cf5f5dfc0d3b47ab13bc71cb1751c32c829c4762c789f406e375844870f62376",
+      "bytes": 17395424,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121184,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.743414,
+        "rms_dbfs": -15.869637,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 11,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Hidden Agenda",
+      "sampled_edge_luma": [
+        {
+          "top": 80.36728395061728,
+          "bottom": 29.235596707818928
+        },
+        {
+          "top": 66.28600823045268,
+          "bottom": 20.666666666666668
+        },
+        {
+          "top": 84.36522633744856,
+          "bottom": 45.30452674897119
+        },
+        {
+          "top": 77.53086419753086,
+          "bottom": 63.83950617283951
+        },
+        {
+          "top": 60.248971193415635,
+          "bottom": 64.72736625514403
+        },
+        {
+          "top": 70.62860082304526,
+          "bottom": 52.495884773662546
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.25,
+      "seconds_to_audit": 6.24
+    },
+    {
+      "number": 39,
+      "file": "039-curiosity-can-become-the-obstacle.mp4",
+      "sha256": "5c50cbbf04cb2777a64ee8830433f7448df1038ec6843c004be81bc8d046fccd",
+      "bytes": 17228213,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 120878,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.694396,
+        "rms_dbfs": -14.343723,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 7,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Chase Pulse",
+      "sampled_edge_luma": [
+        {
+          "top": 73.40946502057614,
+          "bottom": 108.298353909465
+        },
+        {
+          "top": 62.3559670781893,
+          "bottom": 39.29012345679013
+        },
+        {
+          "top": 58.422839506172835,
+          "bottom": 93.77366255144034
+        },
+        {
+          "top": 0.0,
+          "bottom": 4.0
+        },
+        {
+          "top": 59.669753086419746,
+          "bottom": 20.666666666666668
+        },
+        {
+          "top": 39.589506172839506,
+          "bottom": 169.25514403292183
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 15.97,
+      "seconds_to_audit": 6.05
+    },
+    {
+      "number": 40,
+      "file": "040-a-reveal-should-change-the-question.mp4",
+      "sha256": "746ad8db375b36d192f334b239934b4d3b5e917a41ffce662d3c47979203f4ad",
+      "bytes": 15747302,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121272,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.472151,
+        "rms_dbfs": -18.336869,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Marty Gots a Plan",
+      "sampled_edge_luma": [
+        {
+          "top": 58.62551440329218,
+          "bottom": 20.666666666666668
+        },
+        {
+          "top": 27.834362139917697,
+          "bottom": 143.119341563786
+        },
+        {
+          "top": 64.30246913580247,
+          "bottom": 62.80144032921811
+        },
+        {
+          "top": 64.53497942386831,
+          "bottom": 72.27777777777779
+        },
+        {
+          "top": 0.0,
+          "bottom": 35.40534979423868
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.85,
+      "seconds_to_audit": 5.36
+    },
+    {
+      "number": 41,
+      "file": "041-a-fantasy-world-without-a-lecture.mp4",
+      "sha256": "98e68d80e56bc58c83e3f30cee90545ecf3a1e304e04a56a810564e809c531f5",
+      "bytes": 20074813,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122436,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.432263,
+        "rms_dbfs": -19.033755,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Dream Culture",
+      "sampled_edge_luma": [
+        {
+          "top": 58.784979423868315,
+          "bottom": 36.83744855967078
+        },
+        {
+          "top": 120.51131687242798,
+          "bottom": 102.85185185185185
+        },
+        {
+          "top": 56.1440329218107,
+          "bottom": 81.9567901234568
+        },
+        {
+          "top": 61.18930041152263,
+          "bottom": 49.418724279835395
+        },
+        {
+          "top": 92.25411522633745,
+          "bottom": 55.440329218106996
+        },
+        {
+          "top": 75.2551440329218,
+          "bottom": 46.86625514403292
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.896,
+      "seconds_to_audit": 6.66
+    },
+    {
+      "number": 42,
+      "file": "042-a-dog-makes-the-world-believable.mp4",
+      "sha256": "391ccc2b018b10b78471b6497f90ff2b0ddd0e5d55e5edee619b9a6a2b071bd3",
+      "bytes": 18982453,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122288,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.322478,
+        "rms_dbfs": -16.948175,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "At Rest",
+      "sampled_edge_luma": [
+        {
+          "top": 64.4156378600823,
+          "bottom": 51.72325102880658
+        },
+        {
+          "top": 41.22633744855967,
+          "bottom": 50.583333333333336
+        },
+        {
+          "top": 52.02880658436214,
+          "bottom": 49.612139917695465
+        },
+        {
+          "top": 30.295267489711932,
+          "bottom": 9.59156378600823
+        },
+        {
+          "top": 24.73045267489712,
+          "bottom": 23.799382716049383
+        },
+        {
+          "top": 12.783950617283951,
+          "bottom": 35.4238683127572
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 6.16
+    },
+    {
+      "number": 43,
+      "file": "043-the-forest-is-part-of-the-cast.mp4",
+      "sha256": "09506349d40f3ff81ecd8c5cdd670acf2aa38364f75ac0c9a1dbfd2714faa8d6",
+      "bytes": 19156425,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122690,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.221669,
+        "rms_dbfs": -17.009673,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Carefree",
+      "sampled_edge_luma": [
+        {
+          "top": 40.151234567901234,
+          "bottom": 21.12037037037037
+        },
+        {
+          "top": 19.39814814814815,
+          "bottom": 32.93827160493827
+        },
+        {
+          "top": 100.93518518518518,
+          "bottom": 32.339506172839506
+        },
+        {
+          "top": 90.38271604938272,
+          "bottom": 22.51851851851852
+        },
+        {
+          "top": 58.10288065843621,
+          "bottom": 26.48148148148148
+        },
+        {
+          "top": 183.32716049382717,
+          "bottom": 31.03395061728395
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 6.72
+    },
+    {
+      "number": 44,
+      "file": "044-make-the-human-feel-small.mp4",
+      "sha256": "69ff8c7d7a119e7dc6e1b109c36613a38d9eaba5db28635e28d1f9f8d9535584",
+      "bytes": 18806725,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121846,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.691295,
+        "rms_dbfs": -18.741579,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 18,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Life of Riley",
+      "sampled_edge_luma": [
+        {
+          "top": 113.18621399176955,
+          "bottom": 36.4537037037037
+        },
+        {
+          "top": 69.66152263374485,
+          "bottom": 30.078189300411523
+        },
+        {
+          "top": 75.13168724279835,
+          "bottom": 34.04938271604939
+        },
+        {
+          "top": 109.5,
+          "bottom": 51.550411522633745
+        },
+        {
+          "top": 86.22942386831276,
+          "bottom": 52.13374485596708
+        },
+        {
+          "top": 77.59465020576131,
+          "bottom": 52.22942386831276
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 6.57
+    },
+    {
+      "number": 45,
+      "file": "045-light-can-be-an-instruction.mp4",
+      "sha256": "aeeef8a6d3776f248a21fcc717819af1261f3e5c30a2fe216545824951b427d0",
+      "bytes": 21267290,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122214,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.341637,
+        "rms_dbfs": -17.06866,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 18,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Heartbreaking",
+      "sampled_edge_luma": [
+        {
+          "top": 49.37654320987655,
+          "bottom": 138.4619341563786
+        },
+        {
+          "top": 61.04218106995885,
+          "bottom": 80.39197530864197
+        },
+        {
+          "top": 112.85905349794238,
+          "bottom": 144.39506172839506
+        },
+        {
+          "top": 147.87345679012347,
+          "bottom": 55.784979423868315
+        },
+        {
+          "top": 60.73456790123456,
+          "bottom": 29.58641975308642
+        },
+        {
+          "top": 54.624485596707814,
+          "bottom": 52.525720164609055
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.85,
+      "seconds_to_audit": 6.0
+    },
+    {
+      "number": 46,
+      "file": "046-the-courage-is-in-continuing.mp4",
+      "sha256": "f1e45cccb0c7b38e833daa61e267765c1336e12cd91cea3d73e735bdb2732e1a",
+      "bytes": 21862181,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122495,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.387537,
+        "rms_dbfs": -18.361199,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Dream Culture",
+      "sampled_edge_luma": [
+        {
+          "top": 54.95884773662552,
+          "bottom": 35.18724279835391
+        },
+        {
+          "top": 64.01646090534979,
+          "bottom": 59.43621399176954
+        },
+        {
+          "top": 140.60699588477368,
+          "bottom": 125.10802469135803
+        },
+        {
+          "top": 146.12139917695472,
+          "bottom": 96.90432098765432
+        },
+        {
+          "top": 59.70473251028807,
+          "bottom": 67.47427983539094
+        },
+        {
+          "top": 65.88888888888889,
+          "bottom": 81.77366255144032
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.85,
+      "seconds_to_audit": 6.0
+    },
+    {
+      "number": 47,
+      "file": "047-let-the-landscape-deliver-the-payoff.mp4",
+      "sha256": "baa5a9e85e49fc8ad314aa320dd0ffc4bc3165b27869a7b8075131c444393894",
+      "bytes": 20745532,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121651,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.06798,
+        "rms_dbfs": -17.396662,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 15,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "At Rest",
+      "sampled_edge_luma": [
+        {
+          "top": 91.71707818930041,
+          "bottom": 74.27057613168724
+        },
+        {
+          "top": 61.78600823045267,
+          "bottom": 85.89814814814815
+        },
+        {
+          "top": 96.67181069958848,
+          "bottom": 33.333333333333336
+        },
+        {
+          "top": 182.8744855967078,
+          "bottom": 40.562757201646086
+        },
+        {
+          "top": 170.69238683127574,
+          "bottom": 112.99691358024693
+        },
+        {
+          "top": 107.7798353909465,
+          "bottom": 203.53909465020578
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 5.35
+    },
+    {
+      "number": 48,
+      "file": "048-a-season-changes-the-whole-feeling.mp4",
+      "sha256": "400f77347389c35e7f6a77d7fd65d1e41b4f8e8275330aff83c88a76500bbb3d",
+      "bytes": 20993074,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121461,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.334527,
+        "rms_dbfs": -19.362601,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 18,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Carefree",
+      "sampled_edge_luma": [
+        {
+          "top": 170.69341563786008,
+          "bottom": 113.06172839506172
+        },
+        {
+          "top": 107.79732510288066,
+          "bottom": 203.5925925925926
+        },
+        {
+          "top": 129.86316872427983,
+          "bottom": 82.26440329218106
+        },
+        {
+          "top": 85.29835390946502,
+          "bottom": 39.35390946502057
+        },
+        {
+          "top": 135.2366255144033,
+          "bottom": 72.69753086419753
+        },
+        {
+          "top": 63.641975308641975,
+          "bottom": 36.8179012345679
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.896,
+      "seconds_to_audit": 5.42
+    },
+    {
+      "number": 49,
+      "file": "049-a-guide-is-not-always-a-safe-guide.mp4",
+      "sha256": "0ffd8114fe9b58689c0c5b534ebe1a19aaf9d5635cdd827e42f8919327f10f69",
+      "bytes": 22438093,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 124306,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.782359,
+        "rms_dbfs": -20.419272,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 20,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Cipher",
+      "sampled_edge_luma": [
+        {
+          "top": 12.111111111111112,
+          "bottom": 134.62860082304528
+        },
+        {
+          "top": 178.43621399176956,
+          "bottom": 108.87654320987654
+        },
+        {
+          "top": 162.66152263374485,
+          "bottom": 131.35802469135803
+        },
+        {
+          "top": 176.55864197530863,
+          "bottom": 126.87654320987654
+        },
+        {
+          "top": 186.13786008230454,
+          "bottom": 121.66152263374484
+        },
+        {
+          "top": 168.97839506172838,
+          "bottom": 74.87962962962963
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.25,
+      "seconds_to_audit": 7.57
+    },
+    {
+      "number": 50,
+      "file": "050-the-world-is-made-of-connections.mp4",
+      "sha256": "2ba26257cd219645f1dbb7397cf02d9493e020bdd6765f8068f6c07cfd222271",
+      "bytes": 23423560,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121141,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.505276,
+        "rms_dbfs": -17.370207,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 7,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Investigations",
+      "sampled_edge_luma": [
+        {
+          "top": 192.14814814814815,
+          "bottom": 182.21707818930042
+        },
+        {
+          "top": 168.63991769547326,
+          "bottom": 36.39506172839506
+        },
+        {
+          "top": 35.08641975308642,
+          "bottom": 16.39814814814815
+        },
+        {
+          "top": 8.0,
+          "bottom": 39.29012345679012
+        },
+        {
+          "top": 10.687242798353909,
+          "bottom": 11.888888888888888
+        },
+        {
+          "top": 12.53395061728395,
+          "bottom": 169.27674897119343
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.25,
+      "seconds_to_audit": 7.93
+    },
+    {
+      "number": 51,
+      "file": "051-a-conversation-inside-a-machine.mp4",
+      "sha256": "bf30a7255f96b5a5bbea2ade05156ab397b81d0f1a21cb7c285cc53356629a00",
+      "bytes": 21303260,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121063,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.574972,
+        "rms_dbfs": -19.050606,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 1,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Hidden Agenda",
+      "sampled_edge_luma": [
+        {
+          "top": 11.188271604938272,
+          "bottom": 16.423868312757204
+        },
+        {
+          "top": 14.669753086419753,
+          "bottom": 38.7798353909465
+        },
+        {
+          "top": 19.416666666666668,
+          "bottom": 71.69444444444444
+        },
+        {
+          "top": 19.830246913580247,
+          "bottom": 40.79423868312757
+        },
+        {
+          "top": 23.16255144032922,
+          "bottom": 147.01954732510288
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 26.35,
+      "seconds_to_audit": 11.14
+    },
+    {
+      "number": 52,
+      "file": "052-beautiful-does-not-mean-comfortable.mp4",
+      "sha256": "e3a044442f0885f15210f2cc87f1c8507f8090da0acc58b029980cd0ce9ac05e",
+      "bytes": 17404366,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122113,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.298469,
+        "rms_dbfs": -19.691597,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 15,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Chase Pulse",
+      "sampled_edge_luma": [
+        {
+          "top": 26.140946502057613,
+          "bottom": 21.476337448559672
+        },
+        {
+          "top": 16.87345679012346,
+          "bottom": 44.89506172839506
+        },
+        {
+          "top": 20.449588477366255,
+          "bottom": 49.659465020576135
+        },
+        {
+          "top": 12.459876543209878,
+          "bottom": 1.3055555555555556
+        },
+        {
+          "top": 41.48148148148148,
+          "bottom": 43.43827160493827
+        },
+        {
+          "top": 44.76440329218107,
+          "bottom": 42.370370370370374
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 18.688,
+      "seconds_to_audit": 9.63
+    },
+    {
+      "number": 53,
+      "file": "053-an-impossible-space-still-needs-clarity.mp4",
+      "sha256": "d31fb998e34a54234e353490d1e7f93f4d044b5b9fd81baa2b347f254d447a39",
+      "bytes": 17277395,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122531,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.309837,
+        "rms_dbfs": -17.938018,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 1,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "At Rest",
+      "sampled_edge_luma": [
+        {
+          "top": 70.93518518518518,
+          "bottom": 82.88683127572016
+        },
+        {
+          "top": 99.0298353909465,
+          "bottom": 52.391975308641975
+        },
+        {
+          "top": 15.304526748971194,
+          "bottom": 53.93827160493827
+        },
+        {
+          "top": 76.41255144032921,
+          "bottom": 14.101851851851853
+        },
+        {
+          "top": 6.6800411522633745,
+          "bottom": 1.8261316872427982
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 3.3,
+      "seconds_to_audit": 8.34
+    },
+    {
+      "number": 54,
+      "file": "054-walking-can-reveal-a-relationship.mp4",
+      "sha256": "5188b593a93b767f319e217c3986b0e5c67bcfc16f518be70ac2a9273d2216f0",
+      "bytes": 18953837,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122643,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.430528,
+        "rms_dbfs": -19.354967,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 16,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Cipher",
+      "sampled_edge_luma": [
+        {
+          "top": 8.12962962962963,
+          "bottom": 81.07407407407408
+        },
+        {
+          "top": 15.797325102880658,
+          "bottom": 28.426954732510286
+        },
+        {
+          "top": 21.915637860082303,
+          "bottom": 15.460905349794238
+        },
+        {
+          "top": 16.791152263374485,
+          "bottom": 19.682098765432098
+        },
+        {
+          "top": 48.64300411522634,
+          "bottom": 26.64814814814815
+        },
+        {
+          "top": 2.6862139917695473,
+          "bottom": 74.52777777777777
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 26.896,
+      "seconds_to_audit": 8.82
+    },
+    {
+      "number": 55,
+      "file": "055-when-explanations-stop-reassuring.mp4",
+      "sha256": "24ddd2311299d9d9eadb112df537b7ab4b4398e8b5c98afa690bcb49fb5d2d72",
+      "bytes": 20805689,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121027,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.673242,
+        "rms_dbfs": -19.093242,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 6,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Investigations",
+      "sampled_edge_luma": [
+        {
+          "top": 13.903292181069958,
+          "bottom": 34.84362139917695
+        },
+        {
+          "top": 45.516460905349795,
+          "bottom": 30.977366255144034
+        },
+        {
+          "top": 17.598765432098766,
+          "bottom": 45.05761316872428
+        },
+        {
+          "top": 7.825102880658435,
+          "bottom": 70.60185185185185
+        },
+        {
+          "top": 71.99691358024691,
+          "bottom": 56.02777777777777
+        },
+        {
+          "top": 0.0,
+          "bottom": 43.42901234567901
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.25,
+      "seconds_to_audit": 8.98
+    },
+    {
+      "number": 56,
+      "file": "056-look-at-the-difference-in-posture.mp4",
+      "sha256": "e0cf17ea0be6f0dff2a44e2376cbdf36d440b4c62d2ebb0308bba214e141f916",
+      "bytes": 21685232,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121219,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.542222,
+        "rms_dbfs": -20.257288,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 16,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Hidden Agenda",
+      "sampled_edge_luma": [
+        {
+          "top": 4.313786008230452,
+          "bottom": 2.4907407407407405
+        },
+        {
+          "top": 38.90843621399177,
+          "bottom": 42.078189300411516
+        },
+        {
+          "top": 1.9547325102880657,
+          "bottom": 5.084362139917696
+        },
+        {
+          "top": 0.0,
+          "bottom": 49.05761316872428
+        },
+        {
+          "top": 0.0,
+          "bottom": 34.132716049382715
+        },
+        {
+          "top": 2.883744855967078,
+          "bottom": 54.02469135802469
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 11.56,
+      "seconds_to_audit": 9.54
+    },
+    {
+      "number": 57,
+      "file": "057-a-world-built-around-a-belief.mp4",
+      "sha256": "3523505ce801303eba09d65410c19faff2e138b072fdd8143e907299abf21cf6",
+      "bytes": 22481841,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121473,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.104372,
+        "rms_dbfs": -19.330779,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Chase Pulse",
+      "sampled_edge_luma": [
+        {
+          "top": 47.197530864197525,
+          "bottom": 20.911522633744855
+        },
+        {
+          "top": 22.937242798353907,
+          "bottom": 93.13374485596707
+        },
+        {
+          "top": 129.2962962962963,
+          "bottom": 69.77366255144032
+        },
+        {
+          "top": 67.26954732510289,
+          "bottom": 107.3395061728395
+        },
+        {
+          "top": 0.0,
+          "bottom": 86.81172839506173
+        },
+        {
+          "top": 33.63168724279836,
+          "bottom": 101.9783950617284
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.25,
+      "seconds_to_audit": 9.74
+    },
+    {
+      "number": 58,
+      "file": "058-the-argument-becomes-the-action.mp4",
+      "sha256": "074061cd58676bf1435bd8d29a38d5f58cc08f4d224ce9926a42b2ba0218b832",
+      "bytes": 22566975,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121411,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.760276,
+        "rms_dbfs": -17.343039,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 32,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "At Rest",
+      "sampled_edge_luma": [
+        {
+          "top": 34.42592592592593,
+          "bottom": 112.77777777777777
+        },
+        {
+          "top": 81.56069958847736,
+          "bottom": 145.47325102880657
+        },
+        {
+          "top": 66.49897119341564,
+          "bottom": 180.40637860082302
+        },
+        {
+          "top": 46.025720164609055,
+          "bottom": 63.186213991769556
+        },
+        {
+          "top": 42.1738683127572,
+          "bottom": 131.67592592592592
+        },
+        {
+          "top": 21.826131687242796,
+          "bottom": 34.65432098765432
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.12,
+      "seconds_to_audit": 9.01
+    },
+    {
+      "number": 59,
+      "file": "059-control-is-different-from-understanding.mp4",
+      "sha256": "3db9d43f2bf53ed3f2e39a9be88c9d365f6c539dd4478500a0fb803951c0c06b",
+      "bytes": 23129708,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121385,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.31442,
+        "rms_dbfs": -18.262625,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 20,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Cipher",
+      "sampled_edge_luma": [
+        {
+          "top": 23.991769547325102,
+          "bottom": 84.21399176954732
+        },
+        {
+          "top": 145.50720164609052,
+          "bottom": 226.88786008230454
+        },
+        {
+          "top": 49.12654320987655,
+          "bottom": 61.40946502057613
+        },
+        {
+          "top": 63.11522633744857,
+          "bottom": 59.75308641975309
+        },
+        {
+          "top": 80.39711934156378,
+          "bottom": 93.32510288065843
+        },
+        {
+          "top": 98.80041152263375,
+          "bottom": 17.864197530864196
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.3,
+      "seconds_to_audit": 8.96
+    },
+    {
+      "number": 60,
+      "file": "060-a-huge-landscape-can-feel-lonely.mp4",
+      "sha256": "51a917df33a57d46026bf75e60c26708c3c0278531240cd15bacf2e1da728663",
+      "bytes": 20352372,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 120890,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.181715,
+        "rms_dbfs": -20.333108,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Local Forecast - Elevator",
+      "sampled_edge_luma": [
+        {
+          "top": 11.251028806584364,
+          "bottom": 15.364197530864198
+        },
+        {
+          "top": 19.469135802469136,
+          "bottom": 17.833333333333332
+        },
+        {
+          "top": 93.91872427983539,
+          "bottom": 21.132716049382715
+        },
+        {
+          "top": 68.29012345679013,
+          "bottom": 46.69547325102881
+        },
+        {
+          "top": 52.861111111111114,
+          "bottom": 5.5658436213991775
+        },
+        {
+          "top": 106.0164609053498,
+          "bottom": 13.88477366255144
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 8.09
+    },
+    {
+      "number": 61,
+      "file": "061-fur-can-carry-a-performance.mp4",
+      "sha256": "0b203e152fd0f104b3cb10a3b4b1411654e5db9a31463c7afd9554a730739539",
+      "bytes": 22601505,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 120988,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.06211,
+        "rms_dbfs": -19.63786,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 14,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Carefree",
+      "sampled_edge_luma": [
+        {
+          "top": 106.0164609053498,
+          "bottom": 13.88477366255144
+        },
+        {
+          "top": 106.05555555555556,
+          "bottom": 13.905349794238683
+        },
+        {
+          "top": 73.61316872427983,
+          "bottom": 15.626543209876544
+        },
+        {
+          "top": 30.74485596707819,
+          "bottom": 13.526748971193415
+        },
+        {
+          "top": 21.55041152263375,
+          "bottom": 29.40740740740741
+        },
+        {
+          "top": 59.39094650205761,
+          "bottom": 2.4012345679012346
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 8.79
+    },
+    {
+      "number": 62,
+      "file": "062-the-weather-is-doing-emotional-work.mp4",
+      "sha256": "6f762ad5bbd7f984fd610a15a5c8a9335560d87820a1f563cceea874f3362ae2",
+      "bytes": 20471328,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121211,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.223358,
+        "rms_dbfs": -20.083209,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 15,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Marty Gots a Plan",
+      "sampled_edge_luma": [
+        {
+          "top": 59.32304526748971,
+          "bottom": 2.4290123456790123
+        },
+        {
+          "top": 52.83024691358025,
+          "bottom": 66.04115226337449
+        },
+        {
+          "top": 63.10699588477366,
+          "bottom": 66.07921810699588
+        },
+        {
+          "top": 50.57510288065844,
+          "bottom": 66.10905349794238
+        },
+        {
+          "top": 141.50102880658437,
+          "bottom": 43.254115226337454
+        },
+        {
+          "top": 112.12345679012346,
+          "bottom": 65.95370370370371
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 20.25,
+      "seconds_to_audit": 8.79
+    },
+    {
+      "number": 63,
+      "file": "063-the-stranger-changes-the-rhythm.mp4",
+      "sha256": "491d6211d4b54074a1464d4b65b39c64743cd86a24695700636b4f086c703a80",
+      "bytes": 17132732,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121568,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.140424,
+        "rms_dbfs": -20.412517,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 28,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Dream Culture",
+      "sampled_edge_luma": [
+        {
+          "top": 112.07098765432097,
+          "bottom": 66.39917695473251
+        },
+        {
+          "top": 80.29732510288066,
+          "bottom": 65.3611111111111
+        },
+        {
+          "top": 63.6954732510288,
+          "bottom": 42.73765432098765
+        },
+        {
+          "top": 80.35802469135803,
+          "bottom": 47.483539094650205
+        },
+        {
+          "top": 38.29526748971193,
+          "bottom": 36.57098765432099
+        },
+        {
+          "top": 62.57921810699588,
+          "bottom": 42.03703703703704
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.25,
+      "seconds_to_audit": 7.99
+    },
+    {
+      "number": 64,
+      "file": "064-a-sales-pitch-in-a-strange-place.mp4",
+      "sha256": "5a7dcc664ce21534d4b83cd25dd2af6e45d84b12da18c69f99ae1d9846214ad4",
+      "bytes": 22636198,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121316,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.280431,
+        "rms_dbfs": -20.108183,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 29,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Monkeys Spinning Monkeys",
+      "sampled_edge_luma": [
+        {
+          "top": 62.468106995884774,
+          "bottom": 41.931069958847736
+        },
+        {
+          "top": 30.506172839506174,
+          "bottom": 18.022633744855966
+        },
+        {
+          "top": 12.07716049382716,
+          "bottom": 24.26954732510288
+        },
+        {
+          "top": 88.80967078189302,
+          "bottom": 27.60082304526749
+        },
+        {
+          "top": 56.91975308641975,
+          "bottom": 18.146090534979425
+        },
+        {
+          "top": 78.51748971193416,
+          "bottom": 45.55246913580246
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.25,
+      "seconds_to_audit": 9.45
+    },
+    {
+      "number": 65,
+      "file": "065-the-reaction-tells-us-how-to-listen.mp4",
+      "sha256": "2a273faba1dfd65ab970771e335448ff09ae5198d24e529c7621fdf96913cb35",
+      "bytes": 23338670,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122176,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.431524,
+        "rms_dbfs": -20.165458,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 33,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Local Forecast - Elevator",
+      "sampled_edge_luma": [
+        {
+          "top": 78.51748971193416,
+          "bottom": 45.55246913580246
+        },
+        {
+          "top": 72.50720164609054,
+          "bottom": 39.42489711934156
+        },
+        {
+          "top": 51.468106995884774,
+          "bottom": 28.73971193415638
+        },
+        {
+          "top": 115.54423868312757,
+          "bottom": 76.45473251028807
+        },
+        {
+          "top": 109.00411522633745,
+          "bottom": 67.15843621399176
+        },
+        {
+          "top": 178.1604938271605,
+          "bottom": 31.69753086419753
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.25,
+      "seconds_to_audit": 7.63
+    },
+    {
+      "number": 66,
+      "file": "066-a-choice-needs-room-to-breathe.mp4",
+      "sha256": "6e2709268493036dbd5718366b020a08fe8f2c05e9d2340885c3d5b138c0d1e5",
+      "bytes": 22039682,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121632,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.574174,
+        "rms_dbfs": -22.226696,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Carefree",
+      "sampled_edge_luma": [
+        {
+          "top": 178.1604938271605,
+          "bottom": 31.69753086419753
+        },
+        {
+          "top": 122.5895061728395,
+          "bottom": 26.33539094650206
+        },
+        {
+          "top": 63.052469135802475,
+          "bottom": 18.267489711934157
+        },
+        {
+          "top": 33.06378600823045,
+          "bottom": 33.232510288065846
+        },
+        {
+          "top": 21.27880658436214,
+          "bottom": 51.51337448559671
+        },
+        {
+          "top": 73.49382716049382,
+          "bottom": 26.814814814814813
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.25,
+      "seconds_to_audit": 7.19
+    },
+    {
+      "number": 67,
+      "file": "067-the-object-that-changes-the-story.mp4",
+      "sha256": "e48e7e04150937d78a43219341450adc1a4e49b0bd50897d3ba8a4188fd5f26e",
+      "bytes": 19055324,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121392,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.355654,
+        "rms_dbfs": -17.32252,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Marty Gots a Plan",
+      "sampled_edge_luma": [
+        {
+          "top": 73.4917695473251,
+          "bottom": 26.8641975308642
+        },
+        {
+          "top": 64.85185185185185,
+          "bottom": 78.45473251028807
+        },
+        {
+          "top": 65.39197530864197,
+          "bottom": 51.09259259259259
+        },
+        {
+          "top": 29.81584362139918,
+          "bottom": 60.29012345679013
+        },
+        {
+          "top": 27.353909465020575,
+          "bottom": 55.65843621399177
+        },
+        {
+          "top": 20.628600823045268,
+          "bottom": 4.089506172839506
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.85,
+      "seconds_to_audit": 6.7
+    },
+    {
+      "number": 68,
+      "file": "068-the-last-quiet-moment-before-change.mp4",
+      "sha256": "a0c1ef5fb890a777a0682e21d8822911f6ee39282bbb51bef91e9ea7fb10824d",
+      "bytes": 20220953,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121510,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.418277,
+        "rms_dbfs": -17.166193,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 15,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Dream Culture",
+      "sampled_edge_luma": [
+        {
+          "top": 20.83539094650206,
+          "bottom": 4.068930041152263
+        },
+        {
+          "top": 33.13991769547325,
+          "bottom": 21.594650205761315
+        },
+        {
+          "top": 48.86316872427984,
+          "bottom": 67.51028806584362
+        },
+        {
+          "top": 46.83539094650206,
+          "bottom": 57.72530864197531
+        },
+        {
+          "top": 36.27366255144033,
+          "bottom": 16.858024691358025
+        },
+        {
+          "top": 183.06172839506175,
+          "bottom": 22.62962962962963
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 6.72
+    },
+    {
+      "number": 69,
+      "file": "069-a-transformation-needs-a-point-of-view.mp4",
+      "sha256": "248891ef05a95ed1ca252f97e11b080496658ef18ce7442040601fdcfb8117ac",
+      "bytes": 21611667,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121268,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.363316,
+        "rms_dbfs": -18.613841,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 15,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Monkeys Spinning Monkeys",
+      "sampled_edge_luma": [
+        {
+          "top": 38.66975308641975,
+          "bottom": 9.777777777777779
+        },
+        {
+          "top": 44.75925925925926,
+          "bottom": 25.69650205761317
+        },
+        {
+          "top": 52.848765432098766,
+          "bottom": 31.62139917695473
+        },
+        {
+          "top": 169.62654320987656,
+          "bottom": 207.96399176954733
+        },
+        {
+          "top": 237.60288065843622,
+          "bottom": 40.09773662551441
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.885,
+      "seconds_to_audit": 6.95
+    },
+    {
+      "number": 70,
+      "file": "070-change-the-world-keep-the-question.mp4",
+      "sha256": "292b0bde7a64bf571aacb99dc4216e1c5cb534a85257f97d8768c4f4e6e0dc1f",
+      "bytes": 20984675,
+      "duration_seconds": 60.054688,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.95602966046572,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 96105,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -3.102129,
+        "rms_dbfs": -20.44956,
+        "samples": 2883584,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Local Forecast - Elevator",
+      "sampled_edge_luma": [
+        {
+          "top": 95.64094650205762,
+          "bottom": 155.3261316872428
+        },
+        {
+          "top": 90.18621399176955,
+          "bottom": 85.76851851851852
+        },
+        {
+          "top": 105.31893004115227,
+          "bottom": 80.42798353909465
+        },
+        {
+          "top": 154.3878600823045,
+          "bottom": 143.97325102880657
+        },
+        {
+          "top": 201.91666666666666,
+          "bottom": 132.41666666666666
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 7.13
+    },
+    {
+      "number": 71,
+      "file": "071-a-plan-already-looks-suspicious.mp4",
+      "sha256": "3c63960c7f20c8f6249c4c5e3e1657fd6183554df7d18072ff1c095c5ee11204",
+      "bytes": 18678490,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122369,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -2.457943,
+        "rms_dbfs": -19.111142,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Monkeys Spinning Monkeys",
+      "sampled_edge_luma": [
+        {
+          "top": 68.98971193415638,
+          "bottom": 101.9948559670782
+        },
+        {
+          "top": 25.01543209876543,
+          "bottom": 39.90226337448559
+        },
+        {
+          "top": 114.71913580246913,
+          "bottom": 63.6059670781893
+        },
+        {
+          "top": 31.114197530864192,
+          "bottom": 55.39300411522634
+        },
+        {
+          "top": 159.97942386831275,
+          "bottom": 48.3179012345679
+        },
+        {
+          "top": 36.36008230452675,
+          "bottom": 98.76131687242798
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.885,
+      "seconds_to_audit": 6.67
+    },
+    {
+      "number": 72,
+      "file": "072-confidence-is-a-dangerous-prop.mp4",
+      "sha256": "4caf39c0ade49c33d3499ecf8a5acb8c2713f0506dd2825cec9f79cc7d26d783",
+      "bytes": 19665133,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121906,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.378083,
+        "rms_dbfs": -19.657506,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 14,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Fluffing a Duck",
+      "sampled_edge_luma": [
+        {
+          "top": 31.098765432098762,
+          "bottom": 55.41769547325103
+        },
+        {
+          "top": 159.9238683127572,
+          "bottom": 48.1738683127572
+        },
+        {
+          "top": 36.36008230452675,
+          "bottom": 98.76131687242798
+        },
+        {
+          "top": 44.96913580246914,
+          "bottom": 111.26748971193416
+        },
+        {
+          "top": 36.57201646090535,
+          "bottom": 77.90020576131688
+        },
+        {
+          "top": 34.95473251028807,
+          "bottom": 115.40226337448559
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.85,
+      "seconds_to_audit": 7.59
+    },
+    {
+      "number": 73,
+      "file": "073-two-personalities-one-problem.mp4",
+      "sha256": "70514ddde452e3c95d27825ae7a89c50ab8e710927bb40d02d6361412a139abd",
+      "bytes": 21533615,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122212,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.706211,
+        "rms_dbfs": -19.712992,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Pixelland",
+      "sampled_edge_luma": [
+        {
+          "top": 44.98662551440329,
+          "bottom": 111.26131687242798
+        },
+        {
+          "top": 36.64711934156379,
+          "bottom": 77.83024691358024
+        },
+        {
+          "top": 34.94341563786008,
+          "bottom": 115.37551440329219
+        },
+        {
+          "top": 40.73765432098765,
+          "bottom": 103.43106995884773
+        },
+        {
+          "top": 137.75514403292183,
+          "bottom": 135.5812757201646
+        },
+        {
+          "top": 137.75720164609052,
+          "bottom": 172.8477366255144
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 9.51
+    },
+    {
+      "number": 74,
+      "file": "074-let-the-machine-complicate-the-joke.mp4",
+      "sha256": "069bb9e585f1b6206e9bf8c0b5b48b0e1beb171769f02e3bdac8681286b38107",
+      "bytes": 22295039,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121392,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.788128,
+        "rms_dbfs": -20.137195,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 14,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "The Builder",
+      "sampled_edge_luma": [
+        {
+          "top": 40.71604938271605,
+          "bottom": 103.30967078189299
+        },
+        {
+          "top": 137.52674897119343,
+          "bottom": 135.63168724279834
+        },
+        {
+          "top": 137.75720164609052,
+          "bottom": 172.8477366255144
+        },
+        {
+          "top": 81.79423868312757,
+          "bottom": 170.74588477366254
+        },
+        {
+          "top": 50.26234567901235,
+          "bottom": 71.87654320987654
+        },
+        {
+          "top": 91.49588477366255,
+          "bottom": 151.66975308641975
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.85,
+      "seconds_to_audit": 9.72
+    },
+    {
+      "number": 75,
+      "file": "075-why-cartoon-physics-needs-consistency.mp4",
+      "sha256": "63009ffc8980bded51e17d73e0f7b076159ecfdd839265d85db979b31caa9317",
+      "bytes": 19035998,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121538,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.361149,
+        "rms_dbfs": -19.296433,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Merry Go",
+      "sampled_edge_luma": [
+        {
+          "top": 81.79423868312757,
+          "bottom": 170.74588477366254
+        },
+        {
+          "top": 50.26234567901235,
+          "bottom": 71.84465020576131
+        },
+        {
+          "top": 91.48251028806584,
+          "bottom": 151.5102880658436
+        },
+        {
+          "top": 122.64609053497942,
+          "bottom": 98.51646090534979
+        },
+        {
+          "top": 82.15946502057614,
+          "bottom": 59.981481481481474
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.908,
+      "seconds_to_audit": 8.66
+    },
+    {
+      "number": 76,
+      "file": "076-a-world-explained-through-wear.mp4",
+      "sha256": "8f820b71530040bb203e04a03b171238850925ecf99067f67cc070b8f5356438",
+      "bytes": 19628639,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 123118,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.727143,
+        "rms_dbfs": -18.055045,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 15,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Cipher",
+      "sampled_edge_luma": [
+        {
+          "top": 26.89917695473251,
+          "bottom": 30.124485596707817
+        },
+        {
+          "top": 27.99691358024691,
+          "bottom": 14.6820987654321
+        },
+        {
+          "top": 93.83230452674896,
+          "bottom": 75.51028806584362
+        },
+        {
+          "top": 48.06172839506173,
+          "bottom": 47.34362139917695
+        },
+        {
+          "top": 54.556584362139915,
+          "bottom": 23.21810699588477
+        },
+        {
+          "top": 51.8991769547325,
+          "bottom": 47.022633744855966
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 8.36
+    },
+    {
+      "number": 77,
+      "file": "077-a-silhouette-can-make-the-threat.mp4",
+      "sha256": "7387b7db452a9f22b4aa46ed1cb9406d3b767e68c5f8642241f36e6792233778",
+      "bytes": 21897785,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122587,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.832646,
+        "rms_dbfs": -18.529808,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Chase Pulse",
+      "sampled_edge_luma": [
+        {
+          "top": 48.04115226337448,
+          "bottom": 47.340534979423865
+        },
+        {
+          "top": 55.202674897119344,
+          "bottom": 23.194444444444446
+        },
+        {
+          "top": 51.8991769547325,
+          "bottom": 47.01028806584362
+        },
+        {
+          "top": 66.23559670781894,
+          "bottom": 40.43004115226338
+        },
+        {
+          "top": 82.26028806584362,
+          "bottom": 112.14300411522633
+        },
+        {
+          "top": 15.648148148148147,
+          "bottom": 45.2962962962963
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.85,
+      "seconds_to_audit": 11.28
+    },
+    {
+      "number": 78,
+      "file": "078-speed-needs-a-contrast.mp4",
+      "sha256": "f2d43097bd8f2f16afa819e2710a6ffeb1863f77e961312b4e8ae41f5b648f03",
+      "bytes": 22198587,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122099,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.30849,
+        "rms_dbfs": -18.898943,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Volatile Reaction",
+      "sampled_edge_luma": [
+        {
+          "top": 66.26851851851852,
+          "bottom": 40.416666666666664
+        },
+        {
+          "top": 82.26748971193415,
+          "bottom": 112.14506172839508
+        },
+        {
+          "top": 15.648148148148147,
+          "bottom": 45.2962962962963
+        },
+        {
+          "top": 28.820987654320987,
+          "bottom": 42.65740740740741
+        },
+        {
+          "top": 31.99897119341564,
+          "bottom": 10.953703703703704
+        },
+        {
+          "top": 29.66872427983539,
+          "bottom": 44.00617283950618
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.908,
+      "seconds_to_audit": 11.88
+    },
+    {
+      "number": 79,
+      "file": "079-machines-can-have-body-language.mp4",
+      "sha256": "b16cc3d7dffee4c5e02f316e56acc6d496b6d5cb51c680a2970b99753ebd2637",
+      "bytes": 17695256,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122051,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.451951,
+        "rms_dbfs": -19.318843,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 14,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Hidden Agenda",
+      "sampled_edge_luma": [
+        {
+          "top": 28.834362139917697,
+          "bottom": 42.73971193415638
+        },
+        {
+          "top": 31.851851851851848,
+          "bottom": 10.734567901234568
+        },
+        {
+          "top": 29.66872427983539,
+          "bottom": 44.00617283950618
+        },
+        {
+          "top": 67.20061728395062,
+          "bottom": 21.426954732510286
+        },
+        {
+          "top": 23.06584362139918,
+          "bottom": 35.70987654320987
+        },
+        {
+          "top": 17.273662551440328,
+          "bottom": 31.554526748971195
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 9.01
+    },
+    {
+      "number": 80,
+      "file": "080-the-chase-is-also-worldbuilding.mp4",
+      "sha256": "33f2ef8a6b1a4f893550d0d2d4fbc095472bafcf3ac5cd449648d91674fdfa38",
+      "bytes": 16441715,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122909,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.4761,
+        "rms_dbfs": -18.484395,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Funkorama",
+      "sampled_edge_luma": [
+        {
+          "top": 67.32818930041152,
+          "bottom": 21.41460905349794
+        },
+        {
+          "top": 23.097736625514404,
+          "bottom": 35.79835390946502
+        },
+        {
+          "top": 17.273662551440328,
+          "bottom": 31.554526748971195
+        },
+        {
+          "top": 14.820987654320987,
+          "bottom": 27.340534979423868
+        },
+        {
+          "top": 25.609053497942387,
+          "bottom": 62.1059670781893
+        },
+        {
+          "top": 0.5308641975308642,
+          "bottom": 0.0
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.931,
+      "seconds_to_audit": 7.87
+    },
+    {
+      "number": 81,
+      "file": "081-the-ordinary-place-is-the-disguise.mp4",
+      "sha256": "aa89d77d297e3ea080dae14df5e6490e0803fc5b904a81c5591ebeb401b594f4",
+      "bytes": 17598758,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121692,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.724719,
+        "rms_dbfs": -19.20825,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 10,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Sneaky Snitch",
+      "sampled_edge_luma": [
+        {
+          "top": 175.23868312757202,
+          "bottom": 58.468106995884774
+        },
+        {
+          "top": 23.554526748971195,
+          "bottom": 43.468106995884774
+        },
+        {
+          "top": 108.38271604938272,
+          "bottom": 42.517489711934154
+        },
+        {
+          "top": 117.92283950617285,
+          "bottom": 64.7582304526749
+        },
+        {
+          "top": 95.81687242798354,
+          "bottom": 51.452674897119344
+        },
+        {
+          "top": 67.16255144032921,
+          "bottom": 39.14917695473251
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 2.97,
+      "seconds_to_audit": 8.04
+    },
+    {
+      "number": 82,
+      "file": "082-suspicion-is-a-way-of-looking.mp4",
+      "sha256": "ff261627df965bcc0f75f48142c657ec669f478aceb7043dce4272c874c7a1c1",
+      "bytes": 18843859,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122587,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.673401,
+        "rms_dbfs": -17.959286,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 10,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Investigations",
+      "sampled_edge_luma": [
+        {
+          "top": 91.60390946502058,
+          "bottom": 59.92489711934157
+        },
+        {
+          "top": 47.666666666666664,
+          "bottom": 86.99794238683127
+        },
+        {
+          "top": 55.51337448559671,
+          "bottom": 54.258230452674894
+        },
+        {
+          "top": 73.4701646090535,
+          "bottom": 54.8261316872428
+        },
+        {
+          "top": 96.0627572016461,
+          "bottom": 106.55041152263375
+        },
+        {
+          "top": 102.72839506172839,
+          "bottom": 69.84979423868312
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.05,
+      "seconds_to_audit": 8.2
+    },
+    {
+      "number": 83,
+      "file": "083-a-fight-needs-readable-geography.mp4",
+      "sha256": "56e6a12f31f4e4218c115ed455685e1620695aaf8fde8792ed4881bed7f517e8",
+      "bytes": 21371306,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122875,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.402065,
+        "rms_dbfs": -18.217243,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 3,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Marty Gots a Plan",
+      "sampled_edge_luma": [
+        {
+          "top": 85.4948559670782,
+          "bottom": 43.86111111111111
+        },
+        {
+          "top": 70.13374485596708,
+          "bottom": 49.28909465020576
+        },
+        {
+          "top": 64.05658436213992,
+          "bottom": 62.35390946502057
+        },
+        {
+          "top": 56.7716049382716,
+          "bottom": 48.27674897119342
+        },
+        {
+          "top": 84.83641975308642,
+          "bottom": 35.51440329218107
+        },
+        {
+          "top": 32.91769547325103,
+          "bottom": 42.02057613168724
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 6.49,
+      "seconds_to_audit": 8.43
+    },
+    {
+      "number": 84,
+      "file": "084-a-prop-can-finish-the-joke.mp4",
+      "sha256": "e23c93c7f2b090e0b5bf43ec5b19a0847e93c3b9004d9aaa262aa26df0c01438",
+      "bytes": 17805435,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121981,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.180262,
+        "rms_dbfs": -19.776604,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 7,
+      "subtitle_origin": "character_dialogue",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Hidden Agenda",
+      "sampled_edge_luma": [
+        {
+          "top": 40.75720164609053,
+          "bottom": 38.477366255144034
+        },
+        {
+          "top": 43.76131687242798,
+          "bottom": 79.38991769547324
+        },
+        {
+          "top": 61.6358024691358,
+          "bottom": 100.49794238683127
+        },
+        {
+          "top": 51.690329218106996,
+          "bottom": 4.507201646090535
+        },
+        {
+          "top": 33.61213991769547,
+          "bottom": 27.526748971193417
+        },
+        {
+          "top": 14.603909465020577,
+          "bottom": 35.41152263374485
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 47.05,
+      "seconds_to_audit": 7.85
+    },
+    {
+      "number": 85,
+      "file": "085-a-bold-shape-tells-a-fast-story.mp4",
+      "sha256": "aa7e975cae7583930d50e794cd45dfeb1828fe44132ed4d195ce8cf9b9db4dd4",
+      "bytes": 18796626,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122214,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.627704,
+        "rms_dbfs": -17.47077,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 14,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Pixelland",
+      "sampled_edge_luma": [
+        {
+          "top": 154.07304526748973,
+          "bottom": 69.16152263374485
+        },
+        {
+          "top": 241.66563786008228,
+          "bottom": 128.44444444444443
+        },
+        {
+          "top": 176.4043209876543,
+          "bottom": 89.29218106995886
+        },
+        {
+          "top": 205.52263374485597,
+          "bottom": 125.85493827160492
+        },
+        {
+          "top": 137.56893004115227,
+          "bottom": 195.90843621399176
+        },
+        {
+          "top": 73.98353909465021,
+          "bottom": 85.10699588477367
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 8.08
+    },
+    {
+      "number": 86,
+      "file": "086-the-pose-is-part-of-the-action.mp4",
+      "sha256": "510474a76ae76302320d4e94db4727788042cab79c3a2104e638e5e9518f8a63",
+      "bytes": 18825857,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.972665978254266,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121348,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.281719,
+        "rms_dbfs": -17.940208,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Volatile Reaction",
+      "sampled_edge_luma": [
+        {
+          "top": 205.56584362139918,
+          "bottom": 125.82921810699588
+        },
+        {
+          "top": 137.56172839506172,
+          "bottom": 195.84156378600824
+        },
+        {
+          "top": 73.83024691358024,
+          "bottom": 85.059670781893
+        },
+        {
+          "top": 118.81481481481482,
+          "bottom": 181.04423868312756
+        },
+        {
+          "top": 153.44444444444446,
+          "bottom": 184.83744855967078
+        },
+        {
+          "top": 49.15843621399177,
+          "bottom": 86.37037037037037
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.85,
+      "seconds_to_audit": 7.99
+    },
+    {
+      "number": 87,
+      "file": "087-exaggeration-can-make-motion-clearer.mp4",
+      "sha256": "9100b589aa33edb4d63b93efc936b574c8c90d69f1bea91d39d6635622fa1906",
+      "bytes": 19475426,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.972665978254266,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122410,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.891098,
+        "rms_dbfs": -18.723033,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Cipher",
+      "sampled_edge_luma": [
+        {
+          "top": 118.81481481481482,
+          "bottom": 181.04423868312756
+        },
+        {
+          "top": 153.49794238683128,
+          "bottom": 185.02674897119343
+        },
+        {
+          "top": 49.15843621399177,
+          "bottom": 86.37037037037037
+        },
+        {
+          "top": 115.07407407407408,
+          "bottom": 139.6543209876543
+        },
+        {
+          "top": 191.68724279835388,
+          "bottom": 81.87962962962963
+        },
+        {
+          "top": 186.25617283950615,
+          "bottom": 81.92283950617283
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.885,
+      "seconds_to_audit": 8.27
+    },
+    {
+      "number": 88,
+      "file": "088-an-action-beat-needs-a-response.mp4",
+      "sha256": "2aea7802f2fa206480bf23d0661d36ae2dae1b30d90af7ab7669e87aca63252c",
+      "bytes": 17685198,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121413,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.264068,
+        "rms_dbfs": -18.608468,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Chase Pulse",
+      "sampled_edge_luma": [
+        {
+          "top": 57.39300411522634,
+          "bottom": 31.710905349794242
+        },
+        {
+          "top": 98.50823045267491,
+          "bottom": 32.63168724279836
+        },
+        {
+          "top": 186.54835390946502,
+          "bottom": 97.21399176954732
+        },
+        {
+          "top": 55.65226337448559,
+          "bottom": 51.47325102880658
+        },
+        {
+          "top": 229.42078189300412,
+          "bottom": 89.03292181069959
+        },
+        {
+          "top": 0.0,
+          "bottom": 25.84567901234568
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.873,
+      "seconds_to_audit": 7.8
+    },
+    {
+      "number": 89,
+      "file": "089-an-argument-you-can-read-without-words.mp4",
+      "sha256": "ef7ebdabe02c33e713c5860f2f5202a2981fbff4e2fda23c1ee083e4b7e61d7b",
+      "bytes": 17998876,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121849,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.164487,
+        "rms_dbfs": -20.523218,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 14,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Local Forecast - Elevator",
+      "sampled_edge_luma": [
+        {
+          "top": 12.198559670781892,
+          "bottom": 11.810699588477368
+        },
+        {
+          "top": 12.199588477366255,
+          "bottom": 11.84156378600823
+        },
+        {
+          "top": 14.884773662551439,
+          "bottom": 12.222222222222223
+        },
+        {
+          "top": 0.0,
+          "bottom": 11.391975308641975
+        },
+        {
+          "top": 0.6882716049382717,
+          "bottom": 11.710905349794238
+        },
+        {
+          "top": 23.391975308641975,
+          "bottom": 19.42283950617284
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.885,
+      "seconds_to_audit": 7.35
+    },
+    {
+      "number": 90,
+      "file": "090-the-listener-can-steal-the-scene.mp4",
+      "sha256": "f552d248200fb4f41a3fd932a55f4f18ef2aa4a26c3fa6cfa2e875cd03f58ac4",
+      "bytes": 15375172,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122509,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.438442,
+        "rms_dbfs": -19.405869,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 12,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Sneaky Snitch",
+      "sampled_edge_luma": [
+        {
+          "top": 0.0,
+          "bottom": 11.525720164609055
+        },
+        {
+          "top": 0.037037037037037035,
+          "bottom": 11.455761316872428
+        },
+        {
+          "top": 56.59259259259259,
+          "bottom": 53.48456790123456
+        },
+        {
+          "top": 56.54320987654321,
+          "bottom": 53.32818930041153
+        },
+        {
+          "top": 0.0,
+          "bottom": 0.0
+        },
+        {
+          "top": 0.0,
+          "bottom": 0.0
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.896,
+      "seconds_to_audit": 6.9
+    },
+    {
+      "number": 91,
+      "file": "091-being-right-can-become-the-joke.mp4",
+      "sha256": "f84dd27f66b7007671142cfb5c937400dc21276493cae45b64a342a7b2309b60",
+      "bytes": 18323939,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122259,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.631888,
+        "rms_dbfs": -19.619257,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 14,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Scheming Weasel (faster version)",
+      "sampled_edge_luma": [
+        {
+          "top": 0.0,
+          "bottom": 0.0
+        },
+        {
+          "top": 0.0,
+          "bottom": 0.0
+        },
+        {
+          "top": 0.0,
+          "bottom": 0.0
+        },
+        {
+          "top": 138.51131687242798,
+          "bottom": 108.8179012345679
+        },
+        {
+          "top": 138.57921810699588,
+          "bottom": 108.81172839506172
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.85,
+      "seconds_to_audit": 6.91
+    },
+    {
+      "number": 92,
+      "file": "092-a-memory-does-not-move-in-a-straight-line.mp4",
+      "sha256": "70deb6c2703ebcc2bce7071513666d804a53779ef76ffe48e2917ded0ef090e0",
+      "bytes": 20177061,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121851,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.4598,
+        "rms_dbfs": -18.541173,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Dream Culture",
+      "sampled_edge_luma": [
+        {
+          "top": 35.43621399176955,
+          "bottom": 36.19547325102881
+        },
+        {
+          "top": 102.90946502057614,
+          "bottom": 43.25308641975309
+        },
+        {
+          "top": 84.98456790123457,
+          "bottom": 24.462962962962962
+        },
+        {
+          "top": 138.5298353909465,
+          "bottom": 50.83024691358025
+        },
+        {
+          "top": 73.39814814814815,
+          "bottom": 51.86625514403292
+        },
+        {
+          "top": 36.867283950617285,
+          "bottom": 35.73559670781893
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.896,
+      "seconds_to_audit": 7.46
+    },
+    {
+      "number": 93,
+      "file": "093-why-a-changing-background-can-hurt.mp4",
+      "sha256": "6392cbc871cdda5cd2e82f2387f9f0abb5b2c72ef770dee0fe2bd26e7042ec3c",
+      "bytes": 19485995,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121370,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.500582,
+        "rms_dbfs": -18.691228,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 14,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Heartbreaking",
+      "sampled_edge_luma": [
+        {
+          "top": 193.5082304526749,
+          "bottom": 35.282921810699584
+        },
+        {
+          "top": 41.11934156378601,
+          "bottom": 46.617283950617285
+        },
+        {
+          "top": 165.53497942386832,
+          "bottom": 117.66358024691358
+        },
+        {
+          "top": 203.39814814814815,
+          "bottom": 57.666666666666664
+        },
+        {
+          "top": 141.940329218107,
+          "bottom": 50.99794238683128
+        },
+        {
+          "top": 197.54835390946502,
+          "bottom": 44.82716049382716
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.85,
+      "seconds_to_audit": 5.58
+    },
+    {
+      "number": 94,
+      "file": "094-an-ordinary-object-can-hold-the-story.mp4",
+      "sha256": "932befb92874d34ed76c07346825f04dc3759b89de9477aadb154f0f18b830f8",
+      "bytes": 19683211,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121375,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.689917,
+        "rms_dbfs": -19.469525,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 11,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Life of Riley",
+      "sampled_edge_luma": [
+        {
+          "top": 75.31584362139918,
+          "bottom": 51.9104938271605
+        },
+        {
+          "top": 107.15843621399176,
+          "bottom": 85.8343621399177
+        },
+        {
+          "top": 102.7746913580247,
+          "bottom": 43.3261316872428
+        },
+        {
+          "top": 85.03086419753086,
+          "bottom": 23.968106995884778
+        },
+        {
+          "top": 148.5576131687243,
+          "bottom": 98.92592592592592
+        },
+        {
+          "top": 42.79218106995885,
+          "bottom": 43.991769547325106
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.85,
+      "seconds_to_audit": 5.46
+    },
+    {
+      "number": 95,
+      "file": "095-one-small-goal-is-enough.mp4",
+      "sha256": "0940ae5398e07a4e2e98c4218187bb5f28ab5c9492068d800ae1aebce8945e19",
+      "bytes": 22082667,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122613,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -0.849256,
+        "rms_dbfs": -19.00909,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Monkeys Spinning Monkeys",
+      "sampled_edge_luma": [
+        {
+          "top": 200.47942386831275,
+          "bottom": 185.4146090534979
+        },
+        {
+          "top": 178.05349794238683,
+          "bottom": 220.05864197530863
+        },
+        {
+          "top": 194.99897119341563,
+          "bottom": 155.75
+        },
+        {
+          "top": 108.77366255144034,
+          "bottom": 138.56995884773661
+        },
+        {
+          "top": 122.49588477366255,
+          "bottom": 41.46399176954733
+        },
+        {
+          "top": 94.93621399176955,
+          "bottom": 33.86522633744856
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.85,
+      "seconds_to_audit": 5.58
+    },
+    {
+      "number": 96,
+      "file": "096-the-smallest-character-changes-the-balance.mp4",
+      "sha256": "eeaf27dcad68127b85f7c7fb2d3c6f273f7990d8c2215d90d2462f256f14a3e0",
+      "bytes": 22868797,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121752,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.521824,
+        "rms_dbfs": -19.243419,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 18,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Carefree",
+      "sampled_edge_luma": [
+        {
+          "top": 125.13065843621399,
+          "bottom": 144.2037037037037
+        },
+        {
+          "top": 170.08744855967078,
+          "bottom": 167.68106995884773
+        },
+        {
+          "top": 31.75514403292181,
+          "bottom": 19.13065843621399
+        },
+        {
+          "top": 79.11213991769547,
+          "bottom": 25.59259259259259
+        },
+        {
+          "top": 136.13683127572017,
+          "bottom": 177.45576131687244
+        },
+        {
+          "top": 159.88683127572017,
+          "bottom": 175.36316872427983
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.85,
+      "seconds_to_audit": 5.77
+    },
+    {
+      "number": 97,
+      "file": "097-the-best-solution-changes-the-attitude.mp4",
+      "sha256": "ae84b12ea69144c8133130fe0649c888cf25f5c218c8b793253fb68c96e2e96a",
+      "bytes": 21918106,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121883,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.71197,
+        "rms_dbfs": -20.487832,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Fluffing a Duck",
+      "sampled_edge_luma": [
+        {
+          "top": 95.0380658436214,
+          "bottom": 33.90843621399177
+        },
+        {
+          "top": 137.03703703703704,
+          "bottom": 174.95781893004116
+        },
+        {
+          "top": 139.5812757201646,
+          "bottom": 178.0216049382716
+        },
+        {
+          "top": 136.30658436213992,
+          "bottom": 135.79629629629628
+        },
+        {
+          "top": 147.73045267489712,
+          "bottom": 168.27572016460906
+        },
+        {
+          "top": 23.945473251028805,
+          "bottom": 81.24691358024693
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.92,
+      "seconds_to_audit": 5.42
+    },
+    {
+      "number": 98,
+      "file": "098-a-tiny-obstacle-can-own-the-frame.mp4",
+      "sha256": "d14f1a7c3ce7b2a9cf63ac6f110054cc34b03fc7881fd794bfeffa436aab539a",
+      "bytes": 22712046,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121958,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.36425,
+        "rms_dbfs": -19.412523,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Sneaky Adventure",
+      "sampled_edge_luma": [
+        {
+          "top": 200.6440329218107,
+          "bottom": 177.78703703703704
+        },
+        {
+          "top": 202.4320987654321,
+          "bottom": 172.2397119341564
+        },
+        {
+          "top": 195.05246913580245,
+          "bottom": 149.96502057613168
+        },
+        {
+          "top": 89.23456790123457,
+          "bottom": 183.66255144032922
+        },
+        {
+          "top": 208.44650205761317,
+          "bottom": 159.98353909465018
+        },
+        {
+          "top": 199.08024691358023,
+          "bottom": 171.93312757201647
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.931,
+      "seconds_to_audit": 5.77
+    },
+    {
+      "number": 99,
+      "file": "099-every-attempt-should-change-something.mp4",
+      "sha256": "0efd5c1df08bf0c6569c387dc28dd0e411a3a886fc3764264305540900cd041d",
+      "bytes": 21514673,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 121892,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -2.066837,
+        "rms_dbfs": -19.826654,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 17,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "top",
+      "external_attribution_present": true,
+      "music": "Sneaky Snitch",
+      "sampled_edge_luma": [
+        {
+          "top": 203.83847736625515,
+          "bottom": 171.64814814814815
+        },
+        {
+          "top": 195.06172839506175,
+          "bottom": 148.8755144032922
+        },
+        {
+          "top": 203.10802469135805,
+          "bottom": 178.6244855967078
+        },
+        {
+          "top": 208.65534979423867,
+          "bottom": 159.9187242798354
+        },
+        {
+          "top": 199.67695473251027,
+          "bottom": 173.0030864197531
+        },
+        {
+          "top": 198.6141975308642,
+          "bottom": 170.35493827160494
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.885,
+      "seconds_to_audit": 5.78
+    },
+    {
+      "number": 100,
+      "file": "100-a-payoff-needs-a-clear-before-and-after.mp4",
+      "sha256": "d6ddbfbbfabb29fd8fed0f3a5c2f3297ce9332ad844e8c16bf1a8d56ce124cbe",
+      "bytes": 20804620,
+      "duration_seconds": 60.021354,
+      "width": 1080,
+      "height": 1920,
+      "fps": 29.989326715318334,
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_bitrate": 122107,
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "mp4": {
+        "faststart": true,
+        "edit_lists": []
+      },
+      "full_decode_passed": true,
+      "decoded_audio": {
+        "peak_dbfs": -1.447396,
+        "rms_dbfs": -19.236231,
+        "samples": 2881536,
+        "nan_samples": 0,
+        "infinite_samples": 0
+      },
+      "subtitle_cues": 14,
+      "subtitle_origin": "ai_narration",
+      "sidecars_match": true,
+      "highlight_palette": [
+        "#ffd65a",
+        "#6eeaff",
+        "#ff83d7"
+      ],
+      "caption_position": "bottom",
+      "external_attribution_present": true,
+      "music": "Merry Go",
+      "sampled_edge_luma": [
+        {
+          "top": 119.54012345679013,
+          "bottom": 178.37139917695472
+        },
+        {
+          "top": 203.14711934156378,
+          "bottom": 178.68621399176956
+        },
+        {
+          "top": 201.24588477366254,
+          "bottom": 161.4783950617284
+        },
+        {
+          "top": 211.88374485596705,
+          "bottom": 193.0812757201646
+        },
+        {
+          "top": 203.3858024691358,
+          "bottom": 170.18004115226339
+        }
+      ],
+      "sampled_black_edges_passed": true,
+      "visual_sample_seconds": 0.85,
+      "seconds_to_audit": 5.19
+    }
+  ],
+  "errors": [],
+  "archive": {
+    "path": "/Users/architsinghania/Documents/ClipFarm/data/exports/ClipFarm-100-HD-Animation-Shorts.zip",
+    "bytes": 1962544432,
+    "sha256": "24e54710eb324019fd073e69b534aa7bf025b33fef6620e3d0c840245297dba0",
+    "video_entries": 100,
+    "crc_passed": true,
+    "all_600_media_sidecar_hashes_match": true,
+    "unique_entry_names": true,
+    "refreshed_gallery_matches_folder": true,
+    "gallery_rechecked_at_utc": "2026-12-04T15:06:18.763514+00:00"
+  },
+  "summary": {
+    "count": 100,
+    "distinct_sha256": 100,
+    "character_dialogue_clips": 40,
+    "ai_narration_clips": 60,
+    "music_tracks": 21,
+    "passed": true
+  },
+  "source_caption_crosscheck": {
+    "character_text_matches_published_source": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      25,
+      26,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      62,
+      63,
+      64,
+      65,
+      66,
+      81,
+      82,
+      83,
+      84
+    ],
+    "narration_text_matches_authored_script": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      22,
+      24,
+      27,
+      28,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      60,
+      61,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+    ],
+    "speech_free_windows_match_reference": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      22,
+      24,
+      27,
+      28,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      60,
+      61,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+    ],
+    "errors": []
+  }
+}
