@@ -1,5 +1,7 @@
 "use strict";
 const main = document.querySelector("main");
+const setMotionActivity = (key, active) => window.ClipFarmMotion?.setActivity(key, active);
+if (new URLSearchParams(location.search).get("premium") === "classic" || new URLSearchParams(location.search).get("classic") === "1") document.body.classList.remove("premium-ui");
 const announce = document.querySelector("#announce");
 const draft = { mode: "link", url: "", file: null, preview: "", key: null, importLabel: "", importError: "", settings: {}, music: null, musicId: null };
 const clipTargets = [3, 5, 10, 15, 20, 50, 100];
@@ -108,13 +110,20 @@ function captionOptions(values) {
     <label>Highlight color<input type="color" name="caption_highlight" value="${escapeHTML(style.highlight)}"></label>
     <label class="check"><input type="checkbox" name="caption_background"${style.background?" checked":""}>Dark caption background</label>
     ${slider("x","Horizontal position",10,90)}${slider("y","Vertical position",15,85)}
-    </div><div class="caption-preview" aria-hidden="true"><div class="layout-preview"></div><span>Sample caption</span></div></details>`;
+    </div><button type="button" class="caption-guide-button" aria-pressed="false">Caption safe areas</button>
+    <div class="caption-preview" aria-hidden="true"><div class="layout-preview"></div><span>Sample caption</span><i class="caption-safe-guides" hidden></i></div></details>`;
 }
 function bindExportPreview(form, still="/surf-study.jpg") {
   const panel=form.querySelector(".caption-settings");
   const preview=panel.querySelector(".caption-preview");
   const layout=preview.querySelector(".layout-preview");
   const sample=preview.querySelector("span");
+  const guideButton=panel.querySelector(".caption-guide-button");
+  guideButton?.addEventListener("click",()=>{
+    const on=guideButton.getAttribute("aria-pressed")!=="true";
+    guideButton.setAttribute("aria-pressed",String(on));
+    preview.querySelector(".caption-safe-guides").hidden=!on;
+  });
   layout.style.setProperty("--preview-still",`url("${still}")`);
   const field=key=>form.elements["caption_"+key];
   function paint() {
@@ -157,8 +166,9 @@ function bindExportPreview(form, still="/surf-study.jpg") {
     field("y").value=Math.max(15,Math.min(85,Math.round((event.clientY-box.top)/box.height*100)));
     panel.dispatchEvent(new Event("input",{bubbles:true}));
   }
-  preview.onpointerdown=event=>{preview.setPointerCapture(event.pointerId);place(event);};
+  preview.onpointerdown=event=>{setMotionActivity("caption-drag",true);preview.setPointerCapture(event.pointerId);place(event);};
   preview.onpointermove=event=>{if(preview.hasPointerCapture(event.pointerId))place(event);};
+  preview.addEventListener("lostpointercapture",()=>setMotionActivity("caption-drag",false));
   form.addEventListener("input",paint);
   paint();
 }
@@ -198,7 +208,7 @@ function durationControls() {
     const name = key + unit;
     return `<label>${unit}<input type="number" name="${name}" min="0" max="${i ? 59 : 5}" required value="${Number(state[name] ?? (i ? initial : 0))}"></label>`;
   }).join("")}</fieldset>`;
-  return `<fieldset class="duration-controls"><legend>Clip duration</legend><label>Length<select name="lengthPreset" aria-label="Length">${options([["auto","Auto"],...lengths.map(n=>[n,n>=120 && n%60===0 ? n/60+" min" : n+"s"]),["custom","Custom"]],state.lengthPreset)}</select></label>
+  return `<fieldset class="duration-controls"><legend><span class="section-index" aria-hidden="true">02</span> Clip duration</legend><label>Length<select name="lengthPreset" aria-label="Length">${options([["auto","Auto"],...lengths.map(n=>[n,n>=120 && n%60===0 ? n/60+" min" : n+"s"]),["custom","Custom"]],state.lengthPreset)}</select></label>
     <label data-mode-field>Duration mode<select name="lengthMode" aria-label="Duration mode">${options([["target","Target"],["exact","Exact"],["range","Range"]],state.lengthMode)}</select></label>
     ${clock("target","Custom length",30)}${clock("min","Minimum",10)}${clock("max","Maximum",45)}</fieldset>`;
 }
@@ -235,6 +245,7 @@ function formSettings(form) {
 }
 function importLabel(message) {
   draft.importLabel = message;
+  setMotionActivity("source-transfer",Boolean(message));
   const form = main.querySelector("#generate");
   if (!form) return;
   form.querySelector(".generator-controls").disabled = Boolean(message);
@@ -290,11 +301,12 @@ async function soundtrack(file) {
   return uploaded.id;
 }
 function generator() {
-  main.innerHTML = `<div class="studio-title"><h1>Clip <em>generator</em></h1>
+  main.innerHTML = `<div class="studio-title"><div><p class="studio-eyebrow">Your editing studio</p><h1>Clip <em>generator</em></h1></div>
     <div><p class="lede">Find the highlights in your footage. Cut, reframe, and caption them in one run.</p>
     <a class="effects-link" href="#/effects">Preview the 10 effects ↗</a></div></div>
     <section class="split generator"><div class="form-wrap">
     <form id="generate"><fieldset class="generator-controls"><legend class="sr-only">New clip run</legend>
+      <p class="form-section-label"><span aria-hidden="true">01</span> Source footage</p>
       <div class="modes" role="group" aria-label="Source type">
         <button type="button" data-mode="link" aria-pressed="${draft.mode === "link"}"><span class="link-icon" aria-hidden="true">↗</span> Video link</button>
         <button type="button" data-mode="upload" aria-pressed="${draft.mode === "upload"}"><span aria-hidden="true">↑</span> Upload file</button>
@@ -309,7 +321,7 @@ function generator() {
         <span class="field-hint" id="upload-hint">Choose a recording of any length. Keep this tab open until the upload finishes.</span>
       </div>
       ${durationControls()}
-      <fieldset class="clip-target" aria-describedby="target-hint"><legend>Clip target</legend>
+      <fieldset class="clip-target" aria-describedby="target-hint"><legend><span class="section-index" aria-hidden="true">03</span> Clip target</legend>
         <div class="target-choices">${clipTargets.map(count =>
           `<label><input type="radio" name="count" value="${count}"${count === (draft.settings.count || 3) ? " checked" : ""}><span>${count}</span></label>`).join("")}</div>
         <p class="field-hint" id="target-hint">ClipFarm exports up to your target, depending on how many distinct highlights it finds.</p>
@@ -322,6 +334,7 @@ function generator() {
         </select></div></details>      <div class="actions generate-actions"><button class="primary" type="submit">Generate clips →</button>
       </div>
 
+      <p class="form-assurance">Vertical-ready exports. Your original footage stays intact.</p>
       </fieldset><p role="alert" class="error">${escapeHTML(draft.importError)}</p>
     </form></div><aside><div id="generator-preview"></div><div class="config-summary"><h2>Output</h2><p id="output-summary"></p></div></aside>
   </section><section class="section"><div class="heading-row"><h2>Recent clips</h2><a class="text-action" href="#/runs">View all runs <span aria-hidden="true">↗</span></a></div><div id="recent"></div></section>`;
@@ -502,7 +515,7 @@ function runSkeleton() {
     <section id="run-progress" class="section split" hidden><div id="source-preview"></div>
     <div><h2>Run progress</h2><ol class="progress"></ol></div></section>
     <section id="run-status" hidden class="status"></section>
-    <section id="run-results" class="section" hidden><div class="heading-row"><h2 id="results-heading">Ranked picks</h2><button type="button" id="reel-toggle" aria-pressed="false">Reel view</button><label>Show <select id="clip-filter"><option value="all">All clips</option><option value="ready">Ready</option><option value="failed">Failed</option><option value="copies">Edited copies</option></select></label></div><div class="grid"></div></section>`;
+    <section id="run-results" class="section" hidden><div class="heading-row"><div><h2 id="results-heading">Ranked picks</h2><p id="result-count" class="meta"></p></div><button type="button" id="reel-toggle" aria-pressed="false">Reel view</button><label>Show <select id="clip-filter"><option value="all">All clips</option><option value="ready">Ready</option><option value="processing">Processing</option><option value="failed">Failed</option><option value="copies">Edited copies</option></select></label></div><p class="results-empty" role="status" hidden>No clips match this filter.</p><div class="grid"></div></section>`;
 }
 function sync(container, html) {
   if (container.dataset.content !== html) {
@@ -512,6 +525,7 @@ function sync(container, html) {
 }
 function runView(job) {
   const active = activeStates.has(job.state);
+  if (!previewSources.has(job.id)) setMotionActivity("run-rendering",active);
   const readyClips = job.clips.filter(clip => clip.state === "ready");
   const ready = readyClips.length;
   const requested = job.settings.count ?? 3;
@@ -581,8 +595,15 @@ function runView(job) {
   }
   const filter = results.querySelector("#clip-filter");
   const applyFilter = () => {
-    for (const clip of job.clips) grid.querySelector(`[data-clip="${clip.id}"]`).hidden =
-      filter.value !== "all" && (filter.value === "copies" ? !clip.parent : clip.state !== filter.value);
+    let visible=0;
+    for (const clip of job.clips) {
+      const hidden=filter.value !== "all" && (filter.value === "copies" ? !clip.parent
+        : filter.value === "processing" ? !["queued","rendering","running"].includes(clip.state) : clip.state !== filter.value);
+      grid.querySelector(`[data-clip="${clip.id}"]`).hidden=hidden;
+      if(!hidden)visible++;
+    }
+    results.querySelector(".results-empty").hidden=visible>0;
+    results.querySelector("#result-count").textContent=`${visible} shown · ${ready} ready · ${job.clips.length} total`;
   };
   filter.onchange = () => { applyFilter(); Cinema.run(job); };
   applyFilter();
@@ -665,7 +686,8 @@ function detail(job, clip) {
     ${ready ? `<a class="button primary" href="/api/clips/${clip.id}/download">↓ Download clip</a>` : ""}</div>
     <p role="alert" class="error"></p>
     ${ready ? `<section class="section split detail">
-      <figure class="detail-screen" data-ratio="${escapeHTML(clip.options.ratio)}"><video class="detail-video" controls playsinline preload="metadata" src="/api/clips/${clip.id}/play"${clip.artifact.poster ? ` poster="/api/clips/${clip.id}/poster"` : ""} aria-label="${title}"></video></figure>
+      <div class="editor-monitor"><div class="editor-preview-tabs" role="group" aria-label="Preview version"><button type="button" data-preview-version="export" aria-pressed="true">Export preview</button><button type="button" data-preview-version="source" aria-pressed="false">Source preview</button></div>
+      <figure class="detail-screen" data-ratio="${escapeHTML(clip.options.ratio)}"><video class="detail-video" controls playsinline preload="metadata" src="/api/clips/${clip.id}/play"${clip.artifact.poster ? ` poster="/api/clips/${clip.id}/poster"` : ""} aria-label="${title}"></video></figure><p id="preview-status" class="field-hint" role="status">Showing the saved export. Edits render when you save a copy.</p></div>
       <div><h2>Why this clip</h2><p>${escapeHTML(clip.reason)}</p>
       ${clip.artifact.captions ? `<div class="actions"><a class="button" href="/api/clips/${clip.id}/srt">↓ SRT</a><a class="button" href="/api/clips/${clip.id}/vtt">↓ VTT</a></div>` : ""}
       ${clip.options.captions && !clip.artifact.captions ? '<p class="field-hint">No speech captions were generated for this range. Check the source audio and local speech model, then try a different range.</p>' : ""}
@@ -677,12 +699,35 @@ function detail(job, clip) {
       <div class="field"><label for="start">Start (seconds)</label><input id="start" type="number" name="start" min="0" max="${seconds(job.metadata.duration_ms)}" step="0.001" value="${seconds(clip.start_ms)}" required></div>
       <div class="field"><label for="end">End (seconds)</label><input id="end" type="number" name="end" min="0" max="${seconds(job.metadata.duration_ms)}" step="0.001" value="${seconds(clip.end_ms)}" required></div></fieldset>
       <fieldset><legend>Export</legend>${formatOptions(clip.options)}</fieldset>
-      <button class="primary" type="submit">Save edited copy</button></form></div>${reviewForm(job, clip)}</div></section>`
+      <div class="editor-save"><p id="edit-status" role="status">No unsaved changes</p><button class="primary" type="submit">Save edited copy</button></div></form></div>${reviewForm(job, clip)}</div></section>`
       : `<div class="status">${escapeHTML(clip.error || "This copy is waiting to render.")}
       ${clip.state === "failed" ? `<button type="button" data-retry="${clip.id}">Retry clip</button>` : ""}</div>`}`;
   Cinema.reveal(main.querySelector(".detail-video"));
   const editor = main.querySelector("#revision");
   if (editor) {
+    const video=main.querySelector(".detail-video"),screen=main.querySelector(".detail-screen"),status=main.querySelector("#preview-status");
+    let version="export";
+    const sourceBounds=()=>({start:Number(editor.elements.start.value),end:Number(editor.elements.end.value)});
+    main.querySelectorAll("[data-preview-version]").forEach(button=>button.onclick=()=>{
+      if(button.dataset.previewVersion===version)return;
+      version=button.dataset.previewVersion;video.pause();
+      main.querySelector(".reveal-still")?.remove();
+      main.querySelectorAll("[data-preview-version]").forEach(b=>b.setAttribute("aria-pressed",b===button));
+      screen.dataset.ratio=version==="export"?clip.options.ratio:"source";
+      screen.style.setProperty("--picture-ratio",version==="source"?job.metadata.width/job.metadata.height:clip.options.ratio.split(":").reduce((a,b)=>a/b));
+      if(version==="source")video.poster=sourcePoster(job);
+      else if(clip.artifact.poster)video.poster=`/api/clips/${clip.id}/poster`;
+      else video.removeAttribute("poster");
+      video.src=version==="source"?`/api/jobs/${job.id}/source`:`/api/clips/${clip.id}/play`;
+      status.textContent=version==="source"?"Full source footage. Playback starts at your selected trim.":"Showing the saved export. Edits render when you save a copy.";
+      video.addEventListener("loadedmetadata",()=>{if(version==="source")video.currentTime=sourceBounds().start;},{once:true});
+      video.load();
+    });
+    video.addEventListener("timeupdate",()=>{
+      if(version==="source"&&!video.paused&&video.currentTime>=sourceBounds().end)video.pause();
+    });
+    video.addEventListener("play",()=>{if(version==="source"&&(video.currentTime<sourceBounds().start||video.currentTime>=sourceBounds().end))video.currentTime=sourceBounds().start;});
+    video.addEventListener("error",()=>{if(version==="source")status.textContent="This browser cannot preview the original format. Switch to Export preview to play the saved clip.";});
     bindExportPreview(editor, sourcePoster(job));
     const updateTrim = () => {
       const start = Math.round(editor.elements.start.valueAsNumber*1000);
@@ -695,15 +740,20 @@ function detail(job, clip) {
       strip.setAttribute("width", valid ? 100*(end-start)/total : 0);
       editor.querySelector("#trim-length").textContent = valid ? seconds(end-start)+" seconds selected" : "Check the source range";
     };
-    editor.addEventListener("input",updateTrim);
+    editor.addEventListener("input",()=>{
+      updateTrim();editor.dataset.dirty="true";editor.querySelector("#edit-status").textContent="Unsaved changes · save a new copy to export";
+      if(version==="source"&&Number.isFinite(sourceBounds().start)&&video.readyState>=1)video.currentTime=sourceBounds().start;
+    });
     updateTrim();
   }
   bindRating(clip);
   main.querySelector("#revision")?.addEventListener("submit", async event => {
     event.preventDefault();
     const form = event.target;
-    const submit = form.querySelector("button");
+    const submit = form.querySelector("[type=submit]");
     submit.disabled = true;
+    form.querySelector("#edit-status").textContent="Saving your edited copy…";
+    setMotionActivity("revision-save",true);
     try {
       const values = new FormData(form);
       const settings = formSettings(form);
@@ -716,8 +766,8 @@ function detail(job, clip) {
         settings,
       });
       location.hash = `${runPath(job.id)}/${result.id}`;
-    } catch (error) { alertMessage(error); }
-    finally { submit.disabled = false; }
+    } catch (error) { alertMessage(error);form.querySelector("#edit-status").textContent="Copy was not saved · your edits are still here"; }
+    finally { submit.disabled = false;setMotionActivity("revision-save",false); }
   });
 }
 async function poll(id, clipId, token, signature = "") {
@@ -833,16 +883,21 @@ function previewRun(id, pick) {
 async function route(navigate = false) {
   Cinema.dispose();
   Publishing.dispose();
+  setMotionActivity("editor",false);
+  setMotionActivity("run-rendering",false);
+  setMotionActivity("caption-drag",false);
   if (navigate) window.scrollTo(0,0);
   const token = ++turn;
   clearTimeout(timer);
   const [, section, id, clip] = location.hash.split("/");
+  window.ClipFarmMotion?.setRoute(section || "generator");
+  setMotionActivity("editor",Boolean(clip));
   main.classList.toggle("effects-preview",section==="effects");
   document.querySelector("#nav-generate").toggleAttribute("aria-current", section !== "runs" && section !== "effects" && section !== "publishing");
   document.querySelector("#nav-runs").toggleAttribute("aria-current", section === "runs");
   document.querySelector("#nav-publishing").toggleAttribute("aria-current", section === "publishing");
   document.querySelectorAll("nav [aria-current]").forEach(link => link.setAttribute("aria-current", "page"));
-  api("health").then(status => online(status.online)).catch(() => online(false));
+  refreshWorkspaceHealth();
   document.title = "ClipFarm — " + (section === "publishing" ? "Publishing" : section === "effects" ? "Effects preview" : section !== "runs" ? "Clip generator" : clip ? "Clip details" : id ? "Run" : "My runs");
   document.querySelector("#context").textContent = document.title.split(" — ")[1];
   if (section === "publishing") {
@@ -857,16 +912,32 @@ async function route(navigate = false) {
     runSkeleton();
     poll(id, clip, token);
   } else {
-    main.innerHTML = '<div class="heading-row"><h1>My <em>runs</em></h1><a class="button primary" href="#/">New run →</a></div><p role="alert" class="error"></p><section class="section" id="history">Loading runs…</section>';
+    main.innerHTML = '<div class="heading-row"><div><p class="studio-eyebrow">Your workspace library</p><h1>My <em>runs</em></h1></div><a class="button primary" href="#/">New run →</a></div><div class="history-tools"><label>Filter runs<select id="history-filter"><option value="all">All runs</option><option value="active">Processing</option><option value="ready">Ready</option><option value="attention">Needs attention</option></select></label><p id="history-count" class="meta" role="status"></p></div><p role="alert" class="error"></p><section class="section" id="history">Loading runs…</section>';
     api("jobs").then(jobs => {
       if (token !== turn) return;
       Cinema.history(main.querySelector("#history"), jobs);
       main.querySelector("#history").innerHTML = jobs.length ? jobs.map(job =>
-        `<div class="run-row"><a href="${runPath(job.id)}">${escapeHTML(job.name)}</a><span class="run-meta"><span class="run-state">${labels[job.state]}</span><span class="meta">${readySummary(job.ready, job.ready_originals, job.requested)} · ${durationLabel(JSON.parse(job.duration_json || "null"))}</span></span></div>`
+        `<div class="run-row" data-state="${escapeHTML(job.state)}"><a href="${runPath(job.id)}">${escapeHTML(job.name)}</a><span class="run-meta"><span class="run-state">${labels[job.state]}</span><span class="meta">${readySummary(job.ready, job.ready_originals, job.requested)} · ${durationLabel(JSON.parse(job.duration_json || "null"))}</span></span></div>`
       ).join("") : '<div class="empty">No runs yet. <a href="#/">Generate your first clips</a> or <a href="#/effects">preview the 10 effects</a>.</div>';
+      const filter=main.querySelector("#history-filter");
+      filter.onchange=()=>{
+        let count=0;
+        main.querySelectorAll(".run-row").forEach(row=>{
+          const match=filter.value==="all"||(filter.value==="active"?activeStates.has(row.dataset.state):filter.value==="attention"?["failed","partial","cancelled","no_matches"].includes(row.dataset.state):row.dataset.state==="ready");
+          row.hidden=!match;if(match)count++;
+        });
+        main.querySelector("#history-count").textContent=`${count} of ${jobs.length} runs`;
+      };filter.onchange();
     }).catch(error => { if (token === turn) alertMessage(error); });
   }
   if (navigate) main.focus({preventScroll:true});
 }
 addEventListener("hashchange", () => route(true));
+function refreshWorkspaceHealth() {
+  if(document.hidden)return;
+  api("health").then(status=>{online(status.online);setMotionActivity("rendering",Boolean(status.rendering));}).catch(()=>online(false));
+}
+const workspaceHealthTimer=setInterval(refreshWorkspaceHealth,5000);
+addEventListener("pagehide",()=>clearInterval(workspaceHealthTimer),{once:true});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshWorkspaceHealth();});
 route();

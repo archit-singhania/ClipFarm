@@ -1,0 +1,19 @@
+/* Decorative shell only. Media and forms remain in the normal document layer. */
+body.workspace {isolation:isolate;}
+#ambient-background {position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict;
+  background:radial-gradient(ellipse at 88% 8%,color-mix(in srgb,var(--action) 11%,transparent),transparent 47%),
+    radial-gradient(ellipse at 5% 55%,color-mix(in srgb,var(--strong) 16%,transparent),transparent 44%);}
+#ambient-background::before,#ambient-background::after {content:"";position:absolute;pointer-events:none;}
+#ambient-background::before {width:125%;height:180px;left:-12%;top:5%;border-block:1px solid color-mix(in srgb,var(--action) 12%,transparent);
+  background:repeating-linear-gradient(90deg,transparent 0 94px,color-mix(in srgb,var(--action) 9%,transparent) 94px 96px);
+  transform:perspective(900px) rotateX(42deg) rotateY(-9deg) rotateZ(-12deg);opacity:.55;}
+#ambient-background::after {inset:0;background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--canvas) 16%,transparent) 34%,var(--canvas) 100%);}
+#ambient-background[data-renderer=webgl]::before {opacity:0;}
+.ambient-canvas {display:block;width:100%;height:100%;opacity:.50;}
+.motion-control {display:inline-flex;align-items:center;max-width:100%;}
+.motion-control select {width:112px;max-width:100%;min-height:36px;padding:5px 8px;font:600 .72rem var(--body);border:1px solid var(--nav-outline);
+  color:var(--nav-text);background:var(--nav);border-radius:22px;cursor:pointer;}
+.motion-control select:focus-visible {outline:2px solid var(--nav-accent);outline-offset:3px;}
+html[data-motion=off] .workspace *,html[data-motion=reduced] .workspace * {scroll-behavior:auto!important;animation-duration:0s!important;transition-duration:0s!important;}
+@media(max-width:899px) {#ambient-background::before {opacity:.22;top:7%;height:125px;}.motion-control select {width:104px;font-size:.69rem;}}
+@media(forced-colors:active) {#ambient-background {display:none;}.motion-control select {border-color:ButtonText;color:ButtonText;background:ButtonFace;}}

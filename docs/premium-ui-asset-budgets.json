@@ -1,0 +1,87 @@
+{
+  "method": "gzip-compressed size; current loopback server sends uncompressed assets. Lazy scene excluded from boot delta. Original tracked files compared with HEAD and matched to recorded baseline where available.",
+  "files": {
+    "web/app.js": {
+      "current": {
+        "bytes": 59562,
+        "gzip_bytes": 17880
+      },
+      "sha256": "86059da29173f5824ceee64e64cbd02cffdf58144666908e7dcaa73bc8577037",
+      "previous": {
+        "bytes": 52992,
+        "gzip_bytes": 16179
+      },
+      "previous_matches_recorded_baseline": true
+    },
+    "web/cinema.js": {
+      "current": {
+        "bytes": 33139,
+        "gzip_bytes": 10247
+      },
+      "sha256": "10672ee06208918b19c721ce8f4bc1e860f7e671d2cafc51dac059590e09e9dc",
+      "previous": {
+        "bytes": 32763,
+        "gzip_bytes": 10142
+      },
+      "previous_matches_recorded_baseline": true
+    },
+    "web/publishing.js": {
+      "current": {
+        "bytes": 59909,
+        "gzip_bytes": 17079
+      },
+      "sha256": "8c845306f10839832211a1667ffb0a068ad1e69ffa8c3290ba8fb94f2fa45471",
+      "previous": {
+        "bytes": 50277,
+        "gzip_bytes": 14730
+      },
+      "previous_matches_recorded_baseline": true
+    },
+    "web/publishing.css": {
+      "current": {
+        "bytes": 24716,
+        "gzip_bytes": 5218
+      },
+      "sha256": "1130e3994a4f9993dc517d2a65e350354e59cd23862c34fd69c2f1c468073ac0",
+      "previous": {
+        "bytes": 18245,
+        "gzip_bytes": 3950
+      },
+      "previous_matches_recorded_baseline": true
+    },
+    "web/motion.js": {
+      "current": {
+        "bytes": 9165,
+        "gzip_bytes": 3059
+      },
+      "sha256": "ddf61d113a2bfd245096c86dbbed74940b5d62685a66256ac407e6ac012aba4e"
+    },
+    "web/premium.css": {
+      "current": {
+        "bytes": 9207,
+        "gzip_bytes": 2538
+      },
+      "sha256": "13aa62828f55b1f52575dc862172a88be00cd12b9afe97c32cc4c24514b1906b"
+    },
+    "web/ambient.css": {
+      "current": {
+        "bytes": 2069,
+        "gzip_bytes": 880
+      },
+      "sha256": "f839c7cbe9c7075153bb21e84264e605c09afeb5a5147431a4c0d0e0b1d08977"
+    },
+    "web/ambient.bundle.js": {
+      "current": {
+        "bytes": 545156,
+        "gzip_bytes": 135864
+      },
+      "sha256": "d5c4ae14f88d24181bd2002a468fcee7d1e7736bf9116289720e75a68445fd13"
+    }
+  },
+  "boot_js_gzip_increase_bytes": 7214,
+  "css_gzip_increase_bytes": 4686,
+  "boot_12kib_budget_passed": true,
+  "css_8kib_budget_passed": true,
+  "lazy_250kib_budget_passed": true,
+  "gzip_comparison_level": 9
+}

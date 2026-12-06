@@ -1,0 +1,172 @@
+{
+  "recorded_at_utc": "2026-12-05T01:03:21.408Z",
+  "browser": "installed Chrome, headless",
+  "base": "http://127.0.0.1:8765",
+  "source_sha256_before": {
+    "web/index.html": "785ec4f01c8c72e85d7417af0601d0a01dbf2cb8acd02f6722bcfa7ac0eb6883",
+    "web/app.js": "ec1688d8a87bbc72aaab9fb4a598fb35dd65f4f51d773b92301c6ea92b9a0f75",
+    "web/style.css": "14e3b40a3499f3c991c035a74f40d8c9b9b30f62d64367dcf26b78dccc0a1bc9",
+    "web/cinema.js": "477e2ca8b92ac89b6039c8d4d6bae087efb18ea639860166d542498e6d65c7c8",
+    "web/cinema.css": "f41ec2503386c943d7e2d04ae66b25d00bb838c139a1ac9f61c4cd83e8a74c32",
+    "web/publishing.js": "d7e7f9fd27d84928ca482db81458baa854a289064c9a03af2eecdec63fa4a256",
+    "web/publishing.css": "dd77710107e37ffcebc0ee27f52f5ebe35d75de5e23c82d297fb1393b53691cb"
+  },
+  "routes": [
+    {
+      "route": "generator",
+      "viewport": 1440,
+      "first_usable_ms": 198.8425830000001,
+      "scrollWidth": 1440,
+      "domNodes": 318,
+      "canvasCount": 1,
+      "navigation": [
+        {
+          "domContentLoaded": 61,
+          "responseStart": 2.799999952316284,
+          "transferSize": 2968
+        }
+      ],
+      "interaction": {
+        "kind": "Playwright fill completion including automation overhead",
+        "samples_ms": [
+          6.831667000000152,
+          46.366084,
+          4.69945800000005,
+          5.235791999999947,
+          3.6041250000000673
+        ]
+      },
+      "screenshot": "/tmp/clipfarm-premium-baseline-generator-desktop.png",
+      "errors": [],
+      "viewport_name": "desktop",
+      "retained_screenshot": "docs/premium-ui-evidence/baseline-generator-desktop.png"
+    },
+    {
+      "route": "effects",
+      "viewport": 1440,
+      "first_usable_ms": 9.179499999999962,
+      "scrollWidth": 1440,
+      "domNodes": 138,
+      "canvasCount": 1,
+      "navigation": [
+        {
+          "domContentLoaded": 61,
+          "responseStart": 2.799999952316284,
+          "transferSize": 2968
+        }
+      ],
+      "interaction": null,
+      "screenshot": "/tmp/clipfarm-premium-baseline-effects-desktop.png",
+      "errors": [],
+      "viewport_name": "desktop",
+      "retained_screenshot": "docs/premium-ui-evidence/baseline-effects-desktop.png"
+    },
+    {
+      "route": "publishing",
+      "viewport": 1440,
+      "first_usable_ms": 15.736541999999872,
+      "scrollWidth": 1440,
+      "domNodes": 147,
+      "canvasCount": 0,
+      "navigation": [
+        {
+          "domContentLoaded": 61,
+          "responseStart": 2.799999952316284,
+          "transferSize": 2968
+        }
+      ],
+      "interaction": null,
+      "screenshot": "/tmp/clipfarm-premium-baseline-publishing-desktop.png",
+      "errors": [],
+      "viewport_name": "desktop",
+      "retained_screenshot": "docs/premium-ui-evidence/baseline-publishing-desktop.png"
+    },
+    {
+      "route": "generator",
+      "viewport": 390,
+      "first_usable_ms": 113.96129099999962,
+      "scrollWidth": 390,
+      "domNodes": 318,
+      "canvasCount": 1,
+      "navigation": [
+        {
+          "domContentLoaded": 38.69999980926514,
+          "responseStart": 1.5,
+          "transferSize": 2968
+        }
+      ],
+      "interaction": {
+        "kind": "Playwright fill completion including automation overhead",
+        "samples_ms": [
+          4.6810830000001715,
+          3.78579099999979,
+          2.6536670000000413,
+          36.50733300000002,
+          3.2271670000000086
+        ]
+      },
+      "screenshot": "/tmp/clipfarm-premium-baseline-generator-mobile.png",
+      "errors": [],
+      "viewport_name": "mobile",
+      "retained_screenshot": "docs/premium-ui-evidence/baseline-generator-mobile.png"
+    },
+    {
+      "route": "effects",
+      "viewport": 390,
+      "first_usable_ms": 7.211125000000266,
+      "scrollWidth": 390,
+      "domNodes": 138,
+      "canvasCount": 1,
+      "navigation": [
+        {
+          "domContentLoaded": 38.69999980926514,
+          "responseStart": 1.5,
+          "transferSize": 2968
+        }
+      ],
+      "interaction": null,
+      "screenshot": "/tmp/clipfarm-premium-baseline-effects-mobile.png",
+      "errors": [],
+      "viewport_name": "mobile",
+      "retained_screenshot": "docs/premium-ui-evidence/baseline-effects-mobile.png"
+    },
+    {
+      "route": "publishing",
+      "viewport": 390,
+      "first_usable_ms": 8.633458999999675,
+      "scrollWidth": 390,
+      "domNodes": 147,
+      "canvasCount": 0,
+      "navigation": [
+        {
+          "domContentLoaded": 38.69999980926514,
+          "responseStart": 1.5,
+          "transferSize": 2968
+        }
+      ],
+      "interaction": null,
+      "screenshot": "/tmp/clipfarm-premium-baseline-publishing-mobile.png",
+      "errors": [],
+      "viewport_name": "mobile",
+      "retained_screenshot": "docs/premium-ui-evidence/baseline-publishing-mobile.png"
+    }
+  ],
+  "limitations": [
+    "Short automated navigation and interaction samples, not a five-minute playback comparison or real-phone measurement."
+  ],
+  "source_sha256_after": {
+    "web/index.html": "785ec4f01c8c72e85d7417af0601d0a01dbf2cb8acd02f6722bcfa7ac0eb6883",
+    "web/app.js": "ec1688d8a87bbc72aaab9fb4a598fb35dd65f4f51d773b92301c6ea92b9a0f75",
+    "web/style.css": "14e3b40a3499f3c991c035a74f40d8c9b9b30f62d64367dcf26b78dccc0a1bc9",
+    "web/cinema.js": "477e2ca8b92ac89b6039c8d4d6bae087efb18ea639860166d542498e6d65c7c8",
+    "web/cinema.css": "f41ec2503386c943d7e2d04ae66b25d00bb838c139a1ac9f61c4cd83e8a74c32",
+    "web/publishing.js": "d7e7f9fd27d84928ca482db81458baa854a289064c9a03af2eecdec63fa4a256",
+    "web/publishing.css": "dd77710107e37ffcebc0ee27f52f5ebe35d75de5e23c82d297fb1393b53691cb"
+  },
+  "source_unchanged": true,
+  "webgl_probe": {
+    "webgl2": true,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)",
+    "headless": true
+  }
+}

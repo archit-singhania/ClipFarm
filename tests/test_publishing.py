@@ -138,6 +138,8 @@ class Publishing(unittest.TestCase):
     def test_review_arm_requires_exact_revision_and_connected_account(self):
         result = self.batch(arm=False)
         uid = result["batch"]["id"]
+        self.assertEqual(result["batch"]["next_due_at"], p.utc(NOW+120))
+        self.assertEqual(result["batch"]["attention_count"], 0)
         with self.assertRaisesRegex(ValueError, "Review"):
             p.batch_action(OWNER, uid, "arm", now=NOW)
         p.batch_action(OWNER, uid, "review", now=NOW)
@@ -167,7 +169,10 @@ class Publishing(unittest.TestCase):
         publisher.run_once(lambda _: provider, now=NOW+121)
         self.assertEqual(provider.publications, [did])
         self.assertEqual(self.state(did)["state"], "published")
-        self.assertEqual(p.batch_detail(OWNER, uid)["batch"]["state"], "complete")
+        completed = p.batch_detail(OWNER, uid)["batch"]
+        self.assertEqual(completed["state"], "complete")
+        self.assertIsNone(completed["next_due_at"])
+        self.assertEqual(completed["attention_count"], 0)
 
     def test_missed_time_holds_instead_of_catchup(self):
         provider = FakeProvider()
@@ -176,6 +181,9 @@ class Publishing(unittest.TestCase):
         self.assertEqual(self.state(self.delivery(result)["id"])["state"], "needs_reschedule")
         self.assertEqual(provider.prepares + provider.publications, [])
         uid = result["batch"]["id"]
+        held = p.batch_detail(OWNER, uid)["batch"]
+        self.assertEqual(held["attention_count"], 1)
+        self.assertEqual(held["next_due_at"], p.utc(NOW+60))
         with self.assertRaisesRegex(ValueError, "future"):
             p.batch_action(OWNER, uid, "resume", now=NOW+120)
         p.batch_action(OWNER, uid, "reschedule", {"start_at": p.utc(NOW+300)}, now=NOW+120)

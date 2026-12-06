@@ -1,14 +1,16 @@
 "use strict";
 const Cinema = (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const reducedMotion = () => window.ClipFarmMotion ? !window.ClipFarmMotion.allowsEffects() : reduced.matches;
   let runState, sourceObserver, lensCleanup, detailOrigin, genie, particleObserver;
   const visible = el => {
     if (!el || document.hidden || !el.isConnected) return false;
     const r = el.getBoundingClientRect();
     return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
   };
-  const motion = el => !reduced.matches && visible(el);
+  const motion = el => !reducedMotion() && visible(el);
   function dispose() {
+    for(const name of ['genie-frame','particle-field'])window.ClipFarmMotion?.setActivity('cinema-'+name,false);
     sourceObserver?.disconnect();
     particleObserver?.disconnect();
     particleObserver = null;
@@ -53,7 +55,7 @@ const Cinema = (() => {
     const badge = element("span", "lens-readout");
     badge.setAttribute("aria-hidden", "true");
     const hint = element("span", "lens-hint");
-    hint.textContent = matchMedia("(hover: hover) and (pointer: fine)").matches && !reduced.matches
+    hint.textContent = matchMedia("(hover: hover) and (pointer: fine)").matches && !reducedMotion()
       ? "Move across the frame to inspect a crop" : "Compare to preview the selected crop";
     hint.id = "framing-hint";
     frame.append(canvas, badge, hint);
@@ -112,13 +114,13 @@ const Cinema = (() => {
     function show(on, nextX, nextY, instant = false) {
       active = on;
       targetX = nextX; targetY = nextY;
-      if (instant || reduced.matches) { x = targetX; y = targetY; }
+      if (instant || reducedMotion()) { x = targetX; y = targetY; }
       frame.classList.toggle("comparing", on);
       canvas.classList.toggle("shown", on);
       if (on) redraw();
     }
     frame.onpointermove = event => {
-      if (pinned || reduced.matches || event.pointerType === "touch") return;
+      if (pinned || reducedMotion() || event.pointerType === "touch") return;
       const r = frame.getBoundingClientRect();
       show(true, (event.clientX-r.left)/r.width, (event.clientY-r.top)/r.height, !active);
     };
@@ -180,7 +182,7 @@ const Cinema = (() => {
     function coast(destination, velocity) {
       stop();
       const origin = strip.scrollLeft, end = clamp(destination);
-      if (reduced.matches || Math.abs(end-origin) < 1) {strip.scrollLeft = end; return;}
+      if (reducedMotion() || Math.abs(end-origin) < 1) {strip.scrollLeft = end; return;}
       strip.classList.add("coasting");
       const start = performance.now();
       const duration = Math.max(220, Math.min(560, Math.abs(end-origin)/Math.max(.8, Math.abs(velocity))));
@@ -225,7 +227,7 @@ const Cinema = (() => {
       }
       const next = drag.origin-dx;
       strip.scrollLeft = clamp(next);
-      drag.pull = reduced.matches ? 0 : Math.sign(clamp(next)-next)*Math.min(26, Math.abs(clamp(next)-next)*.23);
+      drag.pull = reducedMotion() ? 0 : Math.sign(clamp(next)-next)*Math.min(26, Math.abs(clamp(next)-next)*.23);
       strip.style.setProperty("--pull",drag.pull+"px");
       const dt = Math.max(1,event.timeStamp-drag.time);
       drag.speed = .35*drag.speed + .65*Math.max(-3,Math.min(3,(drag.last-event.clientX)/dt));
@@ -237,7 +239,7 @@ const Cinema = (() => {
         suppressPointerClick = true;
         const speed = event.type === "pointerup" && event.timeStamp-drag.time < 100 ? drag.speed : 0;
         // Read position before restoring native snapping, which otherwise jumps backwards.
-        const projected = strip.scrollLeft + (reduced.matches ? 0 : speed*190);
+        const projected = strip.scrollLeft + (reducedMotion() ? 0 : speed*190);
         const spacing = gap();
         const start = Math.round(drag.origin/spacing);
         let target = Math.round(projected/spacing);
@@ -261,7 +263,7 @@ const Cinema = (() => {
   }
 
   function paintEffect(parent, name, width, height, duration, paint) {
-    if (reduced.matches || document.hidden || !width || !height) return;
+    if (reducedMotion() || document.hidden || !width || !height) return;
     const canvas = element("canvas", name);
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -269,10 +271,12 @@ const Cinema = (() => {
     canvas.height = height;
     canvas.setAttribute("aria-hidden","true");
     parent.append(canvas);
+    window.ClipFarmMotion?.setActivity('cinema-'+name,true);
+    function finish(){canvas.remove();window.ClipFarmMotion?.setActivity('cinema-'+name,false);}
     const start = performance.now();
     function frame(now) {
       const progress = Math.min(1, (now-start)/duration);
-      if (progress >= 1 || !motion(canvas)) { canvas.remove(); return; }
+      if (progress >= 1 || !motion(canvas)) { finish(); return; }
       ctx.clearRect(0,0,width,height);
       paint(ctx,progress);
       requestAnimationFrame(frame);
@@ -318,7 +322,7 @@ const Cinema = (() => {
 
   let particleDeadline=0;
   function particles(card) {
-    if (reduced.matches || !card.querySelector(".card-art") || card.dataset.particles) return;
+    if (reducedMotion() || !card.querySelector(".card-art") || card.dataset.particles) return;
     card.dataset.particles="waiting";
     if (!particleObserver) particleObserver=new IntersectionObserver(entries=>{
       for (const entry of entries) {
@@ -381,7 +385,7 @@ const Cinema = (() => {
   function foldSource(img, mini, out) {
     genie?.remove();
     const source=img.getBoundingClientRect(), dest=mini.getBoundingClientRect();
-    if (!img.naturalWidth || !dest.width || !source.width || reduced.matches || document.hidden) return;
+    if (!img.naturalWidth || !dest.width || !source.width || reducedMotion() || document.hidden) return;
     // Fold the trailing scanlines later so the thumbnail visibly narrows into the header.
     const startY=Math.max(document.querySelector(".top").getBoundingClientRect().bottom-source.height*.3,source.top);
     const n=30;

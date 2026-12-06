@@ -545,6 +545,9 @@ def _public_batch(row):
     rows = query("SELECT state,count(*) n FROM publishing_posts WHERE batch_id=? GROUP BY state", (result["id"],))
     result["counts"] = {row["state"]: row["n"] for row in rows}
     result["count"] = sum(result["counts"].values())
+    result["attention_count"] = sum(result["counts"].get(state, 0) for state in ("needs_reschedule", "unknown_result", "failed", "partial"))
+    upcoming = query("SELECT MIN(due_at) due FROM publishing_posts WHERE batch_id=? AND state NOT IN ('published','cancelled')", (result["id"],))[0]["due"]
+    result["next_due_at"] = utc(upcoming) if upcoming is not None else None
     return result
 
 

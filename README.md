@@ -41,6 +41,23 @@ Open [ClipFarm locally](http://127.0.0.1:8765). The server starts a separate wor
 
 Select **Theme** in the header to change the workspace palette. The five dark options are Charcoal, Oxblood, Petrol, Ultraviolet and Ember. The five light options are Forest, Navy, Porcelain, Matcha and Rosé. Your browser remembers the selection and applies it across open ClipFarm tabs on the same site.
 
+### Premium workspace and motion
+
+The workspace includes consistent panels and controls, a sticky source monitor, source/export preview tabs in the editor, caption safe-area guides, explicit save status, and filters for processing runs and results. Publishing adds a selection bar, live destination-specific post previews, a five-step workflow and a **Posting days** view alongside the queue list. Posting days groups resolved times in each batch’s timezone; it shows ten batches initially and pages long post lists.
+
+Use **Motion: Auto / Reduced / Off** in the header. Auto adds a locally bundled 3D film-strip background on supported desktop devices. Playback, editing, uploads, rendering, review and hidden tabs pause its animation loop. Mobile, reduced-motion preferences, forced colors and WebGL failures use a static background. These controls affect the workspace only; exported videos stay unchanged.
+
+For a temporary static scene, open `http://127.0.0.1:8765/?ambient=off`. To switch off the premium layout and ambient background for this visit, use `http://127.0.0.1:8765/?classic=1`. Neither URL changes saved edits or queue state. The classic option is a same-build layout fallback, not a previous app version.
+
+The release bundle is included under `web/`, so normal Python startup needs no Node server or CDN. After changing `web/ambient-scene.js`, rebuild it with:
+
+```sh
+npm ci
+npm run build:ambient
+```
+
+The root lockfile pins Three.js and esbuild. The build checks the 250 KiB gzip scene budget and includes the Three.js license. See [implementation and verification results](docs/premium-ui-implementation-results.md) for measured budgets and remaining device coverage.
+
 ### Publish and schedule videos
 
 Open **Publishing** to attach finished videos, import completed runs, edit post captions and hashtags, and schedule Instagram Reels and YouTube Shorts. Review the actual files, destination text, audience and times, then arm the queue. Missed times are held for rescheduling. The publishing worker runs independently of video rendering.

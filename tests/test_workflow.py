@@ -146,6 +146,19 @@ class Workflow(unittest.TestCase):
             urllib.request.urlopen(f"{self.base}/api/clips/{clips[0]['id']}/download")
         self.assertEqual(exception.exception.code, 404)
 
+    def test_source_preview_owner_and_byte_ranges(self):
+        source = self.root / "Preview-source.mp4"
+        ffmpeg("-f", "lavfi", "-i", "testsrc2=size=160x90:rate=15:duration=3", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(source))
+        uid = self.start(self.upload(source), "source-preview", {"count": 3, "captions": False})
+        with self.request(f"/api/jobs/{uid}/source", headers={"Range": "bytes=0-127"}) as response:
+            self.assertEqual(response.status, 206)
+            self.assertEqual(response.headers["Content-Type"], "video/mp4")
+            self.assertEqual(response.read(), source.read_bytes()[:128])
+        with self.assertRaises(urllib.error.HTTPError) as failure:
+            urllib.request.urlopen(self.base + f"/api/jobs/{uid}/source")
+        self.assertEqual(failure.exception.code, 404)
+        self.wait(uid)
+
     def test_silent_and_revision(self):
         source = self.root / "Silent-events.mp4"
         ffmpeg("-f", "lavfi", "-i", "color=navy:size=320x240:r=15:d=3",

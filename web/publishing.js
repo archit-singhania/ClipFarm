@@ -4,7 +4,8 @@
 // stops its refreshes without touching an armed queue in the local publisher.
 window.Publishing = (() => {
   const state = { root:null, generation:0, timer:null, connectionTimer:null, status:{}, assets:[], accounts:[],
-    batches:[], selected:new Set(), draft:{}, preview:[], previewKey:"", section:"library", batch:null, notice:"" };
+    batches:[], selected:new Set(), draft:{}, preview:[], previewKey:"", section:"library", batch:null, notice:"",
+    previewAsset:null, previewPlatform:"instagram", queueView:"list", queueItems:[], queueLimit:120, uploads:0 };
   const E = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const list = (value, key) => Array.isArray(value) ? value : value?.[key] || [];
   const json = value => ({method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(value)});
@@ -44,6 +45,11 @@ window.Publishing = (() => {
   const empty = (title,text,action="") => `<div class="pub-empty"><span class="pub-empty-mark" aria-hidden="true">↗</span><h3>${E(title)}</h3><p>${E(text)}</p>${action}</div>`;
   const error = value => { const target=state.root?.querySelector("#pub-error"); if(target){target.textContent=value?.message || String(value);target.scrollIntoView({block:"nearest"});} };
   const notice = value => {state.notice=value; const target=state.root?.querySelector("#pub-notice");if(target) target.textContent=value;};
+  const activity = (key,value) => window.ClipFarmMotion?.setActivity(`publishing-${key}`,value);
+  function workflow(step) {
+    return `<ol class="pub-workflow" aria-label="Publishing steps">${["Choose videos","Write posts","Schedule","Review","Arm queue"].map((label,index)=>`<li${index===step?' aria-current="step"':""} data-complete="${index<step}"><span aria-hidden="true">${index<step?"✓":index+1}</span><strong>${label}</strong></li>`).join("")}</ol>`;
+  }
+  function showWorkflow(step) {const target=state.root?.querySelector("#pub-workflow");if(target)target.innerHTML=workflow(step);}
   async function busy(button, action) {
     if (button?.disabled) return;
     if(button){button.disabled=true;button.setAttribute("aria-busy","true");}
@@ -51,7 +57,7 @@ window.Publishing = (() => {
     try {return await action();} catch(exc){error(exc);}
     finally {if(button?.isConnected){button.disabled=false;button.removeAttribute("aria-busy");}}
   }
-  function dispose() {state.generation++;clearTimeout(state.timer);clearTimeout(state.connectionTimer);state.root?.classList.remove("publishing-workspace");state.root=null;}
+  function dispose() {state.generation++;clearTimeout(state.timer);clearTimeout(state.connectionTimer);activity("review",false);activity("compose",false);activity("auth",false);state.root?.classList.remove("publishing-workspace");state.root?.removeAttribute("data-selected-count");state.root=null;}
   async function mount(root, section="library", batchId) {
     state.root=root;state.section=["library","compose","queue","accounts","history"].includes(section)?section:"library";
     const generation=++state.generation;
@@ -68,10 +74,10 @@ window.Publishing = (() => {
   }
   function shell() {
     const counts=state.status.counts || {}, worker=state.status.worker || {}, live=state.accounts.filter(connected).length;
-    state.root.innerHTML=`<div class="pub-heading"><div><p class="pub-eyebrow">YOUR LOCAL PUBLISHING DESK</p><h1>Ready. Set. <em>Publish.</em></h1><p class="pub-intro">Choose your videos, write the post, and review the times before you arm a batch.</p></div><div class="pub-local"><span class="pub-dot${worker.online?" online":""}"></span><div><strong>${worker.online?"Publisher online":"Publisher offline"}</strong><span>Runs on this Mac · missed slots are held</span></div></div></div>
+    state.root.innerHTML=`<div class="pub-heading"><div><p class="pub-eyebrow">PUBLISHING WORKSPACE</p><h1>Your publishing <em>studio.</em></h1><p class="pub-intro">Choose videos, write the post, then review and arm.</p></div><div class="pub-local"><span class="pub-dot${worker.online?" online":""}"></span><div><strong>${worker.online?"Publisher online":"Publisher offline"}</strong><span>Runs on this Mac · missed slots are held</span></div></div></div>
       <div class="pub-stats"><div><strong>${state.assets.length}</strong><span>Library videos</span></div><div><strong>${live}</strong><span>Connected accounts</span></div><div><strong>${["queued","prepared","preparing","publishing"].reduce((n,key)=>n+Number(counts[key]||0),0)}</strong><span>Scheduled deliveries</span></div><div><strong>${["needs_reschedule","unknown_result","failed","blocked"].reduce((n,key)=>n+Number(counts[key]||0),0)}</strong><span>Need attention</span></div></div>
       <nav class="pub-tabs" aria-label="Publishing workspace">${[["library","Video library"],["compose","Compose batch"],["queue","Queue"],["accounts","Accounts"],["history","History"]].map(([key,title])=>`<a href="#/publishing/${key}"${key===state.section?' aria-current="page"':""}>${title}${key==="compose"&&state.selected.size?`<span>${state.selected.size}</span>`:""}</a>`).join("")}</nav>
-      <p id="pub-error" class="error" role="alert"></p><p id="pub-notice" class="pub-notice" role="status">${E(state.notice)}</p><section id="pub-content" aria-label="${E(state.section)}"><p class="meta">Loading ${E(state.section)}…</p></section>`;
+      <div id="pub-workflow">${["library","compose"].includes(state.section)?workflow(state.section==="library"?0:1):""}</div><p id="pub-error" class="error" role="alert"></p><p id="pub-notice" class="pub-notice" role="status">${E(state.notice)}</p><section id="pub-content" aria-label="${E(state.section)}"><p class="meta">Loading ${E(state.section)}…</p></section>`;
   }
   async function renderSection(batchId,generation=state.generation) {
     if(state.section==="library")library();
@@ -83,38 +89,48 @@ window.Publishing = (() => {
   }
   const content = () => state.root.querySelector("#pub-content");
   function library() {
-    content().innerHTML=`<div class="pub-section-head"><div><h2>Every video, <em>one library.</em></h2><p class="muted">Upload your own videos or bring in finished ClipFarm exports.</p></div><a class="button primary" id="pub-compose-selected" href="#/publishing/compose">Compose with ${state.selected.size} selected →</a></div>
+    activity("review",false);activity("compose",false);
+    content().innerHTML=`<div class="pub-section-head"><div><h2>Video library</h2><p class="muted">Bring in finished videos and choose your next posts.</p></div><button type="button" class="primary" id="pub-add-videos">＋ Add videos</button></div>
       <div class="pub-import-panel"><label class="pub-upload"><span aria-hidden="true">＋</span><strong>Upload videos</strong><span>MP4, MOV, WebM and other supported video formats</span><input id="pub-upload" type="file" multiple accept="video/*,.mkv,.m4v,.avi"></label><div class="pub-import-actions"><button type="button" id="pub-import-batch">Import the 100-clip cartoon batch</button><button type="button" id="pub-import-runs">Choose clips from my runs</button><p class="field-hint">Queued posts keep their own media snapshot. New edits can be imported as a new version.</p></div></div>
       <div id="pub-import-status" class="pub-progress" role="status"></div><div id="pub-run-picker"></div>
-      ${state.assets.length?`<div class="pub-library-tools"><label class="check"><input type="checkbox" id="pub-select-all"${state.selected.size===state.assets.length?" checked":""}>Select all ${state.assets.length} videos</label><label class="pub-search">Find a video<input id="pub-search" type="search" placeholder="Search names…"></label></div><div class="pub-library" id="pub-library">${state.assets.map(asset=>assetCard(asset)).join("")}</div>`:empty("Your next posts start here","Add a video to create your first publishing batch.")}`;
+      ${state.assets.length?`<div class="pub-library-tools"><label class="check"><input type="checkbox" id="pub-select-all"${state.selected.size===state.assets.length?" checked":""}>Select all ${state.assets.length} videos</label><label class="pub-search">Find a video<input id="pub-search" type="search" placeholder="Search names…"></label></div><div class="pub-library" id="pub-library">${state.assets.map(asset=>assetCard(asset)).join("")}</div>`:empty("Your next posts start here","Add a video to create your first publishing batch.")}<div class="pub-selection-bar"${state.selected.size?"":" hidden"}><p role="status"><strong id="pub-selected-count">${state.selected.size}</strong> videos selected</p><button type="button" id="pub-clear-selection">Clear</button><a class="button primary" id="pub-compose-selected" href="#/publishing/compose">Compose batch →</a></div>`;
+    content().querySelector("#pub-add-videos").onclick=()=>content().querySelector("#pub-upload").click();
+    content().querySelector("#pub-clear-selection").onclick=()=>{state.selected.clear();content().querySelectorAll("[data-asset-select]").forEach(input=>input.checked=false);updateSelection();};
     content().querySelector("#pub-upload").onchange=event=>uploadFiles([...event.target.files]).catch(error);
     content().querySelector("#pub-import-batch").onclick=event=>busy(event.currentTarget,async()=>{const result=await post("assets/import",{export_batch:"cartoon-100"});await refreshAssets();for(const a of list(result,"assets"))state.selected.add(a.id);notice(`${list(result,"assets").length} videos imported. Choose a batch and review it before publishing.`);library();});
     content().querySelector("#pub-import-runs").onclick=event=>busy(event.currentTarget,showRuns);
     content().querySelectorAll("[data-asset-select]").forEach(input=>input.onchange=()=>{input.checked?state.selected.add(input.value):state.selected.delete(input.value);updateSelection();});
     const all=content().querySelector("#pub-select-all");if(all)all.onchange=()=>{state.selected=all.checked?new Set(state.assets.map(a=>a.id)):new Set();content().querySelectorAll("[data-asset-select]").forEach(i=>i.checked=all.checked);updateSelection();};
     const search=content().querySelector("#pub-search");if(search)search.oninput=()=>content().querySelectorAll(".pub-video-card").forEach(card=>card.hidden=!card.dataset.name.includes(search.value.toLowerCase()));
+    updateSelection();
   }
   function assetCard(asset) {
     const m=metadata(asset), frame=m.width&&m.height?`${m.width} × ${m.height}`:"";
-    return `<article class="pub-video-card" data-name="${E(assetLabel(asset).toLowerCase())}"><div class="pub-video-frame"><video controls preload="none" playsinline src="/api/publishing/assets/${encodeURIComponent(asset.id)}/play" aria-label="Preview ${E(assetLabel(asset))}"></video><span>${duration(asset)}</span></div><label><input data-asset-select type="checkbox" value="${E(asset.id)}"${state.selected.has(asset.id)?" checked":""}><strong>${E(assetLabel(asset))}</strong></label><p class="meta">${E(frame || "Original video")}${asset.bytes?` · ${(asset.bytes/1048576).toFixed(1)} MB`:""}</p>${asset.attribution?'<p class="pub-credit-note">Source details attached to this asset</p>':""}</article>`;
+    return `<article class="pub-video-card" data-selected="${state.selected.has(asset.id)}" data-name="${E(assetLabel(asset).toLowerCase())}"><div class="pub-video-frame"><video controls preload="none" playsinline src="/api/publishing/assets/${encodeURIComponent(asset.id)}/play" aria-label="Preview ${E(assetLabel(asset))}"></video><span>${duration(asset)}</span></div><label><input data-asset-select type="checkbox" value="${E(asset.id)}"${state.selected.has(asset.id)?" checked":""}><strong>${E(assetLabel(asset))}</strong></label><p class="meta">${E(frame || "Original video")}${asset.bytes?` · ${(asset.bytes/1048576).toFixed(1)} MB`:""}</p>${asset.attribution?'<p class="pub-credit-note">Source details attached to this asset</p>':""}</article>`;
   }
   function updateSelection() {
-    const button=content().querySelector("#pub-compose-selected");if(button)button.textContent=`Compose with ${state.selected.size} selected →`;
+    const bar=content().querySelector(".pub-selection-bar");if(bar)bar.hidden=!state.selected.size;
+    const count=content().querySelector("#pub-selected-count");if(count)count.textContent=state.selected.size;
+    state.root.dataset.selectedCount=state.selected.size;
+    content().querySelectorAll("[data-asset-select]").forEach(input=>input.closest(".pub-video-card").dataset.selected=input.checked);
     const all=content().querySelector("#pub-select-all");if(all){all.checked=state.selected.size===state.assets.length;all.indeterminate=state.selected.size>0&&state.selected.size<state.assets.length;}
     const tab=state.root.querySelector('.pub-tabs a[href$="/compose"]');if(tab)tab.innerHTML=`Compose batch${state.selected.size?`<span>${state.selected.size}</span>`:""}`;
   }
   async function refreshAssets(){state.assets=list(await request("assets"),"assets");}
   async function uploadFiles(files) {
     const target=content().querySelector("#pub-import-status");const input=content().querySelector("#pub-upload");input.disabled=true;
-    const generation=state.generation;let successes=0;const failures=[];
+    state.root.querySelector("#pub-error").textContent="";
+    const generation=state.generation;let successes=0;const failures=[];state.uploads++;activity("upload",true);
+    try {
     for(const [index,file] of files.entries()) {
       if(!current(generation))break;
       target.textContent=`Uploading ${index+1} of ${files.length}: ${file.name}`;
-      try{const result=await request("assets",{method:"POST",headers:{"Content-Type":"application/octet-stream","X-File-Name":encodeURIComponent(file.name)},body:file});if(result.asset)state.selected.add(result.asset.id);successes++;}
+      try{const result=await request("assets",{method:"POST",headers:{"Content-Type":"application/octet-stream","X-File-Name":encodeURIComponent(file.name)},body:file});if(result.asset&&current(generation))state.selected.add(result.asset.id);successes++;}
       catch(exc){failures.push(`${file.name}: ${exc.message}`);}
     }
     if(!current(generation))return;
     await refreshAssets();notice(`${successes} video${successes===1?"":"s"} added to the library.`);library();if(failures.length)error(new Error(failures.join(" · ")));
+    } finally {state.uploads--;activity("upload",state.uploads>0);if(input.isConnected)input.disabled=false;}
   }
   async function showRuns() {
     const generation=state.generation;
@@ -146,9 +162,26 @@ window.Publishing = (() => {
     form.querySelector("[data-preview-schedule]").onclick=event=>busy(event.currentTarget,async()=>{const value=scheduleValue(form),result=await post("schedule/preview",{...value,count:typeof count==="function"?count():count});const times=result.times||[];form.querySelector("[data-schedule-preview]").innerHTML=times.length?`<div class="pub-time-list"><p><strong>${times.length} posting slots</strong> · ${E(value.timezone)}</p><ol>${times.map((t,i)=>`<li><span>${i+1}</span>${E(dateLabel(t,value.timezone))}</li>`).join("")}</ol></div>`:'<p class="muted">No posting slots found for this schedule.</p>';onPreview?.(value,times);});
   }
   function templates(){try{return JSON.parse(localStorage.getItem("clipfarm-publishing-templates")||"[]");}catch{return [];}}
+  function composePreview(form) {
+    const assets=selectedAssets(),asset=assets.find(a=>a.id===state.previewAsset)||assets[0];if(!asset)return;
+    state.previewAsset=asset.id;
+    const target=form.querySelector("#pub-composer-preview"),values=Object.fromEntries(new FormData(form)),index=assets.findIndex(a=>a.id===asset.id)+1;
+    if(target.dataset.asset!==asset.id){
+      target.querySelector("video")?.pause();target.dataset.asset=asset.id;
+      target.innerHTML=`<p class="pub-preview-title">${E(assetLabel(asset))}</p><div class="pub-composer-video"><video controls playsinline preload="none" src="/api/publishing/assets/${encodeURIComponent(asset.id)}/play" aria-label="Selected video preview"></video></div><div class="pub-preview-meta"><span>Video ${index} of ${assets.length}</span><span>${duration(asset)}</span></div><p class="field-hint">Press play to review your selected video.</p>`;
+    } else target.querySelector(".pub-preview-meta span").textContent=`Video ${index} of ${assets.length}`;
+    const platform=state.previewPlatform,caption=values[platform==="youtube"?"yt_caption":"ig_caption"]||values.caption||"";
+    const tags=String(values[platform==="youtube"?"yt_hashtags":"ig_hashtags"]||values.hashtags||"").split(/[,\s]+/).filter(Boolean).map(t=>"#"+t.replace(/^#+/,"")).join(" ");
+    const expand=text=>String(text||"").replace(/\{(filename|title|index)\}/g,(_,key)=>({filename:assetLabel(asset),title:assetLabel(asset).replace(/\.[^.]+$/,""),index})[key]);
+    const postText=[expand(caption),tags,asset.attribution].filter(Boolean).join("\n\n");
+    form.querySelector("#pub-live-post").innerHTML=`${platform==="youtube"?`<strong>${E(expand(values.title)||"Your video title")}</strong>`:""}<p>${E(postText||"Your post caption will appear here.")}</p><small>${platformName(platform)} · ${postText.length} characters</small>`;
+    form.querySelectorAll("[data-preview-platform]").forEach(button=>button.setAttribute("aria-pressed",button.dataset.previewPlatform===platform));
+    form.querySelectorAll("[data-preview-asset]").forEach(button=>button.setAttribute("aria-pressed",button.dataset.previewAsset===asset.id));
+  }
   function compose() {
     const assets=selectedAssets(),d=state.draft,accounts=state.accounts;
-    content().innerHTML=`<div class="pub-section-head"><div><h2>A post worth <em>stopping for.</em></h2><p class="muted">Post text appears below your video. Burned-in subtitles stay part of the video.</p></div><a class="button" href="#/publishing/library">Choose videos</a></div>
+    activity("review",false);activity("compose",true);showWorkflow(1);
+    content().innerHTML=`<div class="pub-section-head"><div><h2>Compose your posts</h2><p class="muted">Preview your video and the text viewers will read below it.</p></div><a class="button" href="#/publishing/library">Choose videos</a></div>
       ${assets.length?`<form id="pub-compose"><div class="pub-compose-layout"><div class="pub-form-stack"><section class="pub-panel"><p class="pub-step">01 / THE BATCH</p>${field("name","Batch name","text",d.name||"","required maxlength=160 placeholder=\"Give this batch a name\"")}<div class="pub-account-choices"><h3>Publish to</h3>${accounts.length?accounts.map(a=>`<label class="pub-account-choice"><input type="checkbox" name="account_id" value="${E(a.id)}"${(d.account_ids||[]).includes(a.id)?" checked":""}${connected(a)?"":" disabled"}><span><strong>${E(accountLabel(a))}</strong><small>${platformName(a.platform)}</small></span>${badge(a.state||a.status)}</label>`).join(""):"<p class=\"muted\">Connect an account before creating a publishing batch.</p>"}<a href="#/publishing/accounts">Manage accounts →</a></div></section>
       <section class="pub-panel"><p class="pub-step">02 / THE POST</p><div class="pub-template-row">${select("template","Saved template",[["","Choose a template…"],...templates().map((t,i)=>[String(i),t.name])])}<button type="button" id="pub-save-template">Save this as a template</button></div>
       ${field("title","YouTube title","text",d.title||"","maxlength=100 placeholder=\"A strong title for {filename}\"")}${area("caption","Post caption / YouTube description",d.caption||"",'maxlength="5000" placeholder="Tell viewers why this moment matters…"')}${field("hashtags","Hashtags","text",d.hashtags||"",'placeholder="#animation #shorts"')}<p class="field-hint">Use {filename}, {index} or {title} to personalize each post. Platform limits are checked before review.</p>
@@ -157,8 +190,19 @@ window.Publishing = (() => {
       <section class="pub-panel"><p class="pub-step">03 / THE TIMES</p>${scheduleFields(d)}<div class="pub-actions"><button type="button" data-preview-schedule>Preview all posting times</button></div><div data-schedule-preview></div></section>
       <div class="pub-save-bar"><p>Creates a draft. You’ll review every post before arming the queue.</p><button type="submit" class="primary">Create draft batch →</button></div></div><aside class="pub-panel pub-order"><p class="pub-step">VIDEO ORDER / ${assets.length}</p><p class="field-hint">One video goes into each slot, in this order.</p><ol id="pub-order">${assets.map((a,i)=>`<li data-id="${E(a.id)}"><span>${i+1}</span><strong>${E(assetLabel(a))}</strong><div><button type="button" data-order="up" aria-label="Move ${E(assetLabel(a))} up"${i===0?" disabled":""}>↑</button><button type="button" data-order="down" aria-label="Move ${E(assetLabel(a))} down"${i===assets.length-1?" disabled":""}>↓</button></div></li>`).join("")}</ol></aside></div></form>`:empty("Choose the videos for this batch","Select any videos from your library, then come back to write and schedule the posts.",'<a class="button primary" href="#/publishing/library">Open video library →</a>')}`;
     const form=content().querySelector("#pub-compose");if(!form)return;
-    const keep=()=>{const f=new FormData(form);state.draft={...Object.fromEntries(f),account_ids:f.getAll("account_id")};};
+    const order=form.querySelector(".pub-order"),items=order.querySelector("ol"),orderTitle=order.querySelector(".pub-step");
+    form.querySelector(".pub-compose-layout").prepend(order);order.classList.add("pub-composer-preview-panel");
+    orderTitle.remove();order.querySelector(".field-hint").remove();
+    const orderDetails=document.createElement("details");orderDetails.className="pub-order-list";orderDetails.open=assets.length<=6;
+    orderDetails.innerHTML=`<summary>Video order <span>${assets.length} videos</span></summary>`;orderDetails.append(items);order.append(orderDetails);
+    order.insertAdjacentHTML("afterbegin",`<p class="pub-step">YOUR SELECTED VIDEO</p><div id="pub-composer-preview"></div><details class="pub-live-preview" open><summary>Post preview</summary><div class="pub-preview-platforms" role="group" aria-label="Post preview platform"><button type="button" data-preview-platform="instagram" aria-pressed="true">Instagram</button><button type="button" data-preview-platform="youtube" aria-pressed="false">YouTube</button></div><div id="pub-live-post" tabindex="0" role="region" aria-label="Post text preview"></div></details>`);
+    items.querySelectorAll("li").forEach(item=>{const title=item.querySelector("strong"),button=document.createElement("button");button.type="button";button.className="pub-order-preview";button.dataset.previewAsset=item.dataset.id;button.textContent=title.textContent;button.setAttribute("aria-label",`Preview ${title.textContent}`);title.replaceWith(button);button.onclick=()=>{state.previewAsset=item.dataset.id;composePreview(form);};});
+    form.querySelectorAll("[data-preview-platform]").forEach(button=>button.onclick=()=>{state.previewPlatform=button.dataset.previewPlatform;composePreview(form);});
+    form.querySelectorAll(".pub-form-stack>section")[2].dataset.composeSection="schedule";
+    form.addEventListener("focusin",event=>showWorkflow(event.target.closest('[data-compose-section="schedule"]')?2:1));
+    const keep=()=>{const f=new FormData(form);state.draft={...Object.fromEntries(f),account_ids:f.getAll("account_id")};composePreview(form);};
     form.oninput=keep;form.onchange=keep;
+    composePreview(form);
     form.querySelectorAll("[data-order]").forEach(button=>button.onclick=()=>{keep();const item=button.closest("li"),order=[...state.selected],index=order.indexOf(item.dataset.id),other=index+(button.dataset.order==="up"?-1:1);[order[index],order[other]]=[order[other],order[index]];state.selected=new Set(order);compose();});
     // Selection order is explicit; library sorting never silently changes it.
     bindSchedule(form,()=>state.selected.size,(value,times)=>{state.preview=times;state.previewKey=JSON.stringify(value);});
@@ -167,14 +211,39 @@ window.Publishing = (() => {
     form.onsubmit=event=>{event.preventDefault();busy(form.querySelector('[type="submit"]'),async()=>{keep();const value=scheduleValue(form),d=state.draft;if(!d.account_ids.length)throw new Error("Choose at least one connected account.");const yt=d.account_ids.some(id=>state.accounts.find(a=>a.id===id)?.platform==="youtube");if(yt&&(!d.made_for_kids||!d.privacy))throw new Error("Choose the YouTube audience and visibility under YouTube description and audience.");const platforms={instagram:{caption:d.ig_caption||d.caption,hashtags:d.ig_hashtags||d.hashtags},youtube:{title:d.title,caption:d.yt_caption||d.caption,hashtags:d.yt_hashtags||d.hashtags,made_for_kids:d.made_for_kids==="true",privacy:d.privacy}};const result=await post("batches",{name:d.name,asset_ids:[...state.selected],account_ids:d.account_ids,...value,title:d.title,caption:d.caption,hashtags:d.hashtags,platforms});notice("Draft created. Review its videos, captions and times, then arm it when you’re ready.");location.hash=`#/publishing/queue/${result.batch.id}`;});};
   }
   async function queue(generation=state.generation) {
+    activity("review",false);activity("compose",false);
     state.batches=list(await request("batches"),"batches");if(!current(generation))return;
-    content().innerHTML=`<div class="pub-section-head"><div><h2>Your publishing <em>queue.</em></h2><p class="muted">Draft → review → arm. Each platform keeps its own delivery status.</p></div><a class="button primary" href="#/publishing/compose">New batch →</a></div>${state.batches.length?`<div class="pub-batches">${state.batches.map(b=>`<a class="pub-batch-row" href="#/publishing/queue/${E(b.id)}"><div><strong>${E(b.name||"Untitled batch")}</strong><span class="meta">${E(b.timezone||"")}${b.cron?` · ${E(b.cron)}`:""}</span></div>${badge(b.state)}<span class="pub-batch-count">${Number(b.post_count??b.count??b.counts?.posts??b.total??0)} posts</span><span aria-hidden="true">→</span></a>`).join("")}</div>`:empty("A clear queue. A fresh start.","Create a batch from your library. Nothing publishes until you review and arm it.",'<a class="button" href="#/publishing/library">Choose videos →</a>')}`;
-    state.timer=setTimeout(()=>queue(generation).catch(error),15000);
+    state.batches.sort((a,b)=>(Number(b.attention_count||0)>0)-(Number(a.attention_count||0)>0)||(a.next_due_at?Date.parse(a.next_due_at):Infinity)-(b.next_due_at?Date.parse(b.next_due_at):Infinity));
+    const attention=state.batches.reduce((n,b)=>n+Number(b.attention_count||0),0);
+    content().innerHTML=`<div class="pub-section-head"><div><h2>Your publishing <em>queue.</em></h2><p class="muted">${attention?`${attention} posts need attention. `:""}Review drafts, follow the next delivery and resolve held slots.</p></div><a class="button primary" href="#/publishing/compose">New batch →</a></div><div class="pub-queue-views" role="group" aria-label="Queue view"><button type="button" data-queue-view="list" aria-pressed="${state.queueView==="list"}">List view</button><button type="button" data-queue-view="calendar" aria-pressed="${state.queueView==="calendar"}">Posting days</button></div><div id="pub-queue-view"></div>`;
+    content().querySelectorAll('[data-queue-view]').forEach(button=>button.onclick=()=>{state.queueView=button.dataset.queueView;renderQueue(generation).catch(error);});
+    await renderQueue(generation);if(current(generation))state.timer=setTimeout(()=>queue(generation).catch(error),15000);
+  }
+  async function renderQueue(generation) {
+    const target=content().querySelector('#pub-queue-view');if(!target)return;
+    content().querySelectorAll('[data-queue-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.queueView===state.queueView));
+    if(!state.batches.length){target.innerHTML=empty("A clear queue. A fresh start.","Create a batch from your library. Nothing publishes until you review and arm it.",'<a class="button" href="#/publishing/library">Choose videos →</a>');return;}
+    if(state.queueView==='list'){
+      target.innerHTML=`<div class="pub-batches">${state.batches.map(b=>`<a class="pub-batch-row" href="#/publishing/queue/${E(b.id)}"><div><strong>${E(b.name||"Untitled batch")}</strong><span class="meta">${b.next_due_at?`Next: ${E(dateLabel(b.next_due_at,b.timezone))} · `:""}${E(b.timezone||"")}${b.attention_count?` · ${b.attention_count} need attention`:""}</span></div>${badge(b.state)}<span class="pub-batch-count">${Number(b.count||0)} posts</span><span aria-hidden="true">→</span></a>`).join("")}</div>`;return;
+    }
+    target.innerHTML='<p class="meta" role="status">Loading posting days…</p>';
+    const batches=await Promise.all(state.batches.slice(0,10).map(b=>request(`batches/${b.id}`)));if(!current(generation)||state.queueView!=='calendar')return;
+    const rows=batches.flatMap(detail=>detail.posts.map(p=>({...p,batch:detail.batch}))).filter(p=>p.state!=='cancelled').sort((a,b)=>Date.parse(a.due_at)-Date.parse(b.due_at));
+    if(!rows.length){target.innerHTML=empty("No posting days yet","This queue has no active posts. Choose List view to inspect closed batches.");return;}
+    const groups=new Map();for(const p of rows.slice(0,state.queueLimit)){
+      const day=new Intl.DateTimeFormat(undefined,{dateStyle:'full',timeZone:p.batch.timezone}).format(new Date(p.due_at));
+      const key=day+' · '+p.batch.timezone;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);
+    }
+    target.innerHTML=[...groups].map(([day,posts])=>`<section class="pub-calendar-day"><h3>${E(day)}</h3><ol>${posts.map(p=>`<li><a href="#/publishing/queue/${E(p.batch.id)}"><time datetime="${E(p.due_at)}">${E(new Intl.DateTimeFormat(undefined,{timeStyle:'short',timeZone:p.batch.timezone}).format(new Date(p.due_at)))}</time><span><strong>${E(p.content?.title||p.asset?.name||'Video post')}</strong><small>${E(p.batch.name)}</small></span>${badge(p.state)}</a></li>`).join('')}</ol></section>`).join('')+(rows.length>state.queueLimit?'<button type="button" id="pub-more-days">Show more posts</button>':'')+(state.batches.length>10?'<p class="field-hint">Posting days shows the first ten batches. Use List view for all batches.</p>':'');
+    target.querySelector('#pub-more-days')?.addEventListener('click',()=>{state.queueLimit+=120;renderQueue(generation).catch(error);});
   }
   async function batchDetail(id,generation=state.generation) {
     const data=await request(`batches/${encodeURIComponent(id)}`);if(!current(generation))return;
     state.batch=data;const b=data.batch,posts=data.posts||[],destinationIds=new Set(posts.flatMap(p=>(p.deliveries||[]).map(d=>d.account_id))),accounts=(data.accounts||state.accounts).filter(a=>destinationIds.has(a.id));
     const reviewed=b.state==="reviewed",armed=["armed","active","running"].includes(b.state),paused=b.state==="paused",finished=["cancelled","completed","complete"].includes(b.state);
+    activity("compose",false);activity("review",!finished);
+    if(finished)state.root.querySelector("#pub-workflow").innerHTML="";
+    else showWorkflow(reviewed||armed||paused?4:3);
     content().innerHTML=`<a class="pub-back" href="#/publishing/queue">← All batches</a><div class="pub-section-head"><div><p class="pub-eyebrow">${E(b.timezone)} · ${E(b.cron||"Scheduled batch")}</p><h2>${E(b.name||"Untitled batch")}</h2></div>${badge(b.state)}</div><div class="pub-actions pub-detail-tools"><button type="button" id="pub-detail-refresh">Refresh status</button><button type="button" id="pub-preflight">Check readiness</button></div><div id="pub-preflight-results" role="status"></div><div class="pub-batch-summary"><span>${posts.length} videos</span><span>${accounts.map(a=>E(accountLabel(a))).join(" · ")}</span><span>Missed slots require rescheduling</span></div>
       <section class="pub-review-panel"><div><strong>${armed?"This batch is armed":paused?"This batch is paused":reviewed?"Review saved. Ready to arm.":finished?"This batch is closed":"Review this draft"}</strong><p>${armed?"The local publisher prepares and delivers posts at their scheduled times.":paused?"Resume to allow future slots. Missed slots stay held.":reviewed?"Arming authorizes the local publisher to deliver this batch at the listed times.":finished?"Delivery history is retained below.":"Play the videos and check the post text, platform settings and each posting time."}</p></div><div class="pub-actions">${!finished?`${!armed&&!paused&&!reviewed?'<label class="check"><input id="pub-reviewed" type="checkbox">I reviewed the videos, post text and times.</label><button type="button" class="primary" data-batch-action="review" disabled>Mark reviewed</button>':""}${reviewed?'<button type="button" class="primary" data-batch-action="arm">Arm this batch</button>':""}${armed?'<button type="button" data-batch-action="pause">Pause batch</button>':""}${paused?'<button type="button" class="primary" data-batch-action="resume">Resume future slots</button>':""}<button type="button" data-batch-action="cancel">Cancel remaining posts</button>`:""}</div></section>
       ${!finished?`<details class="pub-details pub-panel"><summary>Reschedule this batch</summary><p class="field-hint">New times return the batch to draft so you can review them.</p><form id="pub-reschedule">${scheduleFields({timezone:b.timezone,recurrence:"cron",cron:b.cron})}<div class="pub-actions"><button type="button" data-preview-schedule>Preview new times</button><button type="submit">Save new schedule</button></div><div data-schedule-preview></div></form></details>`:""}

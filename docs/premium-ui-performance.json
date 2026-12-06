@@ -1,0 +1,541 @@
+{
+  "recorded_at_utc": "2026-12-06T08:47:39.905Z",
+  "browser": "installed Chrome, headless",
+  "base": "http://127.0.0.1:8765",
+  "modes": [
+    {
+      "mode": "classic",
+      "viewport": "desktop",
+      "width": 1440,
+      "navigation_first_usable": {
+        "samples_ms": [
+          190.07516699999996,
+          82.50629100000015,
+          111.0811249999997,
+          95.0751250000003,
+          75.91399999999976
+        ],
+        "median_ms": 95.0751250000003,
+        "p95_ms": 190.07516699999996
+      },
+      "typing_fill_completion": {
+        "samples_ms": [
+          50.319499999999834,
+          5.102999999999611,
+          3.8010829999993803,
+          4.268834000000425,
+          4.165584000000308
+        ],
+        "median_ms": 4.268834000000425,
+        "p95_ms": 50.319499999999834
+      },
+      "effects_route": {
+        "samples_ms": [
+          24.56537500000013,
+          8.203708000000006,
+          20.974458000000595,
+          24.42950000000019,
+          16.143207999999504
+        ],
+        "median_ms": 20.974458000000595,
+        "p95_ms": 24.56537500000013
+      },
+      "publishing_route": {
+        "samples_ms": [
+          85.50266699999975,
+          97.20341699999972,
+          73.9463339999993,
+          63.586207999999715,
+          85.06483300000036
+        ],
+        "median_ms": 85.06483300000036,
+        "p95_ms": 97.20341699999972
+      },
+      "layout_shift": {
+        "method": "Five independent full-document generator navigations; query sample index forces a new document.",
+        "samples": [
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=0#/",
+            "value": 0.019243079095534337,
+            "entries": [
+              {
+                "value": 0.01907168285228588,
+                "time": 127.59999990463257
+              },
+              {
+                "value": 0.0001713962432484568,
+                "time": 136.09999990463257
+              }
+            ]
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=1#/",
+            "value": 0.0001713962432484568,
+            "entries": [
+              {
+                "value": 0.0001713962432484568,
+                "time": 75.70000004768372
+              }
+            ]
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=2#/",
+            "value": 0.019315034571518133,
+            "entries": [
+              {
+                "value": 0.019143638328269676,
+                "time": 93.79999995231628
+              },
+              {
+                "value": 0.0001713962432484568,
+                "time": 108.90000009536743
+              }
+            ]
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=3#/",
+            "value": 0.0001713962432484568,
+            "entries": [
+              {
+                "value": 0.0001713962432484568,
+                "time": 87.20000004768372
+              }
+            ]
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=4#/",
+            "value": 0.0001713962432484568,
+            "entries": [
+              {
+                "value": 0.0001713962432484568,
+                "time": 79.70000004768372
+              }
+            ]
+          }
+        ],
+        "max": 0.019315034571518133
+      },
+      "initial_library": {
+        "videos": 100,
+        "all_preload_none": true,
+        "all_ready_state_zero": true,
+        "media_requests": 0
+      },
+      "original_baseline": {
+        "recorded_at_utc": "2026-12-05T01:03:21.408Z",
+        "generator_first_usable_ms": 198.8425830000001,
+        "typing": {
+          "samples_ms": [
+            6.831667000000152,
+            46.366084,
+            4.69945800000005,
+            5.235791999999947,
+            3.6041250000000673
+          ],
+          "median_ms": 5.235791999999947,
+          "p95_ms": 46.366084
+        },
+        "generator_delta_ms": -103.7674579999998
+      },
+      "overflow": false,
+      "budgets": {
+        "typing_p95_under_100ms": true,
+        "layout_shift_under_002": true
+      }
+    },
+    {
+      "mode": "premium",
+      "viewport": "desktop",
+      "width": 1440,
+      "navigation_first_usable": {
+        "samples_ms": [
+          130.99837500000103,
+          83.48383400000057,
+          81.15045800000007,
+          92.14466700000048,
+          84.45595800000046
+        ],
+        "median_ms": 84.45595800000046,
+        "p95_ms": 130.99837500000103
+      },
+      "typing_fill_completion": {
+        "samples_ms": [
+          6.256040999998731,
+          4.934041000000434,
+          5.509458999998969,
+          3.9582080000000133,
+          6.620875000000524
+        ],
+        "median_ms": 5.509458999998969,
+        "p95_ms": 6.620875000000524
+      },
+      "effects_route": {
+        "samples_ms": [
+          11.586957999999868,
+          6.7445000000006985,
+          18.785665999999765,
+          17.822167000000263,
+          13.081291000002238
+        ],
+        "median_ms": 13.081291000002238,
+        "p95_ms": 18.785665999999765
+      },
+      "publishing_route": {
+        "samples_ms": [
+          93.78908300000148,
+          70.35558300000048,
+          83.07908299999872,
+          72.52945800000089,
+          69.73741700000028
+        ],
+        "median_ms": 72.52945800000089,
+        "p95_ms": 93.78908300000148
+      },
+      "layout_shift": {
+        "method": "Five independent full-document generator navigations; query sample index forces a new document.",
+        "samples": [
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=0#/",
+            "value": 0.00016416051793981482,
+            "entries": [
+              {
+                "value": 0.00016416051793981482,
+                "time": 115.79999995231628
+              }
+            ]
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=1#/",
+            "value": 0.00016416051793981482,
+            "entries": [
+              {
+                "value": 0.00016416051793981482,
+                "time": 67.70000004768372
+              }
+            ]
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=2#/",
+            "value": 0.00016416051793981482,
+            "entries": [
+              {
+                "value": 0.00016416051793981482,
+                "time": 64.19999980926514
+              }
+            ]
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=3#/",
+            "value": 0.00016416051793981482,
+            "entries": [
+              {
+                "value": 0.00016416051793981482,
+                "time": 89.59999990463257
+              }
+            ]
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=4#/",
+            "value": 0.00016416051793981482,
+            "entries": [
+              {
+                "value": 0.00016416051793981482,
+                "time": 65
+              }
+            ]
+          }
+        ],
+        "max": 0.00016416051793981482
+      },
+      "initial_library": {
+        "videos": 100,
+        "all_preload_none": true,
+        "all_ready_state_zero": true,
+        "media_requests": 0
+      },
+      "original_baseline": {
+        "recorded_at_utc": "2026-12-05T01:03:21.408Z",
+        "generator_first_usable_ms": 198.8425830000001,
+        "typing": {
+          "samples_ms": [
+            6.831667000000152,
+            46.366084,
+            4.69945800000005,
+            5.235791999999947,
+            3.6041250000000673
+          ],
+          "median_ms": 5.235791999999947,
+          "p95_ms": 46.366084
+        },
+        "generator_delta_ms": -114.38662499999964
+      },
+      "overflow": false,
+      "budgets": {
+        "typing_p95_under_100ms": true,
+        "layout_shift_under_002": true
+      }
+    },
+    {
+      "mode": "classic",
+      "viewport": "mobile",
+      "width": 390,
+      "navigation_first_usable": {
+        "samples_ms": [
+          138.08379200000127,
+          72.1205829999999,
+          68.48454100000163,
+          76.83637499999895,
+          75.36533300000156
+        ],
+        "median_ms": 75.36533300000156,
+        "p95_ms": 138.08379200000127
+      },
+      "typing_fill_completion": {
+        "samples_ms": [
+          4.241750000001048,
+          3.710291999999754,
+          4.042333000001236,
+          4.08862500000032,
+          3.668707999997423
+        ],
+        "median_ms": 4.042333000001236,
+        "p95_ms": 4.241750000001048
+      },
+      "effects_route": {
+        "samples_ms": [
+          23.59220799999821,
+          10.626000000000204,
+          20.502208999998402,
+          19.118666999998823,
+          11.998917000000802
+        ],
+        "median_ms": 19.118666999998823,
+        "p95_ms": 23.59220799999821
+      },
+      "publishing_route": {
+        "samples_ms": [
+          84.61841699999786,
+          70.22062500000175,
+          75.94916600000215,
+          69.45025000000169,
+          77.92566599999918
+        ],
+        "median_ms": 75.94916600000215,
+        "p95_ms": 84.61841699999786
+      },
+      "layout_shift": {
+        "method": "Five independent full-document generator navigations; query sample index forces a new document.",
+        "samples": [
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=0#/",
+            "value": 0,
+            "entries": []
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=1#/",
+            "value": 0,
+            "entries": []
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=2#/",
+            "value": 0,
+            "entries": []
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=3#/",
+            "value": 0,
+            "entries": []
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=4#/",
+            "value": 0,
+            "entries": []
+          }
+        ],
+        "max": 0
+      },
+      "initial_library": {
+        "videos": 100,
+        "all_preload_none": true,
+        "all_ready_state_zero": true,
+        "media_requests": 0
+      },
+      "original_baseline": {
+        "recorded_at_utc": "2026-12-05T01:03:21.408Z",
+        "generator_first_usable_ms": 113.96129099999962,
+        "typing": {
+          "samples_ms": [
+            4.6810830000001715,
+            3.78579099999979,
+            2.6536670000000413,
+            36.50733300000002,
+            3.2271670000000086
+          ],
+          "median_ms": 3.78579099999979,
+          "p95_ms": 36.50733300000002
+        },
+        "generator_delta_ms": -38.59595799999806
+      },
+      "overflow": false,
+      "budgets": {
+        "typing_p95_under_100ms": true,
+        "layout_shift_under_002": true
+      }
+    },
+    {
+      "mode": "premium",
+      "viewport": "mobile",
+      "width": 390,
+      "navigation_first_usable": {
+        "samples_ms": [
+          128.52441700000054,
+          59.696875000001455,
+          74.28245900000184,
+          81.27866699999868,
+          90.02383399999962
+        ],
+        "median_ms": 81.27866699999868,
+        "p95_ms": 128.52441700000054
+      },
+      "typing_fill_completion": {
+        "samples_ms": [
+          4.109749999999622,
+          3.6209170000001905,
+          3.890832999997656,
+          3.8375410000007832,
+          5.044083000000683
+        ],
+        "median_ms": 3.890832999997656,
+        "p95_ms": 5.044083000000683
+      },
+      "effects_route": {
+        "samples_ms": [
+          23.72345900000073,
+          19.804582999997365,
+          9.632791999996698,
+          19.28925000000163,
+          16.71233299999585
+        ],
+        "median_ms": 19.28925000000163,
+        "p95_ms": 23.72345900000073
+      },
+      "publishing_route": {
+        "samples_ms": [
+          87.16916599999968,
+          71.78020800000013,
+          74.11945800000103,
+          77.63541699999769,
+          96.0401669999992
+        ],
+        "median_ms": 77.63541699999769,
+        "p95_ms": 96.0401669999992
+      },
+      "layout_shift": {
+        "method": "Five independent full-document generator navigations; query sample index forces a new document.",
+        "samples": [
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=0#/",
+            "value": 0,
+            "entries": []
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=1#/",
+            "value": 0,
+            "entries": []
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=2#/",
+            "value": 0,
+            "entries": []
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=3#/",
+            "value": 0,
+            "entries": []
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=4#/",
+            "value": 0,
+            "entries": []
+          }
+        ],
+        "max": 0
+      },
+      "initial_library": {
+        "videos": 100,
+        "all_preload_none": true,
+        "all_ready_state_zero": true,
+        "media_requests": 0
+      },
+      "original_baseline": {
+        "recorded_at_utc": "2026-12-05T01:03:21.408Z",
+        "generator_first_usable_ms": 113.96129099999962,
+        "typing": {
+          "samples_ms": [
+            4.6810830000001715,
+            3.78579099999979,
+            2.6536670000000413,
+            36.50733300000002,
+            3.2271670000000086
+          ],
+          "median_ms": 3.78579099999979,
+          "p95_ms": 36.50733300000002
+        },
+        "generator_delta_ms": -32.68262400000094
+      },
+      "overflow": false,
+      "budgets": {
+        "typing_p95_under_100ms": true,
+        "layout_shift_under_002": true
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "/tmp/clipfarm-premium-final-compose-desktop.png",
+      "route": "composer",
+      "fixture": "live local assets; unsaved browser-only post text",
+      "selected": 3
+    },
+    {
+      "file": "/tmp/clipfarm-premium-final-queue-desktop.png",
+      "route": "queue posting days",
+      "fixture": "live read-only queue"
+    },
+    {
+      "file": "/tmp/clipfarm-premium-final-compose-mobile.png",
+      "route": "composer",
+      "fixture": "live local assets; unsaved browser-only post text",
+      "selected": 3
+    },
+    {
+      "file": "/tmp/clipfarm-premium-final-queue-mobile.png",
+      "route": "queue posting days",
+      "fixture": "live read-only queue"
+    }
+  ],
+  "errors": [],
+  "mutations_blocked": [],
+  "limitations": [
+    "Classic is the current build with premium styles and ambient scene disabled using ?classic=1, not the original application build.",
+    "Five repeatable browser-automation samples per viewport and mode include Playwright overhead; they are not isolated native input latency.",
+    "Original baseline has one route-timing sample per viewport, no layout-shift observations and a separate recording date; deltas are descriptive, not a controlled regression gate.",
+    "Headless Chrome on the target Mac, emulated phone viewport; concurrent local QA may influence timing. No headed Safari or real phone measurement."
+  ],
+  "same_build_comparisons": [
+    {
+      "viewport": "desktop",
+      "median_first_usable_increase_ms": -10.619166999999834,
+      "maximum_cls_increase": -0.019150874053578317,
+      "first_usable_100ms_budget_passed": true
+    },
+    {
+      "viewport": "mobile",
+      "median_first_usable_increase_ms": 5.913333999997121,
+      "maximum_cls_increase": 0,
+      "first_usable_100ms_budget_passed": true
+    }
+  ],
+  "passed": true,
+  "completed_at_utc": "2026-12-06T08:48:17.448Z"
+}

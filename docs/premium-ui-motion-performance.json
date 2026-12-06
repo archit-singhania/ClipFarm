@@ -1,0 +1,571 @@
+{
+  "started_at_utc": "2026-12-06T08:42:15.574Z",
+  "base": "http://127.0.0.1:8765",
+  "checks": [
+    {
+      "name": "Real WebGL2 scene, measured geometry and pixel budgets",
+      "passed": true,
+      "evidence": {
+        "preference": "auto",
+        "effectiveMode": "auto",
+        "ambientEnabled": true,
+        "desktop": true,
+        "reasons": [],
+        "route": "generator",
+        "status": "ready",
+        "fallbackReason": null,
+        "moduleLoads": 1,
+        "rendererInitCount": 1,
+        "canvasCount": 1,
+        "running": true,
+        "scene": {
+          "actual": {
+            "renderedFrames": 43,
+            "running": true,
+            "initialized": true,
+            "drawCalls": 3,
+            "triangles": 2728,
+            "width": 1200,
+            "height": 833,
+            "dpr": 0.8333333333333334,
+            "pixels": 999600,
+            "cpuP95Ms": 0.3000001907348633,
+            "cpuSamples": 38,
+            "lastFrameAt": 3984.4000000953674,
+            "frameRateLimit": 30,
+            "quality": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "Editing, native modal and declared upload/export activity stop RAF",
+      "passed": true,
+      "evidence": {
+        "native_editing": true,
+        "native_dialog": true,
+        "upload_and_render_activity_api": true
+      }
+    },
+    {
+      "name": "Actual video playback pauses the background and resumes after pause",
+      "passed": true,
+      "evidence": {
+        "elapsed_ms": 1526.602499999999,
+        "presented": 52,
+        "dropped": 0,
+        "drop_fraction": 0,
+        "scene_frames_while_playing": 0,
+        "samples": [
+          {
+            "total": 56,
+            "dropped": 0,
+            "paused": false,
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hidden-document event stops and resumes RAF",
+      "passed": true,
+      "evidence": {
+        "visibility_property_and_event_emulated": true
+      }
+    },
+    {
+      "name": "Three theme palettes reach actual GPU material uniforms",
+      "passed": true,
+      "evidence": [
+        {
+          "theme": "charcoal",
+          "gpu": {
+            "webgl2": true,
+            "program": true,
+            "diffuse": [
+              0.008568125776946545,
+              0.009134058840572834,
+              0.009721217676997185
+            ],
+            "matrix": [
+              0.9826880693435669,
+              -0.18498171865940094,
+              -0.010294310748577118,
+              0,
+              0.18503856658935547,
+              0.9827191829681396,
+              0.004867036361247301,
+              0,
+              0.009216103702783585,
+              -0.006687622983008623,
+              0.9999351501464844,
+              0,
+              -0.0019765973556786776,
+              0,
+              -21,
+              1
+            ]
+          }
+        },
+        {
+          "theme": "forest",
+          "gpu": {
+            "webgl2": true,
+            "program": true,
+            "diffuse": [
+              0.8962693810462952,
+              0.8227857351303101,
+              0.6938717365264893
+            ],
+            "matrix": [
+              0.9826880693435669,
+              -0.18498171865940094,
+              -0.010294310748577118,
+              0,
+              0.18503856658935547,
+              0.9827191829681396,
+              0.004867036361247301,
+              0,
+              0.009216103702783585,
+              -0.006687622983008623,
+              0.9999351501464844,
+              0,
+              -0.0019765973556786776,
+              0,
+              -21,
+              1
+            ]
+          }
+        },
+        {
+          "theme": "navy",
+          "gpu": {
+            "webgl2": true,
+            "program": true,
+            "diffuse": [
+              0.8227857351303101,
+              0.6795424818992615,
+              0.48514994978904724
+            ],
+            "matrix": [
+              0.9826880693435669,
+              -0.18498171865940094,
+              -0.010294310748577118,
+              0,
+              0.18503856658935547,
+              0.9827191829681396,
+              0.004867036361247301,
+              0,
+              0.009216103702783585,
+              -0.006687622983008623,
+              0.9999351501464844,
+              0,
+              -0.0019765973556786776,
+              0,
+              -21,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fifty route changes retain one scene and one current WebGL context",
+      "passed": true,
+      "evidence": {
+        "preference": "auto",
+        "effectiveMode": "auto",
+        "ambientEnabled": true,
+        "desktop": true,
+        "reasons": [],
+        "route": "generator",
+        "status": "ready",
+        "fallbackReason": null,
+        "moduleLoads": 1,
+        "rendererInitCount": 1,
+        "canvasCount": 1,
+        "running": true,
+        "scene": {
+          "actual": {
+            "renderedFrames": 64,
+            "running": true,
+            "initialized": true,
+            "drawCalls": 3,
+            "triangles": 2728,
+            "width": 1200,
+            "height": 833,
+            "dpr": 0.8333333333333334,
+            "pixels": 999600,
+            "cpuP95Ms": 0.3000001907348633,
+            "cpuSamples": 59,
+            "lastFrameAt": 9802.099999904633,
+            "frameRateLimit": 30,
+            "quality": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "Motion preference UI persists Off without loading WebGL on reload",
+      "passed": true,
+      "evidence": {
+        "preference": "off",
+        "effectiveMode": "off",
+        "ambientEnabled": true,
+        "desktop": true,
+        "reasons": [],
+        "route": "generator",
+        "status": "static",
+        "fallbackReason": null,
+        "moduleLoads": 0,
+        "rendererInitCount": 0,
+        "canvasCount": 0,
+        "running": false,
+        "scene": null
+      }
+    },
+    {
+      "name": "Live OS reduced-motion changes release the scene",
+      "passed": true,
+      "evidence": {
+        "preference": "auto",
+        "effectiveMode": "reduced",
+        "ambientEnabled": true,
+        "desktop": true,
+        "reasons": [],
+        "route": "generator",
+        "status": "static",
+        "fallbackReason": null,
+        "moduleLoads": 1,
+        "rendererInitCount": 1,
+        "canvasCount": 0,
+        "running": false,
+        "scene": {
+          "actual": {
+            "renderedFrames": 2,
+            "running": false,
+            "initialized": false,
+            "drawCalls": 3,
+            "triangles": 2728,
+            "width": 1200,
+            "height": 833,
+            "dpr": 0.8333333333333334,
+            "pixels": 999600,
+            "cpuP95Ms": 0,
+            "cpuSamples": 0,
+            "lastFrameAt": 763,
+            "frameRateLimit": 30,
+            "quality": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "Context loss falls back without breaking the page",
+      "passed": true,
+      "evidence": {
+        "preference": "auto",
+        "effectiveMode": "auto",
+        "ambientEnabled": true,
+        "desktop": true,
+        "reasons": [],
+        "route": "generator",
+        "status": "fallback",
+        "fallbackReason": "context-lost",
+        "moduleLoads": 1,
+        "rendererInitCount": 2,
+        "canvasCount": 0,
+        "running": false,
+        "scene": {
+          "actual": {
+            "renderedFrames": 2,
+            "running": false,
+            "initialized": false,
+            "drawCalls": 3,
+            "triangles": 2728,
+            "width": 1200,
+            "height": 833,
+            "dpr": 0.8333333333333334,
+            "pixels": 999600,
+            "cpuP95Ms": 0,
+            "cpuSamples": 0,
+            "lastFrameAt": 5078.900000095367,
+            "frameRateLimit": 30,
+            "quality": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "Safe startup fallback: reduced",
+      "passed": true,
+      "evidence": {
+        "preference": "auto",
+        "effectiveMode": "reduced",
+        "ambientEnabled": true,
+        "desktop": true,
+        "reasons": [],
+        "route": "generator",
+        "status": "static",
+        "fallbackReason": null,
+        "moduleLoads": 0,
+        "rendererInitCount": 0,
+        "canvasCount": 0,
+        "running": false,
+        "scene": null
+      }
+    },
+    {
+      "name": "Safe startup fallback: forced-colors",
+      "passed": true,
+      "evidence": {
+        "preference": "auto",
+        "effectiveMode": "off",
+        "ambientEnabled": true,
+        "desktop": true,
+        "reasons": [],
+        "route": "generator",
+        "status": "static",
+        "fallbackReason": null,
+        "moduleLoads": 0,
+        "rendererInitCount": 0,
+        "canvasCount": 0,
+        "running": false,
+        "scene": null
+      }
+    },
+    {
+      "name": "Safe startup fallback: mobile",
+      "passed": true,
+      "evidence": {
+        "preference": "auto",
+        "effectiveMode": "auto",
+        "ambientEnabled": true,
+        "desktop": false,
+        "reasons": [],
+        "route": "generator",
+        "status": "static",
+        "fallbackReason": null,
+        "moduleLoads": 0,
+        "rendererInitCount": 0,
+        "canvasCount": 0,
+        "running": false,
+        "scene": null
+      }
+    },
+    {
+      "name": "Safe startup fallback: blocked-webgl",
+      "passed": true,
+      "evidence": {
+        "preference": "auto",
+        "effectiveMode": "auto",
+        "ambientEnabled": true,
+        "desktop": true,
+        "reasons": [],
+        "route": "generator",
+        "status": "fallback",
+        "fallbackReason": "webgl-unavailable",
+        "moduleLoads": 1,
+        "rendererInitCount": 0,
+        "canvasCount": 0,
+        "running": false,
+        "scene": null
+      }
+    },
+    {
+      "name": "Safe startup fallback: blocked-module",
+      "passed": true,
+      "evidence": {
+        "preference": "auto",
+        "effectiveMode": "auto",
+        "ambientEnabled": true,
+        "desktop": true,
+        "reasons": [],
+        "route": "generator",
+        "status": "fallback",
+        "fallbackReason": "module-or-renderer",
+        "moduleLoads": 0,
+        "rendererInitCount": 0,
+        "canvasCount": 0,
+        "running": false,
+        "scene": null
+      }
+    },
+    {
+      "name": "Measured performance sample",
+      "passed": true,
+      "evidence": {
+        "idle": {
+          "elapsed_ms": 300013.322917,
+          "rendered_frames": 8999,
+          "actual": {
+            "renderedFrames": 9002,
+            "running": true,
+            "initialized": true,
+            "drawCalls": 3,
+            "triangles": 2728,
+            "width": 1200,
+            "height": 833,
+            "dpr": 0.8333333333333334,
+            "pixels": 999600,
+            "cpuP95Ms": 0.39999985694885254,
+            "cpuSamples": 8997,
+            "lastFrameAt": 300183,
+            "frameRateLimit": 30,
+            "quality": 1
+          },
+          "p95_budget_passed": true
+        },
+        "video": {
+          "method": "Same-build scene-disabled vs scene-enabled-and-automatically-paused A/B, looped real1080pclip, same headless Mac Chrome; system workload not isolated.",
+          "scene_disabled": {
+            "elapsed_ms": 300007.89858300006,
+            "presented": 8996,
+            "dropped": 0,
+            "drop_fraction": 0,
+            "scene_frames_while_playing": 0,
+            "samples": [
+              {
+                "total": 912,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              },
+              {
+                "total": 1808,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              },
+              {
+                "total": 2708,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              },
+              {
+                "total": 3606,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              },
+              {
+                "total": 4507,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              },
+              {
+                "total": 5404,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              },
+              {
+                "total": 6305,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              },
+              {
+                "total": 7204,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              },
+              {
+                "total": 8103,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              },
+              {
+                "total": 9000,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              }
+            ]
+          },
+          "scene_auto_paused": {
+            "elapsed_ms": 300017.833583,
+            "presented": 8995,
+            "dropped": 0,
+            "drop_fraction": 0,
+            "scene_frames_while_playing": 0,
+            "samples": [
+              {
+                "total": 9906,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              },
+              {
+                "total": 10804,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              },
+              {
+                "total": 11705,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              },
+              {
+                "total": 12600,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              },
+              {
+                "total": 13502,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              },
+              {
+                "total": 14400,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              },
+              {
+                "total": 15301,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              },
+              {
+                "total": 16200,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              },
+              {
+                "total": 17098,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              },
+              {
+                "total": 17995,
+                "dropped": 0,
+                "paused": false,
+                "error": null
+              }
+            ]
+          },
+          "drop_fraction_increase": 0
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Headless installed Chrome on this Mac; mobile sizes are emulated, not a real phone.",
+    "Hidden-document behavior is explicitly emulated because headless Chrome reports all tabs visible."
+  ],
+  "passed": true,
+  "completed_at_utc": "2026-12-06T08:57:35.139Z"
+}

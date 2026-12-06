@@ -87,7 +87,7 @@ class Handler(BaseHTTPRequestHandler):
                   and parts[1] in {"barlow-condensed-semibold.woff2", "dm-sans.woff2",
                                    "OFL-BarlowCondensed.txt", "OFL-DMSans.txt"}):
                 self.file(WEB / "fonts" / parts[1])
-            elif self.command == "GET" and parts[0] in ("", "app.js", "style.css", "cinema.css", "cinema.js", "theme.js", "publishing.js", "publishing.css", "example.jpg", "surf-study.jpg"):
+            elif self.command == "GET" and parts[0] in ("", "app.js", "style.css", "cinema.css", "cinema.js", "theme.js", "publishing.js", "publishing.css", "premium.css", "motion.js", "ambient.css", "ambient.bundle.js", "THREE-LICENSE.txt", "example.jpg", "surf-study.jpg"):
                 if len(parts) != 1:
                     raise LookupError
                 self.file(WEB / (parts[0] or "index.html"))
@@ -140,10 +140,10 @@ class Handler(BaseHTTPRequestHandler):
             raise ValueError("The request must contain a JSON object.")
         return data
 
-    def file(self, path, attachment=False):
+    def file(self, path, attachment=False, content_type=None):
         if not path.is_file():
             raise LookupError
-        kind = mimetypes.guess_type(path)[0] or "application/octet-stream"
+        kind = content_type or mimetypes.guess_type(path)[0] or "application/octet-stream"
         extra = {"Accept-Ranges": "bytes"}
         if attachment:
             extra["Content-Disposition"] = f'attachment; filename="{path.name}"'
@@ -272,6 +272,11 @@ class Handler(BaseHTTPRequestHandler):
                 return
             if action == "preview":
                 return self.file(ROOT / uid / "preview.jpg")
+            if action == "source":
+                metadata = json.loads(job["metadata"]) if isinstance(job["metadata"], str) else job["metadata"]
+                formats = set(metadata.get("format", "").split(","))
+                kind = "video/mp4" if formats & {"mov", "mp4"} else "video/webm" if formats & {"matroska", "webm"} else "application/octet-stream"
+                return self.file(ROOT / (job["source"] + ".source"), content_type=kind)
             if action == "download":
                 ready = [clip for clip in clips if clip["state"] == "ready"]
                 if not ready:
@@ -376,7 +381,8 @@ class Handler(BaseHTTPRequestHandler):
                     message = import_status.get((self.owner, parts[1]))
                 return self.reply({"message": message})
             if parts == ["health"]:
-                return self.reply({"online": worker.online(), "version": media.VERSION})
+                rendering = bool(query("SELECT 1 FROM jobs WHERE owner=? AND state IN ('queued','running') LIMIT 1", (self.owner,)))
+                return self.reply({"online": worker.online(), "version": media.VERSION, "rendering": rendering})
             if parts == ["jobs"]:
                 return self.reply(query("""SELECT j.id,j.state,j.created,s.name,
                     json_extract(j.settings, '$.duration') duration_json, coalesce(json_extract(j.settings, '$.count'), 3) requested,

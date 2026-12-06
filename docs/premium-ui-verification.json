@@ -1,0 +1,54 @@
+{
+  "recorded_at_utc": "2026-12-06T08:58:13.926848+00:00",
+  "scope": "Local premium UI implementation; no live social posts or production media changes",
+  "python_suite": {
+    "executed": 95,
+    "passed": 93,
+    "skipped_opt_in": 2
+  },
+  "final_publishing_backend": {
+    "passed": 27
+  },
+  "core_ui": {
+    "responsive_theme_route_checks": 240,
+    "axe_scans": 86,
+    "passed": true
+  },
+  "editor_cinema": {
+    "production_csp": true,
+    "effects": 10,
+    "upload_render_revision_download": true,
+    "source_export_preview": true,
+    "failed_save_recovery": true,
+    "passed": true
+  },
+  "publishing_browser": {
+    "workflow_groups": 18,
+    "axe_scans": 6,
+    "passed": true,
+    "providers": "isolated fakes"
+  },
+  "additional_theme_tablet_checks": {
+    "axe_scans": 38,
+    "violations": 0,
+    "passed": true
+  },
+  "ambient": {
+    "checks": 15,
+    "passed": true,
+    "cpu_p95_ms": 0.39999985694885254,
+    "drop_fraction_increase": 0
+  },
+  "remaining_coverage": [
+    "Headed Safari",
+    "Physical mobile device",
+    "Live social delivery; accounts disconnected"
+  ],
+  "reports": [
+    "premium-ui-performance.json",
+    "premium-ui-theme-checks.json",
+    "premium-ui-publishing-checks.json",
+    "premium-ui-motion-performance.json",
+    "premium-ui-asset-budgets.json"
+  ]
+}
