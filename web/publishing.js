@@ -64,9 +64,9 @@ window.Publishing = (() => {
     root.classList.add("publishing-workspace");
     shell();
     try {
-      const [status,assets,accounts]=await Promise.all([request("status"),request("assets"),request("accounts")]);
+      const [status,assets]=await Promise.all([request("status"),request("assets")]);
       if(!current(generation))return;
-      state.status=status;state.assets=list(assets,"assets");state.accounts=list(accounts,"accounts");
+      state.status=status;state.assets=list(assets,"assets");state.accounts=list(status,"accounts");
       state.selected=new Set([...state.selected].filter(id=>state.assets.some(a=>a.id===id)));
       shell();
       await renderSection(batchId,generation);
@@ -99,20 +99,25 @@ window.Publishing = (() => {
     content().querySelector("#pub-upload").onchange=event=>uploadFiles([...event.target.files]).catch(error);
     content().querySelector("#pub-import-batch").onclick=event=>busy(event.currentTarget,async()=>{const result=await post("assets/import",{export_batch:"cartoon-100"});await refreshAssets();for(const a of list(result,"assets"))state.selected.add(a.id);notice(`${list(result,"assets").length} videos imported. Choose a batch and review it before publishing.`);library();});
     content().querySelector("#pub-import-runs").onclick=event=>busy(event.currentTarget,showRuns);
-    content().querySelectorAll("[data-asset-select]").forEach(input=>input.onchange=()=>{input.checked?state.selected.add(input.value):state.selected.delete(input.value);updateSelection();});
+    content().querySelectorAll("[data-asset-select]").forEach(input=>input.onchange=()=>{
+      if(input.checked) state.selected.add(input.value);
+      else state.selected.delete(input.value);
+      input.closest(".pub-video-card").dataset.selected = String(input.checked);
+      updateSelection(false);
+    });
     const all=content().querySelector("#pub-select-all");if(all)all.onchange=()=>{state.selected=all.checked?new Set(state.assets.map(a=>a.id)):new Set();content().querySelectorAll("[data-asset-select]").forEach(i=>i.checked=all.checked);updateSelection();};
     const search=content().querySelector("#pub-search");if(search)search.oninput=()=>content().querySelectorAll(".pub-video-card").forEach(card=>card.hidden=!card.dataset.name.includes(search.value.toLowerCase()));
-    updateSelection();
+    updateSelection(false);
   }
   function assetCard(asset) {
     const m=metadata(asset), frame=m.width&&m.height?`${m.width} × ${m.height}`:"";
     return `<article class="pub-video-card" data-selected="${state.selected.has(asset.id)}" data-name="${E(assetLabel(asset).toLowerCase())}"><div class="pub-video-frame"><video controls preload="none" playsinline src="/api/publishing/assets/${encodeURIComponent(asset.id)}/play" aria-label="Preview ${E(assetLabel(asset))}"></video><span>${duration(asset)}</span></div><label><input data-asset-select type="checkbox" value="${E(asset.id)}"${state.selected.has(asset.id)?" checked":""}><strong>${E(assetLabel(asset))}</strong></label><p class="meta">${E(frame || "Original video")}${asset.bytes?` · ${(asset.bytes/1048576).toFixed(1)} MB`:""}</p>${asset.attribution?'<p class="pub-credit-note">Source details attached to this asset</p>':""}</article>`;
   }
-  function updateSelection() {
+  function updateSelection(syncCards = true) {
     const bar=content().querySelector(".pub-selection-bar");if(bar)bar.hidden=!state.selected.size;
     const count=content().querySelector("#pub-selected-count");if(count)count.textContent=state.selected.size;
     state.root.dataset.selectedCount=state.selected.size;
-    content().querySelectorAll("[data-asset-select]").forEach(input=>input.closest(".pub-video-card").dataset.selected=input.checked);
+    if(syncCards) content().querySelectorAll("[data-asset-select]").forEach(input=>input.closest(".pub-video-card").dataset.selected=input.checked);
     const all=content().querySelector("#pub-select-all");if(all){all.checked=state.selected.size===state.assets.length;all.indeterminate=state.selected.size>0&&state.selected.size<state.assets.length;}
     const tab=state.root.querySelector('.pub-tabs a[href$="/compose"]');if(tab)tab.innerHTML=`Compose batch${state.selected.size?`<span>${state.selected.size}</span>`:""}`;
   }

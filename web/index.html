@@ -7,6 +7,7 @@
   <title>ClipFarm — Clip generator</title>
   <script src="/theme.js"></script>
   <link rel="preload" href="/fonts/barlow-condensed-semibold.woff2" as="font" crossorigin type="font/woff2">
+  <link rel="preload" href="/fonts/dm-sans.woff2" as="font" crossorigin type="font/woff2">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/cinema.css">
   <link rel="stylesheet" href="/publishing.css">
@@ -27,6 +28,9 @@
     <div class="header-actions">
       <img id="mini-source" alt="" hidden>
       <span id="worker" class="worker"><span class="indicator" aria-hidden="true"></span><span id="worker-label">Checking worker</span></span>
+      <label class="motion-control"><span class="sr-only">Motion preference</span>
+        <select id="motion-select"><option value="auto">Motion: Auto</option><option value="reduced">Motion: Reduced</option><option value="off">Motion: Off</option></select>
+      </label>
       <button type="button" id="theme-button" aria-expanded="false" aria-controls="theme-picker"><span class="palette-icon" aria-hidden="true"></span>Theme</button>
       <div id="theme-picker" class="theme-picker" hidden>
         <fieldset><legend>Workspace theme</legend>

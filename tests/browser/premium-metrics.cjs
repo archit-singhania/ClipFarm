@@ -6,21 +6,22 @@ const {performance}=require('node:perf_hooks');
 const {chromium}=require('playwright-core');
 const root=path.resolve(__dirname,'../..');
 const base=process.env.PREMIUM_BASE_URL||'http://127.0.0.1:8765';
+const headed = process.env.PREMIUM_HEADED === '1';
 const reportPath=process.env.PREMIUM_METRICS_REPORT||path.join(root,'docs/premium-ui-performance.json');
 const baseline=JSON.parse(fs.readFileSync(path.join(root,'docs/premium-ui-baseline.json')));
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'data/exports/cartoon-100/batch-state.json')));
 const summary=s=>({samples_ms:s,median_ms:[...s].sort((a,b)=>a-b)[Math.floor(s.length/2)],p95_ms:[...s].sort((a,b)=>a-b)[Math.ceil(s.length*.95)-1]});
-const report={recorded_at_utc:new Date().toISOString(),browser:'installed Chrome, headless',base,modes:[],screenshots:[],errors:[],mutations_blocked:[],limitations:[
+const report={recorded_at_utc:new Date().toISOString(),browser:headed ? 'installed Chrome, visible window' : 'installed Chrome, headless',base,modes:[],screenshots:[],errors:[],mutations_blocked:[],limitations:[
   'Classic is the current build with premium styles and ambient scene disabled using ?classic=1, not the original application build.',
   'Five repeatable browser-automation samples per viewport and mode include Playwright overhead; they are not isolated native input latency.',
   'Original baseline has one route-timing sample per viewport, no layout-shift observations and a separate recording date; deltas are descriptive, not a controlled regression gate.',
-  'Headless Chrome on the target Mac, emulated phone viewport; concurrent local QA may influence timing. No headed Safari or real phone measurement.'
+  'Chrome runs on the target Mac with an emulated phone viewport. Other work on the Mac can affect timing.'
 ]};
 let browser;
 const save=()=>fs.writeFileSync(reportPath,JSON.stringify(report,null,2));
 async function waitPublishing(page){await page.locator('.pub-tabs').waitFor();await page.waitForFunction(()=>!!document.querySelector('#pub-content')&&!document.querySelector('#pub-content .meta')?.textContent?.startsWith('Loading'));}
 async function main(){
-  browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+  browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:!headed});
   for(const viewport of [{name:'desktop',width:1440,height:1000},{name:'mobile',width:390,height:844}])for(const mode of ['classic','premium']){
     const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},reducedMotion:'no-preference',...(viewport.name==='mobile'?{isMobile:true,hasTouch:true}:{})});
     await context.addCookies([{name:'framefold',value:manifest.owner,url:base,httpOnly:true,sameSite:'Strict'}]);
@@ -35,7 +36,7 @@ async function main(){
     // one document's cumulative layout-shift entries across hash routes.
     const sampleURL=i=>base+'/?'+(mode==='classic'?'classic=1&':'')+'qa_sample='+i;
     let prefix=sampleURL(0);
-    const nav=[],typing=[],effects=[],publishing=[],cls=[];
+    const nav=[],typing=[],selection=[],selectionDriver=[],effects=[],publishing=[],cls=[];
     for(let i=0;i<5;i++){
       prefix=sampleURL(i);
       let start=performance.now();await page.goto(prefix+'#/');await page.locator('#generate').waitFor();nav.push(performance.now()-start);
@@ -43,12 +44,33 @@ async function main(){
       await page.evaluate(()=>document.activeElement.blur());await page.waitForTimeout(1400);cls.push(await page.evaluate(()=>({document_url:location.href,value:window.__premiumCLS,entries:window.__premiumLS})));
       start=performance.now();await page.goto(prefix+'#/effects');await page.getByRole('heading',{name:'Effects preview.'}).waitFor();effects.push(performance.now()-start);
       start=performance.now();await page.goto(prefix+'#/publishing/library');await waitPublishing(page);publishing.push(performance.now()-start);
+      const firstVideo = page.locator('[data-asset-select]').first();
+      await firstVideo.scrollIntoViewIfNeeded();
+      await firstVideo.evaluate(input => {
+        window.__selectionPaint = new Promise(resolve => {
+          input.addEventListener('pointerdown', event => {
+            const started = event.timeStamp;
+            input.addEventListener('change', () => {
+              requestAnimationFrame(() => requestAnimationFrame(() => resolve(performance.now() - started)));
+            }, {once:true});
+          }, {once:true});
+        });
+      });
+      start = performance.now();
+      await firstVideo.click();
+      selectionDriver.push(performance.now() - start);
+      assert.equal(await firstVideo.isChecked(), true);
+      selection.push(await page.evaluate(() => window.__selectionPaint));
+      await firstVideo.uncheck();
     }
     const generatorBaseline=baseline.routes.find(r=>r.route==='generator'&&r.viewport_name===viewport.name);
     const previews=await page.locator('.pub-video-frame video').evaluateAll(videos=>videos.map(v=>({preload:v.preload,networkState:v.networkState,readyState:v.readyState})));
     assert.equal(previews.length,100,'This acceptance fixture should contain all100videos');assert.ok(previews.every(v=>v.preload==='none'&&v.readyState===0));assert.equal(mediaRequests.length,0,'Library should not fetch offscreen video content');assert.equal(new Set(cls.map(s=>s.document_url)).size,5,'Independent document observations');
     const result={mode,viewport:viewport.name,width:viewport.width,navigation_first_usable:summary(nav),typing_fill_completion:summary(typing),effects_route:summary(effects),publishing_route:summary(publishing),layout_shift:{method:'Five independent full-document generator navigations; query sample index forces a new document.',samples:cls,max:Math.max(...cls.map(s=>s.value))},initial_library:{videos:previews.length,all_preload_none:previews.every(v=>v.preload==='none'),all_ready_state_zero:previews.every(v=>v.readyState===0),media_requests:mediaRequests.length},original_baseline:{recorded_at_utc:baseline.recorded_at_utc,generator_first_usable_ms:generatorBaseline.first_usable_ms,typing:summary(generatorBaseline.interaction.samples_ms)},overflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)};
     result.original_baseline.generator_delta_ms=result.navigation_first_usable.median_ms-generatorBaseline.first_usable_ms;
+    result.selection_completion = summary(selection);
+    result.selection_completion.method = 'Pointer press through the paint following the checkbox change. Scrolling happens before the timing starts.';
+    result.selection_driver_completion = summary(selectionDriver);
     result.budgets={typing_p95_under_100ms:result.typing_fill_completion.p95_ms<100,layout_shift_under_002:result.layout_shift.max<.02};
     report.modes.push(result);save();console.log(JSON.stringify({mode,viewport:viewport.name,navigation:result.navigation_first_usable.median_ms,typing:result.typing_fill_completion.p95_ms,cls:result.layout_shift.max}));
     if(mode==='premium'){
@@ -62,7 +84,21 @@ async function main(){
     await context.close();
   }
   report.same_build_comparisons=['desktop','mobile'].map(viewport=>{const classic=report.modes.find(r=>r.mode==='classic'&&r.viewport===viewport),premium=report.modes.find(r=>r.mode==='premium'&&r.viewport===viewport);return {viewport,median_first_usable_increase_ms:premium.navigation_first_usable.median_ms-classic.navigation_first_usable.median_ms,maximum_cls_increase:premium.layout_shift.max-classic.layout_shift.max,first_usable_100ms_budget_passed:premium.navigation_first_usable.median_ms-classic.navigation_first_usable.median_ms<100};});
-  assert.deepEqual(report.errors,[]);assert.deepEqual(report.mutations_blocked,[]);assert.ok(report.modes.every(r=>!r.overflow));report.passed=true;report.completed_at_utc=new Date().toISOString();save();
+  assert.deepEqual(report.errors,[]);assert.deepEqual(report.mutations_blocked,[]);assert.ok(report.modes.every(r=>!r.overflow));
+  const premiumModes = report.modes.filter(result => result.mode === 'premium');
+  report.budget_misses = [];
+  for(const result of premiumModes){
+    for(const metric of ['typing_fill_completion','selection_completion','effects_route','publishing_route']){
+      if(result[metric].p95_ms >= 100) report.budget_misses.push({viewport:result.viewport,metric,p95_ms:result[metric].p95_ms});
+    }
+  }
+  for(const result of report.same_build_comparisons){
+    if(!result.first_usable_100ms_budget_passed) report.budget_misses.push({viewport:result.viewport,metric:'first_usable',increase_ms:result.median_first_usable_increase_ms});
+    if(result.maximum_cls_increase >= .02) report.budget_misses.push({viewport:result.viewport,metric:'layout_shift',increase:result.maximum_cls_increase});
+  }
+  report.completed_at_utc=new Date().toISOString();
+  assert.deepEqual(report.budget_misses, [], 'Premium UI performance budgets');
+  report.passed=true;save();
 }
 main().catch(e=>{report.passed=false;report.errors.push(e.stack||String(e));save();console.error(e);process.exitCode=1;}).finally(async()=>{
   // Some installed-Chrome versions leave a Playwright transport handle after close.

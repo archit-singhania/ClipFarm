@@ -11,6 +11,7 @@
 .premium-ui nav a {font-size:.82rem;min-height:44px;padding-inline:16px;}
 .premium-ui .header-actions {gap:12px;flex-wrap:wrap;max-width:100%;min-width:0;justify-content:flex-end;}
 .premium-ui main {padding-block:34px 72px;min-width:0;}
+.premium-ui #main:empty {min-height:100vh;}
 .premium-ui h1 {font-size:clamp(3rem,5.2vw,5rem);line-height:.98;letter-spacing:-.045em;}
 .premium-ui h2 {font-size:clamp(1.7rem,2.8vw,2.5rem);line-height:1.08;}
 .premium-ui .studio-title {margin-bottom:30px;align-items:center;}

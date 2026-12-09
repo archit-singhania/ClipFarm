@@ -9,6 +9,7 @@ window.ClipFarmMotion=(()=>{
   if(!['auto','reduced','off'].includes(preference))preference='auto';
   let route=location.hash,host,control,scene=null,modulePromise=null,status='static',fallbackReason=null;
   let moduleLoads=0,rendererInitCount=0,loadToken=0,idle=null,windowInactive=false,booted=false,destroyed=false,lastScene=null;
+  let mountTimer = null;
   function read(key,fallback){try{return localStorage.getItem(key)??fallback;}catch{return fallback;}}
   function write(key,value){try{localStorage.setItem(key,value);}catch{}}
   function effectiveMode(){return preference==='off'||forced.matches?'off':preference==='reduced'||reduced.matches?'reduced':'auto';}
@@ -26,9 +27,11 @@ window.ClipFarmMotion=(()=>{
     return [...new Set(all)];
   }
   function eligible(){return enabled&&!sessionDisabled&&effectiveMode()==='auto'&&desktop()&&!fallbackReason&&!destroyed;}
-  function snapshot(){return Object.freeze({preference,effectiveMode:effectiveMode(),ambientEnabled:enabled&&!sessionDisabled,desktop:desktop(),reasons:reasons(),route,
+  function snapshot(){
+    const currentScene = scene?.snapshot();
+    return Object.freeze({preference,effectiveMode:effectiveMode(),ambientEnabled:enabled&&!sessionDisabled,desktop:desktop(),reasons:reasons(),route,
     status,fallbackReason,moduleLoads,rendererInitCount,canvasCount:document.querySelectorAll('#ambient-background canvas').length,
-    running:!!scene?.snapshot().actual.running,scene:scene?.snapshot()||lastScene});}
+    running:!!currentScene?.actual.running,scene:currentScene||lastScene});}
   function announce(){const value=snapshot();listeners.forEach(fn=>fn(value));document.dispatchEvent(new CustomEvent('clipfarm:motionchange',{detail:value}));}
   function releaseScene(){if(scene){scene.pause();lastScene=scene.snapshot();scene.dispose();lastScene.actual.initialized=false;scene=null;}if(host)host.dataset.renderer='static';}
   function fail(reason){fallbackReason=reason;status='fallback';loadToken++;releaseScene();announce();}
@@ -44,7 +47,21 @@ window.ClipFarmMotion=(()=>{
       reconcile();
     }catch(error){if(token===loadToken)fail(error?.message==='webgl-unavailable'?'webgl-unavailable':'module-or-renderer');}
   }
-  function cancelIdle(){if(idle!==null){if('cancelIdleCallback'in window)cancelIdleCallback(idle);else clearTimeout(idle);idle=null;}}
+  function cancelIdle(){
+    clearTimeout(mountTimer);
+    mountTimer = null;
+    if(idle !== null) cancelIdleCallback(idle);
+    idle = null;
+  }
+  function scheduleMount(){
+    if(mountTimer !== null || idle !== null) return;
+    // Leave the initial paint and first interaction free of WebGL initialization.
+    mountTimer = setTimeout(() => {
+      mountTimer = null;
+      if('requestIdleCallback' in window) idle = requestIdleCallback(mount, {timeout:1800});
+      else mount();
+    }, 450);
+  }
   function reconcile(){
     if(!booted||destroyed)return;
     const mode=effectiveMode();document.documentElement.dataset.motion=mode;
@@ -53,9 +70,7 @@ window.ClipFarmMotion=(()=>{
       cancelIdle();loadToken++;releaseScene();status=fallbackReason?'fallback':'static';
     }else if(reasons().length){cancelIdle();if(status==='loading')loadToken++;scene?.pause();status=scene?'ready':'static';}
     else if(scene){scene.start();status='ready';}
-    else if(idle===null&&status!=='loading'){
-      idle='requestIdleCallback'in window?requestIdleCallback(mount,{timeout:1800}):setTimeout(mount,250);
-    }
+    else if(status!=='loading') scheduleMount();
     announce();
   }
   function finishDecorations(){if(effectiveMode()!=='auto')for(const animation of document.getAnimations())try{animation.finish();}catch{animation.cancel();}}
@@ -79,13 +94,10 @@ window.ClipFarmMotion=(()=>{
     if(!host){host=document.createElement('div');host.id='ambient-background';host.setAttribute('aria-hidden','true');document.body.prepend(host);}
     host.dataset.renderer='static';
     if(query.has('classic'))host.hidden=true;
-    const actions=document.querySelector('.header-actions');
-    if(actions&&!document.getElementById('motion-select')){
-      const label=document.createElement('label');label.className='motion-control';
-      const name=document.createElement('span');name.className='sr-only';name.textContent='Motion preference';
-      control=document.createElement('select');control.id='motion-select';control.setAttribute('aria-label','Motion preference');
-      for(const [value,text] of [['auto','Motion: Auto'],['reduced','Motion: Reduced'],['off','Motion: Off']]){const option=document.createElement('option');option.value=value;option.textContent=text;control.append(option);}
-      control.value=preference;control.addEventListener('change',()=>setPreference(control.value));label.append(name,control);actions.insertBefore(label,document.getElementById('theme-button'));
+    control = document.getElementById('motion-select');
+    if(control){
+      control.value = preference;
+      control.addEventListener('change', () => setPreference(control.value));
     }
     observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open','aria-modal','hidden']});
     themeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
