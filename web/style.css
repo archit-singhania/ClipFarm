@@ -433,6 +433,11 @@ input:not([type=radio]):not([type=checkbox]), select {
   background: var(--inset); color: var(--text); padding: .58rem .82rem; font-size: .92rem;
 }
 input::placeholder { color: var(--muted); opacity: 1; }
+/* Keep the viewport stable when iPhone Safari focuses a text field. */
+@media (pointer: coarse) {
+  .workspace input:not([type=radio]):not([type=checkbox]):not([type=file]):not([type=range]):not([type=color]),
+  .workspace main textarea { font-size: max(16px, 1rem); }
+}
 input[type=file]::file-selector-button {
   border: 0; border-radius: 3px; background: var(--strong); color: var(--on-strong);
   padding: .25rem .62rem; margin-right: .65rem; font: inherit; cursor: pointer;

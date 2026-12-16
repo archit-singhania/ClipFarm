@@ -20,7 +20,7 @@ window.ClipFarmMotion=(()=>{
     if(windowInactive)all.push('inactive-window');
     if([...document.querySelectorAll('dialog[open],[aria-modal="true"]:not([hidden])')].some(node=>node.getClientRects().length))all.push('dialog');
     if(document.querySelector('#theme-picker:not([hidden])'))all.push('appearance-menu');
-    if([...document.querySelectorAll('video')].some(v=>!v.paused&&!v.ended))all.push('video-playback');
+    if([...document.querySelectorAll('video,audio')].some(v=>!v.paused&&!v.ended))all.push('video-playback');
     const focus=document.activeElement;
     if(focus?.matches('input,textarea,select,[contenteditable="true"]')&&!focus.closest('.header-actions'))all.push('form-editing');
     if(/(?:^|\/)publishing\/(?:compose|batch)/.test(route.replace(/^#/,'').replace(/^\//,'')))all.push('post-editing');

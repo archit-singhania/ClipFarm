@@ -11,11 +11,13 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/cinema.css">
   <link rel="stylesheet" href="/publishing.css">
+  <link rel="stylesheet" href="/assistant.css">
   <link rel="stylesheet" href="/ambient.css">
   <link rel="stylesheet" href="/premium.css">
   <script src="/motion.js" defer></script>
   <script src="/cinema.js" defer></script>
   <script src="/publishing.js" defer></script>
+  <script src="/assistant.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body class="workspace premium-ui">
@@ -24,7 +26,7 @@
   <header class="top"><div class="shell bar">
     <a class="brand" href="#/" aria-label="ClipFarm home"><span class="mark" aria-hidden="true"></span>ClipFarm</a>
     <a class="button primary rail-new" href="#/">New run</a>
-    <nav aria-label="Main"><a id="nav-generate" href="#/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m10 8 6 4-6 4z"/></svg>Generator</a><a id="nav-runs" href="#/runs"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 14h7"/></svg>My runs</a><a id="nav-publishing" href="#/publishing"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>Publishing</a></nav>
+    <nav aria-label="Main"><a id="nav-generate" href="#/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m10 8 6 4-6 4z"/></svg>Generator</a><a id="nav-runs" href="#/runs"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 14h7"/></svg>My runs</a><a id="nav-publishing" href="#/publishing"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>Publishing</a><a id="nav-music" href="#/music" aria-label="Music Assistant"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 17V5l13-3v13M8 9l13-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg>Music</a></nav>
     <div class="header-actions">
       <img id="mini-source" alt="" hidden>
       <span id="worker" class="worker"><span class="indicator" aria-hidden="true"></span><span id="worker-label">Checking worker</span></span>

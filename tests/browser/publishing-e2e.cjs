@@ -99,6 +99,70 @@ async function makeBatch(assetIds,accountIds,start,name) {
   return api("batches",{name,asset_ids:assetIds,account_ids:accountIds,timezone:"UTC",cron:"* * * * *",start_at:new Date(start*1000).toISOString(),
     title:"{title} {index}",caption:"A complete test caption",hashtags:["animation","shorts"],platforms:{youtube:{made_for_kids:false,privacy:"public"}}});
 }
+async function uploadRecovery(scene, file) {
+  const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:"no-preference"});
+  const url=base+"/api/publishing/assets";
+  const errors=[];
+  try {
+    if(scene==="unavailable")await context.route("**/ambient.bundle.js",route=>route.abort());
+    if(scene==="disabled")await context.addInitScript(()=>localStorage.setItem("clipfarm-ambient-enabled","false"));
+    const tab=await context.newPage();
+    tab.on("pageerror",e=>errors.push(e.message));
+    await tab.goto(base+"/#/publishing/library");
+    const input=tab.locator("#pub-upload"),alert=tab.locator("#pub-error"),notice=tab.locator("#pub-notice");
+    await input.waitFor({state:"attached"});
+    await tab.waitForFunction(mode=>{
+      const motion=ClipFarmMotion.snapshot();
+      if(mode==="enabled")return motion.running && motion.canvasCount===1;
+      return motion.canvasCount===0 && (mode==="disabled"?!motion.ambientEnabled:motion.status==="fallback");
+    },scene,{timeout:15000});
+    const retry=async()=>{
+      await input.setInputFiles(file);
+      await notice.filter({hasText:"1 video added"}).waitFor();
+      assert.equal(await alert.textContent(),"");
+      assert.equal(await tab.locator(".pub-video-card").count(),1);
+      assert.ok(await input.isEnabled());
+    };
+    for(const failure of ["offline","interrupted","disk reserve","truncated response"]) {
+      let release;
+      const gate=new Promise(resolve=>release=resolve);
+      await tab.route(url,async route=>{
+        if(route.request().method()!=="POST")return failure==="offline"?route.abort("connectionrefused"):route.continue();
+        await gate;
+        if(failure==="disk reserve")return route.fulfill({status:507,json:{error:"Local test: disk reserve is too low"}});
+        if(failure==="truncated response")return route.fulfill({status:200,contentType:"application/json",body:'{"asset":'});
+        return route.abort(failure==="interrupted"?"connectionreset":"connectionrefused");
+      });
+      try {
+        await input.setInputFiles(file);
+        await tab.waitForFunction(()=>ClipFarmMotion.snapshot().reasons.includes("publishing-upload"));
+        assert.ok(await input.isDisabled());
+        assert.equal(await tab.evaluate(()=>ClipFarmMotion.snapshot().running),false);
+      } finally {release();}
+      const message={"disk reserve":"disk reserve","truncated response":"without confirmation"}[failure]||"local publishing service";
+      await alert.filter({hasText:message}).waitFor();
+      assert.match(await alert.textContent(),/retry/);
+      assert.ok(await input.isEnabled());
+      assert.equal(await input.inputValue(),"","The same file must be selectable again");
+      assert.equal(await tab.locator("#pub-import-status").textContent(),"","Failure must end the progress indicator");
+      assert.equal(await notice.textContent(),"","Failure must not leave a success message");
+      assert.ok(await tab.evaluate(()=>!ClipFarmMotion.snapshot().reasons.includes("publishing-upload")));
+      await tab.unroute(url);
+      await retry();
+    }
+    await tab.route(base+"/api/publishing/status",route=>route.abort("connectionrefused"));
+    await tab.reload();
+    await tab.locator("#pub-retry").waitFor();
+    assert.match(await alert.textContent(),/local publishing service/);
+    await tab.unroute(base+"/api/publishing/status");
+    await tab.locator("#pub-retry").press("Enter");
+    await input.waitFor({state:"attached"});
+    assert.ok(await input.isEnabled());
+    assert.equal(await alert.textContent(),"");
+    assert.deepEqual(errors,[]);
+    checked("Disk reserve, interruption, offline upload and service restart recover with scene "+scene);
+  } finally {await context.close();}
+}
 async function run() {
   assert.ok(chrome,"Chrome is required for the browser audit");
   server=spawn(python,["-u","-c",serverCode],{cwd:root,env:{...process.env,CLIPFARM_DATA:directory,FRAMEFOLD_DATA:directory,E2E_KEY:testKey},stdio:["ignore","pipe","pipe"]});
@@ -107,6 +171,7 @@ async function run() {
   const yt=bootstrap.accounts.find(a=>a.platform==="youtube").id;
   const first=fixture("First animation",4),second=fixture("Second animation",5);
   browser=await chromium.launch({executablePath:chrome,headless:true});
+  for(const scene of ["enabled","disabled","unavailable"])await uploadRecovery(scene,first);
   const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:"reduce",bypassCSP:true});
   await context.addCookies([{name:"framefold",value:owner,url:base,httpOnly:true,sameSite:"Strict"}]);
   page=await context.newPage();const exceptions=[];page.on("pageerror",err=>exceptions.push(err.message));
@@ -124,11 +189,32 @@ async function run() {
   assert.ok(await page.evaluate(()=>!ClipFarmMotion.snapshot().reasons.includes("publishing-upload")));
   await page.unroute(uploadUrl);
   checked("Upload failure releases motion activity and leaves retry available");
-  await page.locator("#pub-upload").setInputFiles([first,second]);
+  const openUpload=async files=>{
+    const chooser=page.waitForEvent("filechooser");
+    await page.locator("#pub-add-videos").press("Enter");
+    await (await chooser).setFiles(files);
+  };
+  await openUpload([first,second]);
   await page.waitForFunction(()=>document.querySelectorAll(".pub-video-card").length===2);
   assert.equal(await page.locator("#pub-error").textContent(),"","A successful upload retry should clear its previous error");
-  await page.locator("#pub-upload").setInputFiles(first);
+  assert.ok(await page.locator("#pub-select-all:focus-visible").count(),"Keyboard upload should continue at the video list");
+  let releaseUpload;
+  const uploadGate=new Promise(resolve=>releaseUpload=resolve);
+  await page.route(uploadUrl,async route=>{
+    if(route.request().method()==="POST")await uploadGate;
+    await route.continue();
+  });
+  try {
+    await openUpload(first);
+    await page.waitForFunction(()=>document.querySelector("#pub-upload").disabled);
+    await page.locator("#pub-search").fill("First");
+  } finally {releaseUpload();}
   await page.waitForFunction(()=>document.querySelector("#pub-notice")?.textContent.includes("1 video added"));
+  await page.unroute(uploadUrl);
+  assert.equal(await page.locator("#pub-search:focus").inputValue(),"First");
+  assert.equal(await page.locator(".pub-video-card:visible").count(),1);
+  await page.locator("#pub-search").fill("");
+  checked("Keyboard upload continues at selection and preserves focus and filters when the user moves on");
   assert.equal((await api("assets")).assets.length,2);checked("Streaming video upload and content-hash deduplication");
   let assets=(await api("assets")).assets;
   const range=await fetch(`${base}/api/publishing/assets/${assets[0].id}/play`,{headers:{Cookie:`framefold=${owner}`,Range:"bytes=0-31"}});
@@ -141,10 +227,17 @@ async function run() {
   assert.equal((await fetch(`${base}/api/publishing/assets/${assets[0].id}/play`,{headers:{Cookie:`framefold=${"b".repeat(32)}`}})).status,404);
   const origin=await request("/api/publishing/schedule/preview",{count:1,cron:"* * * * *"},{allowError:true,headers:{Origin:"https://example.invalid"}});
   assert.equal(origin.status,403);checked("Video range playback, attachment download, owner isolation and origin guard");
-  await page.locator('.pub-video-frame video').first().evaluate(async video=>{video.muted=true;await video.play();});
+  assert.equal(await page.locator('.pub-video-frame video').count(),0);
+  await page.locator('.pub-preview-play').first().press('Enter');
   await page.waitForFunction(()=>document.querySelector('.pub-video-frame video')?.currentTime>.1);
   const playback=await page.locator('.pub-video-frame video').first().evaluate(video=>{video.pause();return {width:video.videoWidth,height:video.videoHeight,error:video.error?.message};});
-  assert.equal(playback.width,360);assert.equal(playback.height,640);assert.equal(playback.error,undefined);checked("Actual browser video decode and playback");
+  assert.equal(playback.width,360);assert.equal(playback.height,640);assert.equal(playback.error,undefined);
+  await page.locator('.pub-preview-play').click();
+  await page.waitForFunction(()=>document.querySelectorAll('.pub-video-frame video').length===1 && document.querySelectorAll('.pub-video-frame')[1].querySelector('video')?.currentTime>.1);
+  await page.locator('#pub-search').fill('unmatched-library-search');
+  assert.ok(await page.locator('.pub-video-frame video').evaluate(video=>video.paused));
+  await page.locator('#pub-search').fill('');
+  checked("Keyboard preview, actual browser video decode and switching the active player");
   await a11y("desktop library");await screenshot("desktop-library");
   await page.locator("#pub-select-all").check();await page.locator("#pub-compose-selected").click();
   await page.locator("#pub-compose").waitFor();
@@ -156,6 +249,16 @@ async function run() {
   await page.locator('[name="hashtags"]').fill("#animation #shorts");
   await page.getByText("Instagram caption override",{exact:true}).click();
   await page.locator('[name="ig_caption"]').fill("Instagram hook {index}");
+  const order=()=>page.locator("#pub-order li").evaluateAll(items=>items.map(item=>item.dataset.id));
+  const initialOrder=await order();
+  for(const direction of ["down","up"]) {
+    await page.locator(`[data-order="${direction}"]:enabled`).press("Enter");
+    assert.deepEqual(await order(),direction==="down"?[...initialOrder].reverse():initialOrder);
+    assert.equal(await page.locator(".pub-order-preview:focus-visible").getAttribute("data-preview-asset"),initialOrder[0]);
+    assert.equal(await page.locator('[name="ig_caption"]').inputValue(),"Instagram hook {index}");
+    assert.ok(await page.locator('[name="ig_caption"]').isVisible());
+  }
+  checked("Keyboard reorder retains focus on the moved video, unsaved caption and open override");
   await page.locator('[name="ig_hashtags"]').fill("#reels #animation");
   await page.getByText("YouTube description and audience",{exact:true}).click();
   await page.locator('[name="yt_caption"]').fill("YouTube description {index}");
@@ -206,8 +309,17 @@ async function run() {
   detail=await api(`batches/${id}`);assert.deepEqual(detail.posts.map(p=>p.id),originalOrder.reverse());checked("Per-post editing and reorder preserve chosen publishing slots");
   await page.locator("#pub-preflight").click();await page.getByText("Media, post text, accounts and times passed the publishing checks.").waitFor();
   const preflight=(await api(`batches/${id}/preflight`)).errors;assert.deepEqual(preflight,[]);
-  await page.locator("#pub-reviewed").check();await page.getByRole("button",{name:"Mark reviewed",exact:true}).click();
+  await page.locator("#pub-reviewed").press("Space");
+  await page.keyboard.press("Tab");
+  assert.ok(await page.locator('[data-batch-action="review"]:focus-visible').count());
+  await page.keyboard.press("Enter");
   await page.getByRole("button",{name:"Arm this batch",exact:true}).waitFor();
+  assert.ok(await page.locator("#pub-review-status:focus-visible").count());
+  await page.keyboard.press("Enter");
+  const reviewed=(await api(`batches/${id}`)).batch;
+  assert.equal(reviewed.state,"reviewed");
+  assert.equal(reviewed.reviewed_revision,reviewed.revision);
+  checked("Review returns focus to status and repeated Enter leaves the reviewed revision unarmed");
   assert.equal(await page.locator('.pub-workflow [aria-current="step"]').textContent(),"5Arm queue");
   await page.getByRole("button",{name:"Arm this batch",exact:true}).click();await page.getByRole("button",{name:"Pause batch",exact:true}).waitFor();
   await control("tick",{now:due-60});let events=(await control("events")).events;

@@ -87,7 +87,7 @@ class Handler(BaseHTTPRequestHandler):
                   and parts[1] in {"barlow-condensed-semibold.woff2", "dm-sans.woff2",
                                    "OFL-BarlowCondensed.txt", "OFL-DMSans.txt"}):
                 self.file(WEB / "fonts" / parts[1])
-            elif self.command == "GET" and parts[0] in ("", "app.js", "style.css", "cinema.css", "cinema.js", "theme.js", "publishing.js", "publishing.css", "premium.css", "motion.js", "ambient.css", "ambient.bundle.js", "THREE-LICENSE.txt", "example.jpg", "surf-study.jpg"):
+            elif self.command == "GET" and parts[0] in ("", "app.js", "assistant.js", "assistant.css", "style.css", "cinema.css", "cinema.js", "theme.js", "publishing.js", "publishing.css", "premium.css", "motion.js", "ambient.css", "ambient.bundle.js", "THREE-LICENSE.txt", "example.jpg", "surf-study.jpg"):
                 if len(parts) != 1:
                     raise LookupError
                 self.file(WEB / (parts[0] or "index.html"))
@@ -392,6 +392,9 @@ class Handler(BaseHTTPRequestHandler):
                     GROUP BY j.id ORDER BY j.created DESC LIMIT 50""",
                                         (self.owner,)))
         if self.command == "POST":
+            if parts in (["assistant", "import"], ["assistant", "mix"]):
+                from .music_assistant import handle
+                return handle(self, parts[1])
             if parts == ["music"]:
                 return self.music()
             if parts == ["sources"]:

@@ -1,0 +1,661 @@
+{
+  "recorded_at_utc": "2026-12-13T05:22:43.350Z",
+  "browser": "installed Chrome, visible window",
+  "base": "http://127.0.0.1:8765",
+  "modes": [
+    {
+      "mode": "classic",
+      "viewport": "desktop",
+      "width": 1440,
+      "navigation_first_usable": {
+        "samples_ms": [
+          292.304666,
+          63.05362500000001,
+          59.52195800000027,
+          61.563083000000006,
+          59.926665999999386
+        ],
+        "median_ms": 61.563083000000006,
+        "p95_ms": 292.304666
+      },
+      "typing_fill_completion": {
+        "samples_ms": [
+          23.505290999999943,
+          10.082084000000123,
+          5.645083000000341,
+          10.103541000000405,
+          9.510834000000614
+        ],
+        "median_ms": 10.082084000000123,
+        "p95_ms": 23.505290999999943
+      },
+      "effects_route": {
+        "samples_ms": [
+          28.521749999999884,
+          18.50616700000046,
+          20.976834000000053,
+          9.72479199999998,
+          10.63983399999961
+        ],
+        "median_ms": 18.50616700000046,
+        "p95_ms": 28.521749999999884
+      },
+      "publishing_route": {
+        "samples_ms": [
+          60.09095800000023,
+          26.36841700000059,
+          43.45508299999983,
+          33.74045800000022,
+          35.92695900000035
+        ],
+        "median_ms": 35.92695900000035,
+        "p95_ms": 60.09095800000023
+      },
+      "layout_shift": {
+        "method": "Five independent full-document generator navigations; query sample index forces a new document.",
+        "samples": [
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=0#/",
+            "value": 0.0018088974225079573,
+            "entries": [
+              {
+                "value": 0.0016364819976429881,
+                "time": 141.19999980926514
+              },
+              {
+                "value": 0.00017241542486496912,
+                "time": 256.59999990463257
+              }
+            ]
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=1#/",
+            "value": 0.0018088974225079573,
+            "entries": [
+              {
+                "value": 0.0016364819976429881,
+                "time": 42.200000047683716
+              },
+              {
+                "value": 0.00017241542486496912,
+                "time": 62.5
+              }
+            ]
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=2#/",
+            "value": 0.0018088974225079573,
+            "entries": [
+              {
+                "value": 0.0016364819976429881,
+                "time": 40.200000047683716
+              },
+              {
+                "value": 0.00017241542486496912,
+                "time": 62.10000014305115
+              }
+            ]
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=3#/",
+            "value": 0.0018088974225079573,
+            "entries": [
+              {
+                "value": 0.0016364819976429881,
+                "time": 43.39999985694885
+              },
+              {
+                "value": 0.00017241542486496912,
+                "time": 61.69999980926514
+              }
+            ]
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=4#/",
+            "value": 0.0018088974225079573,
+            "entries": [
+              {
+                "value": 0.0016364819976429881,
+                "time": 41.10000014305115
+              },
+              {
+                "value": 0.00017241542486496912,
+                "time": 61.799999952316284
+              }
+            ]
+          }
+        ],
+        "max": 0.0018088974225079573
+      },
+      "initial_library": {
+        "videos": 100,
+        "initial_players": 0,
+        "media_requests": 0,
+        "selection_and_filter_verified": true
+      },
+      "original_baseline": {
+        "recorded_at_utc": "2026-12-05T01:03:21.408Z",
+        "generator_first_usable_ms": 198.8425830000001,
+        "typing": {
+          "samples_ms": [
+            6.831667000000152,
+            46.366084,
+            4.69945800000005,
+            5.235791999999947,
+            3.6041250000000673
+          ],
+          "median_ms": 5.235791999999947,
+          "p95_ms": 46.366084
+        },
+        "generator_delta_ms": -137.2795000000001
+      },
+      "overflow": false,
+      "selection_completion": {
+        "samples_ms": [
+          29.700000047683716,
+          29.800000190734863,
+          29.100000143051147,
+          29,
+          29.100000143051147
+        ],
+        "median_ms": 29.100000143051147,
+        "p95_ms": 29.800000190734863,
+        "method": "Pointer press through the paint following the checkbox change. Scrolling happens before the timing starts."
+      },
+      "selection_driver_completion": {
+        "samples_ms": [
+          37.792875000000095,
+          36.4487079999999,
+          37.74645800000053,
+          37.356707999999344,
+          38.03725000000122
+        ],
+        "median_ms": 37.74645800000053,
+        "p95_ms": 38.03725000000122
+      },
+      "budgets": {
+        "typing_p95_under_100ms": true,
+        "layout_shift_under_002": true
+      }
+    },
+    {
+      "mode": "premium",
+      "viewport": "desktop",
+      "width": 1440,
+      "navigation_first_usable": {
+        "samples_ms": [
+          141.38458399999945,
+          60.62937499999862,
+          58.4682499999999,
+          60.10716700000012,
+          59.20983400000114
+        ],
+        "median_ms": 60.10716700000012,
+        "p95_ms": 141.38458399999945
+      },
+      "typing_fill_completion": {
+        "samples_ms": [
+          56.57654199999888,
+          9.154375000000073,
+          4.986875000000509,
+          4.620875000000524,
+          10.376124999998865
+        ],
+        "median_ms": 9.154375000000073,
+        "p95_ms": 56.57654199999888
+      },
+      "effects_route": {
+        "samples_ms": [
+          21.78258300000016,
+          9.54254100000071,
+          11.498250000000553,
+          10.702540999998746,
+          9.867084000001341
+        ],
+        "median_ms": 10.702540999998746,
+        "p95_ms": 21.78258300000016
+      },
+      "publishing_route": {
+        "samples_ms": [
+          42.321374999999534,
+          35.37779199999932,
+          38.20625000000109,
+          42.08937499999956,
+          36.94087500000023
+        ],
+        "median_ms": 38.20625000000109,
+        "p95_ms": 42.321374999999534
+      },
+      "layout_shift": {
+        "method": "Five independent full-document generator navigations; query sample index forces a new document.",
+        "samples": [
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=0#/",
+            "value": 0.00016492896562741126,
+            "entries": [
+              {
+                "value": 0.00016492896562741126,
+                "time": 113.59999990463257
+              }
+            ]
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=1#/",
+            "value": 0.00016492896562741126,
+            "entries": [
+              {
+                "value": 0.00016492896562741126,
+                "time": 61.700000047683716
+              }
+            ]
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=2#/",
+            "value": 0.00016492896562741126,
+            "entries": [
+              {
+                "value": 0.00016492896562741126,
+                "time": 46
+              }
+            ]
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=3#/",
+            "value": 0.00016492896562741126,
+            "entries": [
+              {
+                "value": 0.00016492896562741126,
+                "time": 45.200000047683716
+              }
+            ]
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=4#/",
+            "value": 0.00016492896562741126,
+            "entries": [
+              {
+                "value": 0.00016492896562741126,
+                "time": 45.60000014305115
+              }
+            ]
+          }
+        ],
+        "max": 0.00016492896562741126
+      },
+      "initial_library": {
+        "videos": 100,
+        "initial_players": 0,
+        "media_requests": 0,
+        "selection_and_filter_verified": true
+      },
+      "original_baseline": {
+        "recorded_at_utc": "2026-12-05T01:03:21.408Z",
+        "generator_first_usable_ms": 198.8425830000001,
+        "typing": {
+          "samples_ms": [
+            6.831667000000152,
+            46.366084,
+            4.69945800000005,
+            5.235791999999947,
+            3.6041250000000673
+          ],
+          "median_ms": 5.235791999999947,
+          "p95_ms": 46.366084
+        },
+        "generator_delta_ms": -138.735416
+      },
+      "overflow": false,
+      "selection_completion": {
+        "samples_ms": [
+          29.299999952316284,
+          28.09999990463257,
+          30.40000009536743,
+          30.200000047683716,
+          28.5
+        ],
+        "median_ms": 29.299999952316284,
+        "p95_ms": 30.40000009536743,
+        "method": "Pointer press through the paint following the checkbox change. Scrolling happens before the timing starts."
+      },
+      "selection_driver_completion": {
+        "samples_ms": [
+          39.07866700000159,
+          36.766749999998865,
+          35.11183399999936,
+          34.87220800000068,
+          37.15258299999914
+        ],
+        "median_ms": 36.766749999998865,
+        "p95_ms": 39.07866700000159
+      },
+      "budgets": {
+        "typing_p95_under_100ms": true,
+        "layout_shift_under_002": true
+      }
+    },
+    {
+      "mode": "classic",
+      "viewport": "mobile",
+      "width": 390,
+      "navigation_first_usable": {
+        "samples_ms": [
+          146.0801250000004,
+          56.38916700000118,
+          61.00050000000192,
+          66.12275000000227,
+          57.23045899999852
+        ],
+        "median_ms": 61.00050000000192,
+        "p95_ms": 146.0801250000004
+      },
+      "typing_fill_completion": {
+        "samples_ms": [
+          4.549833000000945,
+          4.290791999999783,
+          4.019916999997804,
+          3.522499999999127,
+          3.5463329999984126
+        ],
+        "median_ms": 4.019916999997804,
+        "p95_ms": 4.549833000000945
+      },
+      "effects_route": {
+        "samples_ms": [
+          23.069541000000754,
+          17.288165999998455,
+          13.393583000000945,
+          22.055333000000246,
+          8.649540999998862
+        ],
+        "median_ms": 17.288165999998455,
+        "p95_ms": 23.069541000000754
+      },
+      "publishing_route": {
+        "samples_ms": [
+          33.43058399999791,
+          22.61854200000016,
+          56.40758399999686,
+          30.504291000001103,
+          31.5535830000008
+        ],
+        "median_ms": 31.5535830000008,
+        "p95_ms": 56.40758399999686
+      },
+      "layout_shift": {
+        "method": "Five independent full-document generator navigations; query sample index forces a new document.",
+        "samples": [
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=0#/",
+            "value": 0,
+            "entries": []
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=1#/",
+            "value": 0,
+            "entries": []
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=2#/",
+            "value": 0.005987727094669276,
+            "entries": [
+              {
+                "value": 0.005987727094669276,
+                "time": 41.299999952316284
+              }
+            ]
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=3#/",
+            "value": 0.005987727094669276,
+            "entries": [
+              {
+                "value": 0.005987727094669276,
+                "time": 47.40000009536743
+              }
+            ]
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?classic=1&qa_sample=4#/",
+            "value": 0.005987727094669276,
+            "entries": [
+              {
+                "value": 0.005987727094669276,
+                "time": 39
+              }
+            ]
+          }
+        ],
+        "max": 0.005987727094669276
+      },
+      "initial_library": {
+        "videos": 100,
+        "initial_players": 0,
+        "media_requests": 0,
+        "selection_and_filter_verified": true
+      },
+      "original_baseline": {
+        "recorded_at_utc": "2026-12-05T01:03:21.408Z",
+        "generator_first_usable_ms": 113.96129099999962,
+        "typing": {
+          "samples_ms": [
+            4.6810830000001715,
+            3.78579099999979,
+            2.6536670000000413,
+            36.50733300000002,
+            3.2271670000000086
+          ],
+          "median_ms": 3.78579099999979,
+          "p95_ms": 36.50733300000002
+        },
+        "generator_delta_ms": -52.9607909999977
+      },
+      "overflow": false,
+      "selection_completion": {
+        "samples_ms": [
+          29.799999952316284,
+          29.799999952316284,
+          27.59999990463257,
+          30.299999952316284,
+          29.90000009536743
+        ],
+        "median_ms": 29.799999952316284,
+        "p95_ms": 30.299999952316284,
+        "method": "Pointer press through the paint following the checkbox change. Scrolling happens before the timing starts."
+      },
+      "selection_driver_completion": {
+        "samples_ms": [
+          36.975791000000754,
+          36.63658299999952,
+          36.30104199999914,
+          36.51029099999869,
+          36.606707999999344
+        ],
+        "median_ms": 36.606707999999344,
+        "p95_ms": 36.975791000000754
+      },
+      "budgets": {
+        "typing_p95_under_100ms": true,
+        "layout_shift_under_002": true
+      }
+    },
+    {
+      "mode": "premium",
+      "viewport": "mobile",
+      "width": 390,
+      "navigation_first_usable": {
+        "samples_ms": [
+          177.29512500000055,
+          59.53862500000105,
+          56.84583399999974,
+          55.28812499999913,
+          58.34537499999715
+        ],
+        "median_ms": 58.34537499999715,
+        "p95_ms": 177.29512500000055
+      },
+      "typing_fill_completion": {
+        "samples_ms": [
+          4.292499999999563,
+          4.7682500000009895,
+          3.4758750000000873,
+          3.8002919999998994,
+          3.6959159999969415
+        ],
+        "median_ms": 3.8002919999998994,
+        "p95_ms": 4.7682500000009895
+      },
+      "effects_route": {
+        "samples_ms": [
+          9.80762500000128,
+          8.467000000000553,
+          7.198250000001281,
+          7.297291000002588,
+          11.898999999997613
+        ],
+        "median_ms": 8.467000000000553,
+        "p95_ms": 11.898999999997613
+      },
+      "publishing_route": {
+        "samples_ms": [
+          31.289042000000336,
+          28.726749999997992,
+          31.341374999996333,
+          31.71516700000211,
+          30.12100000000646
+        ],
+        "median_ms": 31.289042000000336,
+        "p95_ms": 31.71516700000211
+      },
+      "layout_shift": {
+        "method": "Five independent full-document generator navigations; query sample index forces a new document.",
+        "samples": [
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=0#/",
+            "value": 0,
+            "entries": []
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=1#/",
+            "value": 0,
+            "entries": []
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=2#/",
+            "value": 0,
+            "entries": []
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=3#/",
+            "value": 0,
+            "entries": []
+          },
+          {
+            "document_url": "http://127.0.0.1:8765/?qa_sample=4#/",
+            "value": 0,
+            "entries": []
+          }
+        ],
+        "max": 0
+      },
+      "initial_library": {
+        "videos": 100,
+        "initial_players": 0,
+        "media_requests": 0,
+        "selection_and_filter_verified": true
+      },
+      "original_baseline": {
+        "recorded_at_utc": "2026-12-05T01:03:21.408Z",
+        "generator_first_usable_ms": 113.96129099999962,
+        "typing": {
+          "samples_ms": [
+            4.6810830000001715,
+            3.78579099999979,
+            2.6536670000000413,
+            36.50733300000002,
+            3.2271670000000086
+          ],
+          "median_ms": 3.78579099999979,
+          "p95_ms": 36.50733300000002
+        },
+        "generator_delta_ms": -55.61591600000247
+      },
+      "overflow": false,
+      "selection_completion": {
+        "samples_ms": [
+          29.799999952316284,
+          29.700000047683716,
+          30.59999990463257,
+          29.90000009536743,
+          30
+        ],
+        "median_ms": 29.90000009536743,
+        "p95_ms": 30.59999990463257,
+        "method": "Pointer press through the paint following the checkbox change. Scrolling happens before the timing starts."
+      },
+      "selection_driver_completion": {
+        "samples_ms": [
+          37.90604099999837,
+          37.24799999999959,
+          36.241957999998704,
+          36.9965830000001,
+          35.80295800000022
+        ],
+        "median_ms": 36.9965830000001,
+        "p95_ms": 37.90604099999837
+      },
+      "budgets": {
+        "typing_p95_under_100ms": true,
+        "layout_shift_under_002": true
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "/tmp/clipfarm-premium-final-compose-desktop.png",
+      "route": "composer",
+      "fixture": "live local assets; unsaved browser-only post text",
+      "selected": 3
+    },
+    {
+      "file": "/tmp/clipfarm-premium-final-queue-desktop.png",
+      "route": "queue posting days",
+      "fixture": "live read-only queue"
+    },
+    {
+      "file": "/tmp/clipfarm-premium-final-compose-mobile.png",
+      "route": "composer",
+      "fixture": "live local assets; unsaved browser-only post text",
+      "selected": 3
+    },
+    {
+      "file": "/tmp/clipfarm-premium-final-queue-mobile.png",
+      "route": "queue posting days",
+      "fixture": "live read-only queue"
+    }
+  ],
+  "errors": [],
+  "mutations_blocked": [],
+  "limitations": [
+    "Classic is the current build with premium styles and ambient scene disabled using ?classic=1, not the original application build.",
+    "Five repeatable browser-automation samples per viewport and mode include Playwright overhead; they are not isolated native input latency.",
+    "Original baseline has one route-timing sample per viewport, no layout-shift observations and a separate recording date; deltas are descriptive, not a controlled regression gate.",
+    "Chrome runs on the target Mac with an emulated phone viewport. Other work on the Mac can affect timing."
+  ],
+  "same_build_comparisons": [
+    {
+      "viewport": "desktop",
+      "median_first_usable_increase_ms": -1.4559159999998883,
+      "maximum_cls_increase": -0.001643968456880546,
+      "first_usable_100ms_budget_passed": true
+    },
+    {
+      "viewport": "mobile",
+      "median_first_usable_increase_ms": -2.655125000004773,
+      "maximum_cls_increase": -0.005987727094669276,
+      "first_usable_100ms_budget_passed": true
+    }
+  ],
+  "budget_misses": [],
+  "completed_at_utc": "2026-12-13T05:23:21.532Z",
+  "passed": true
+}

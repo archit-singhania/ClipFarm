@@ -237,11 +237,11 @@ def fitting_tracks(info, directory):
     return smallest
 
 
-def recording(url, directory):
+def recording(url, directory, *, audio_only=False):
     require_space(directory)
     options = {
         "allowed_extractors": EXTRACTORS,
-        "format": "b[height>=720][height<=2160]/bv[height<=?2160]+ba/b[height<=?2160]/bv[height<=?2160]",
+        "format": "ba/b" if audio_only else "b[height>=720][height<=2160]/bv[height<=?2160]+ba/b[height<=?2160]/bv[height<=?2160]",
         "quiet": True, "no_warnings": True, "noprogress": True, "logger": QuietLogger(),
         "noplaylist": True, "cachedir": False, "proxy": "", "socket_timeout": 30,
         "external_downloader": "native", "hls_prefer_native": True, "skip_unavailable_fragments": False,
@@ -256,7 +256,11 @@ def recording(url, directory):
                 raise ValueError("The provider could not find a finished recording at this URL.")
             if info.get("section_start") or info.get("section_end"):
                 raise ValueError("Paste the full recording link or upload the clipped file.")
-            tracks = fitting_tracks(info, directory)
+            if audio_only:
+                require_space(directory, info.get("filesize") or info.get("filesize_approx") or 0)
+                tracks = [info]
+            else:
+                tracks = fitting_tracks(info, directory)
             paths = []
             for index, track in enumerate(tracks):
                 path = directory / f"track-{index}"

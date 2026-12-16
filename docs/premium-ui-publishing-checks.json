@@ -1,9 +1,25 @@
 {
-  "started_at": "2026-12-06T08:53:50.776Z",
+  "started_at": "2026-12-13T05:14:41.433Z",
   "mode": "isolated HTTP and browser; fake social providers",
   "checks": [
     {
+      "name": "Disk reserve, interruption, offline upload and service restart recover with scene enabled",
+      "passed": true
+    },
+    {
+      "name": "Disk reserve, interruption, offline upload and service restart recover with scene disabled",
+      "passed": true
+    },
+    {
+      "name": "Disk reserve, interruption, offline upload and service restart recover with scene unavailable",
+      "passed": true
+    },
+    {
       "name": "Upload failure releases motion activity and leaves retry available",
+      "passed": true
+    },
+    {
+      "name": "Keyboard upload continues at selection and preserves focus and filters when the user moves on",
       "passed": true
     },
     {
@@ -15,7 +31,11 @@
       "passed": true
     },
     {
-      "name": "Actual browser video decode and playback",
+      "name": "Keyboard preview, actual browser video decode and switching the active player",
+      "passed": true
+    },
+    {
+      "name": "Keyboard reorder retains focus on the moved video, unsaved caption and open override",
       "passed": true
     },
     {
@@ -36,6 +56,10 @@
     },
     {
       "name": "Per-post editing and reorder preserve chosen publishing slots",
+      "passed": true
+    },
+    {
+      "name": "Review returns focus to status and repeated Enter leaves the reviewed revision unarmed",
       "passed": true
     },
     {
@@ -115,6 +139,6 @@
   },
   "accessibility_severe_count": 0,
   "passed": true,
-  "completed_at": "2026-12-06T08:53:58.327Z",
+  "completed_at": "2026-12-13T05:14:54.255Z",
   "server_stderr": ""
 }

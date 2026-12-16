@@ -1,5 +1,5 @@
 {
-  "started_at_utc": "2026-12-06T08:49:28.787Z",
+  "started_at_utc": "2026-12-13T05:15:18.155Z",
   "base": "http://127.0.0.1:8765",
   "method": "Installed headless Chrome. Existing owner-scoped app data is read only; all contexts are disposable.",
   "checks": [
@@ -785,5 +785,5 @@
     }
   ],
   "passed": true,
-  "completed_at_utc": "2026-12-06T08:49:38.857Z"
+  "completed_at_utc": "2026-12-13T05:15:31.736Z"
 }

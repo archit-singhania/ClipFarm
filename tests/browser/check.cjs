@@ -118,6 +118,8 @@ async function run() {
     const recording = "www.twitch.tv/videos/123456";
     await page.goto(base + "/#/");
     await page.getByRole("button", { name: "Video link" }).click();
+    assert.ok(await page.getByLabel("Public video link").isVisible(), "Switching back to links must show the entire URL field.");
+    assert.ok(await page.getByLabel("Choose a video").isHidden());
     await page.getByLabel("Public video link").fill(recording);
     await target.getByRole("radio", { name: "50", exact: true }).check();
     let linkedUrl;

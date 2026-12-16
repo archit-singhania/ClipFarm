@@ -1,4 +1,57 @@
 "use strict";
+// Shared line icons inherit the active workspace palette.
+const studioIcon = (() => {
+  const paths = {
+    music:"M8 17V5l13-3v13M8 9l13-3 M8 18a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0 M21 16a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0",
+    video:"M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM10 9l5 3-5 3Z",
+    upload:"M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5",
+    download:"M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5",
+    link:"M9 15l6-6m-5-2 2-2a5 5 0 1 1 7 7l-2 2m-3 3-2 2a5 5 0 0 1-7-7l2-2",
+    mix:"M3 7h5m4 0h9M3 17h9m4 0h5M12 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M16 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
+    wave:"M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4",
+    arrow:"M5 12h14m-6-6 6 6-6 6",plus:"M4 12h16M12 4v16",close:"M6 6l12 12M6 18 18 6",
+    history:"M3 10a9 9 0 1 1 2 8M3 4v6h6m3-3v5l4 2",
+    queue:"M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM3 10h18M8 3v4m8-4v4M7 15h3m4 0h3",
+    accounts:"M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 20v-1a7 5 0 0 1 14 0v1M18 5a4 4 0 0 1 0 7m1 3q3 1 3 5",
+    compose:"M14 5H5q-2 0-2 2v12q0 2 2 2h12q2 0 2-2v-5M9 15l1-4 9-9 3 3-9 9Z",
+    library:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+    alert:"M12 4 2 21h20ZM12 10v4m0 3v.2",
+    layers:"M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
+    search:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6",
+    sound:"M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"
+  };
+  return (name, size=18) => `<svg class="studio-icon" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
+})();
+// Curves are drawn once per view. Only the ambient scene needs a render loop.
+function studioRibbon(view) {
+  if (!document.body.classList.contains("premium-ui")) return "";
+  const shapes = {
+    music: t=>`M-10 103 C155 ${68+148*t} 184 ${235-295*t} 327 ${95+40*t} S511 ${-48+329*t} 657 ${99-12*t} S850 ${156-220*t} 950 ${90+88*t}`,
+    publishing: t=>`M0 ${110+66*t} C152 ${148-117*t} 232 ${211-78*t} 396 ${130-13*t} S580 ${-65+194*t} 696 ${70+58*t} S850 ${195-143*t} 970 30`,
+    generator: t=>`M0 123 C216 ${238-182*t} 260 ${92+91*t} 398 ${70+58*t} S573 ${205-217*t} 714 ${108-20*t} S806 ${-56+194*t} 980 156`,
+    runs: t=>`M0 92 C146 ${33+138*t} 264 ${251-84*t} 427 ${88+33*t} S582 ${-42+118*t} 714 ${89+74*t} S900 ${75-80*t} 962 66`
+  };
+  const curve=shapes[view];
+  const lines=Array.from({length:48},(_,i)=>`<path d="${curve(i/47)}"/>`).join("");
+  return `<svg class="studio-ribbon" viewBox="${view==="music"?"0 -54 920 334":"0 -24 920 261"}" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="silk-ink">
+        <stop stop-color="var(--accent-text)" stop-opacity="0"/>
+        <stop offset=".28" stop-color="var(--action)" stop-opacity=".36"/>
+        <stop offset=".46" stop-color="var(--silk-edge)"/>
+        <stop offset=".61" stop-color="var(--silk-hot)"/>
+        <stop offset=".76" stop-color="var(--action)"/>
+        <stop offset=".93" stop-color="var(--silk-edge)" stop-opacity=".5"/>
+        <stop offset="1" stop-color="var(--action)" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#silk-ink)">
+      <g stroke-width=".88" opacity=".72">${lines}</g>
+      <path stroke-width="1.35" d="${curve(0)} ${curve(1)}"/>
+      <path opacity=".34" stroke-dasharray="1 5" d="${curve(-.12)} ${curve(1.16)}"/>
+    </g>
+  </svg>`;
+}
 const main = document.querySelector("main");
 const setMotionActivity = (key, active) => window.ClipFarmMotion?.setActivity(key, active);
 if (new URLSearchParams(location.search).get("premium") === "classic" || new URLSearchParams(location.search).get("classic") === "1") document.body.classList.remove("premium-ui");
@@ -301,19 +354,20 @@ async function soundtrack(file) {
   return uploaded.id;
 }
 function generator() {
-  main.innerHTML = `<div class="studio-title"><div><p class="studio-eyebrow">Your editing studio</p><h1>Clip <em>generator</em></h1></div>
-    <div><p class="lede">Find the highlights in your footage. Cut, reframe, and caption them in one run.</p>
-    <a class="effects-link" href="#/effects">Preview the 10 effects ↗</a></div></div>
+  main.innerHTML = `<div class="studio-title studio-hero">${studioRibbon("generator")}<div>
+    <p class="studio-eyebrow">Editing studio</p><h1>Clip <em>Generator</em></h1>
+    <p class="lede">Cut, reframe and caption your highlights. <a class="effects-link" href="#/effects">Preview the 10 effects ↗</a></p>
+    </div></div>
     <section class="split generator"><div class="form-wrap">
     <form id="generate"><fieldset class="generator-controls"><legend class="sr-only">New clip run</legend>
       <p class="form-section-label"><span aria-hidden="true">01</span> Source footage</p>
       <div class="modes" role="group" aria-label="Source type">
-        <button type="button" data-mode="link" aria-pressed="${draft.mode === "link"}"><span class="link-icon" aria-hidden="true">↗</span> Video link</button>
-        <button type="button" data-mode="upload" aria-pressed="${draft.mode === "upload"}"><span aria-hidden="true">↑</span> Upload file</button>
+        <button type="button" data-mode="link" aria-pressed="${draft.mode === "link"}">${studioIcon("link")} Video link</button>
+        <button type="button" data-mode="upload" aria-pressed="${draft.mode === "upload"}">${studioIcon("upload")} Upload file</button>
       </div>
       <div class="field" ${draft.mode !== "link" ? "hidden" : ""}>
         <label for="link">Public video link</label>
-        <input id="link" type="text" inputmode="url" placeholder="Paste a public video URL…" value="${escapeHTML(draft.url)}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="link-hint" required ${draft.mode !== "link" ? "disabled" : ""}>
+        <div class="studio-input">${studioIcon("link")}<input id="link" type="text" inputmode="url" placeholder="Paste a public video URL…" value="${escapeHTML(draft.url)}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="link-hint" required ${draft.mode !== "link" ? "disabled" : ""}></div>
         <span class="field-hint" id="link-hint">Paste a recording from YouTube, Twitch, Kick, Rumble or another supported site, or a direct HTTPS video link.</span>
       </div>
       <div class="field" ${draft.mode !== "upload" ? "hidden" : ""}><label for="upload">Choose a video</label>
@@ -336,7 +390,7 @@ function generator() {
 
       <p class="form-assurance">Vertical-ready exports. Your original footage stays intact.</p>
       </fieldset><p role="alert" class="error">${escapeHTML(draft.importError)}</p>
-    </form></div><aside><div id="generator-preview"></div><div class="config-summary"><h2>Output</h2><p id="output-summary"></p></div></aside>
+    </form></div><aside><div id="generator-preview"></div><div class="config-summary"><h2>${studioIcon("mix",16)} Output settings</h2><p id="output-summary"></p></div></aside>
   </section><section class="section"><div class="heading-row"><h2>Recent clips</h2><a class="text-action" href="#/runs">View all runs <span aria-hidden="true">↗</span></a></div><div id="recent"></div></section>`;
   const form = main.querySelector("form");
   bindExportPreview(form);
@@ -421,7 +475,7 @@ function generator() {
     for (const field of ["link", "upload"]) {
       const input = form.querySelector("#" + field);
       input.disabled = field !== draft.mode;
-      input.parentElement.hidden = input.disabled;
+      input.closest(".field").hidden = input.disabled;
     }
     showPreview();
   }));
@@ -883,6 +937,7 @@ function previewRun(id, pick) {
 async function route(navigate = false) {
   Cinema.dispose();
   Publishing.dispose();
+  MusicAssistant.dispose();
   setMotionActivity("editor",false);
   setMotionActivity("run-rendering",false);
   setMotionActivity("caption-drag",false);
@@ -893,14 +948,16 @@ async function route(navigate = false) {
   window.ClipFarmMotion?.setRoute(section || "generator");
   setMotionActivity("editor",Boolean(clip));
   main.classList.toggle("effects-preview",section==="effects");
-  document.querySelector("#nav-generate").toggleAttribute("aria-current", section !== "runs" && section !== "effects" && section !== "publishing");
+  document.querySelector("#nav-generate").toggleAttribute("aria-current", section !== "music" && section !== "runs" && section !== "effects" && section !== "publishing");
+  document.querySelector("#nav-music").toggleAttribute("aria-current", section === "music");
   document.querySelector("#nav-runs").toggleAttribute("aria-current", section === "runs");
   document.querySelector("#nav-publishing").toggleAttribute("aria-current", section === "publishing");
   document.querySelectorAll("nav [aria-current]").forEach(link => link.setAttribute("aria-current", "page"));
   refreshWorkspaceHealth();
-  document.title = "ClipFarm — " + (section === "publishing" ? "Publishing" : section === "effects" ? "Effects preview" : section !== "runs" ? "Clip generator" : clip ? "Clip details" : id ? "Run" : "My runs");
+  document.title = "ClipFarm — " + (section === "music" ? "Music Assistant" : section === "publishing" ? "Publishing" : section === "effects" ? "Effects preview" : section !== "runs" ? "Clip generator" : clip ? "Clip details" : id ? "Run" : "My runs");
   document.querySelector("#context").textContent = document.title.split(" — ")[1];
-  if (section === "publishing") {
+  if (section === "music") MusicAssistant.mount();
+  else if (section === "publishing") {
     Publishing.mount(main, id || "library", clip);
   }
   else if (section === "effects") {
@@ -912,22 +969,53 @@ async function route(navigate = false) {
     runSkeleton();
     poll(id, clip, token);
   } else {
-    main.innerHTML = '<div class="heading-row"><div><p class="studio-eyebrow">Your workspace library</p><h1>My <em>runs</em></h1></div><a class="button primary" href="#/">New run →</a></div><div class="history-tools"><label>Filter runs<select id="history-filter"><option value="all">All runs</option><option value="active">Processing</option><option value="ready">Ready</option><option value="attention">Needs attention</option></select></label><p id="history-count" class="meta" role="status"></p></div><p role="alert" class="error"></p><section class="section" id="history">Loading runs…</section>';
+    main.innerHTML = `<div class="heading-row archive-heading studio-hero">${studioRibbon("runs")}<div><p class="studio-eyebrow">Workspace library</p><h1>My <em>Runs</em></h1></div><a class="button primary" href="#/">${studioIcon("plus")} New run</a></div>
+      <p role="alert" class="error"></p>
+      <div class="history-tools archive-tools" hidden>
+        <div class="studio-input">${studioIcon("search")}<input type="search" id="history-search" placeholder="Search runs…" aria-label="Search runs by name"></div>
+        <select id="history-filter" aria-label="Filter runs"><option value="all">All runs</option><option value="active">Processing</option><option value="ready">Ready</option><option value="attention">Needs attention</option></select>
+        <p id="history-count" class="meta" role="status"></p>
+      </div>
+      <section id="history" aria-label="Run list">Loading runs…</section>`;
     api("jobs").then(jobs => {
       if (token !== turn) return;
       Cinema.history(main.querySelector("#history"), jobs);
-      main.querySelector("#history").innerHTML = jobs.length ? jobs.map(job =>
-        `<div class="run-row" data-state="${escapeHTML(job.state)}"><a href="${runPath(job.id)}">${escapeHTML(job.name)}</a><span class="run-meta"><span class="run-state">${labels[job.state]}</span><span class="meta">${readySummary(job.ready, job.ready_originals, job.requested)} · ${durationLabel(JSON.parse(job.duration_json || "null"))}</span></span></div>`
-      ).join("") : '<div class="empty">No runs yet. <a href="#/">Generate your first clips</a> or <a href="#/effects">preview the 10 effects</a>.</div>';
+      const tools=main.querySelector(".archive-tools");
+      const history=main.querySelector("#history");
+      if (!jobs.length) {
+        history.innerHTML=`<div class="empty archive-empty">
+          <span class="studio-art" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h2>No runs yet</h2><p>Start a run to track progress, review clips and download your edits here.</p>
+          <div class="actions"><a class="button primary" href="#/">Generate your first clips ${studioIcon("arrow")}</a>
+          <a class="button" href="#/effects">Preview the 10 effects</a></div></div>`;
+        return;
+      }
+      tools.hidden=false;
+      history.before(tools);
+      history.innerHTML = jobs.map(job =>
+        `<div class="run-row" data-state="${escapeHTML(job.state)}"><a href="${runPath(job.id)}">${studioIcon("video",20)}${escapeHTML(job.name)}</a><span class="run-meta"><span class="run-state">${labels[job.state]}</span><span class="meta">${readySummary(job.ready, job.ready_originals, job.requested)} · ${durationLabel(JSON.parse(job.duration_json || "null"))}</span></span></div>`
+      ).join("") + '<div class="results-empty" hidden>No runs match your search and filter. <button type="button">Clear filters</button></div>';
       const filter=main.querySelector("#history-filter");
-      filter.onchange=()=>{
+      const search=main.querySelector("#history-search");
+      const empty=history.querySelector(".results-empty");
+      const rows=history.querySelectorAll(".run-row");
+      function filterRuns() {
+        const query=search.value.trim().toLowerCase();
         let count=0;
-        main.querySelectorAll(".run-row").forEach(row=>{
-          const match=filter.value==="all"||(filter.value==="active"?activeStates.has(row.dataset.state):filter.value==="attention"?["failed","partial","cancelled","no_matches"].includes(row.dataset.state):row.dataset.state==="ready");
-          row.hidden=!match;if(match)count++;
+        rows.forEach((row,i)=>{
+          const status=row.dataset.state;
+          const match=filter.value==="all"||(filter.value==="active"?activeStates.has(status):filter.value==="attention"?["failed","partial","cancelled","no_matches"].includes(status):status==="ready");
+          row.hidden=!match||!String(jobs[i].name).toLowerCase().includes(query);
+          if(!row.hidden)count++;
         });
-        main.querySelector("#history-count").textContent=`${count} of ${jobs.length} runs`;
-      };filter.onchange();
+        empty.hidden=count!==0;
+        main.querySelector("#history-count").textContent=`${count} of ${jobs.length} ${jobs.length===1?"run":"runs"}`;
+      }
+      filter.onchange=search.oninput=filterRuns;
+      empty.querySelector("button").onclick=()=>{
+        search.value="";filter.value="all";filterRuns();search.focus();
+      };
+      filterRuns();
     }).catch(error => { if (token === turn) alertMessage(error); });
   }
   if (navigate) main.focus({preventScroll:true});

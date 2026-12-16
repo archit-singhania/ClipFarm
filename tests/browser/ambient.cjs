@@ -14,6 +14,8 @@ const report={started_at_utc:new Date().toISOString(),base,checks:[],errors:[],l
 ]};
 const save=()=>fs.writeFileSync(reportFile,JSON.stringify(report,null,2));
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+// Cover both the shell's 450 ms delay and its 1.8 s idle callback timeout.
+const mountWindowMs=2500;
 const snapshot=p=>p.evaluate(()=>window.ClipFarmMotion.snapshot());
 const frames=s=>s.scene?.actual?.renderedFrames||0;
 let browser;
@@ -82,17 +84,45 @@ async function main(){
     await p.goto(base+'/#/');await running(p);const state=await snapshot(p);assert.equal(state.rendererInitCount,init);assert.equal(state.canvasCount,1);return state;
   });
   await check('Motion preference UI persists Off without loading WebGL on reload',async()=>{
-    await p.locator('#motion-select').selectOption('off');await p.waitForFunction(()=>ClipFarmMotion.snapshot().canvasCount===0);await p.reload();await p.locator('#generate').waitFor();await sleep(350);const off=await snapshot(p);assert.equal(off.preference,'off');assert.equal(off.canvasCount,0);assert.equal(off.moduleLoads,0);
+    await p.locator('#motion-select').selectOption('off');await p.waitForFunction(()=>ClipFarmMotion.snapshot().canvasCount===0);await p.reload();await p.locator('#generate').waitFor();await sleep(mountWindowMs);const off=await snapshot(p);assert.equal(off.preference,'off');assert.equal(off.canvasCount,0);assert.equal(off.moduleLoads,0);
     await p.goto(base+'/#/effects');await p.getByRole('link',{name:'Start sample run'}).click();await sleep(200);assert.equal(await p.locator('.tunnel,.particle-field,.genie-frame').count(),0);await p.locator('#motion-select').selectOption('auto');await p.goto(base+'/#/');await running(p);return off;
   });
   await check('Live OS reduced-motion changes release the scene',async()=>{await p.emulateMedia({reducedMotion:'reduce'});await p.waitForFunction(()=>ClipFarmMotion.snapshot().effectiveMode==='reduced');await p.waitForFunction(()=>ClipFarmMotion.snapshot().canvasCount===0);const reduced=await snapshot(p);await p.emulateMedia({reducedMotion:'no-preference'});await running(p);return reduced;});
   await check('Context loss falls back without breaking the page',async()=>{await p.locator('.ambient-canvas').evaluate(c=>c.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext());await p.waitForFunction(()=>ClipFarmMotion.snapshot().status==='fallback');assert.equal((await snapshot(p)).canvasCount,0);assert.ok(await p.locator('#generate').isVisible());return snapshot(p);});
   assert.deepEqual(await p.evaluate(()=>window.__premiumPolicy),[]);await context.close();
+  await check('An in-flight scene import cannot mount after switching motion Off',async()=>{
+    const c=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'no-preference'});
+    const q=await c.newPage();
+    q.on('pageerror',e=>report.errors.push(e.message));
+    let release;
+    const gate=new Promise(resolve=>release=resolve);
+    await q.route('**/ambient.bundle.js',async route=>{await gate;await route.continue();});
+    try {
+      const requested=q.waitForRequest('**/ambient.bundle.js');
+      await q.goto(base+'/#/');
+      await requested;
+      await q.locator('#motion-select').selectOption('off');
+      release();
+      await q.waitForFunction(()=>ClipFarmMotion.snapshot().moduleLoads===1);
+      await sleep(150);
+      const off=await snapshot(q);
+      assert.equal(off.rendererInitCount,0);
+      assert.equal(off.canvasCount,0);
+      assert.equal(off.running,false);
+      await q.locator('#motion-select').selectOption('auto');
+      await running(q);
+      const auto=await snapshot(q);
+      assert.equal(auto.moduleLoads,1);
+      assert.equal(auto.rendererInitCount,1);
+      assert.equal(auto.canvasCount,1);
+      return {off_renderer_count:off.rendererInitCount,auto_renderer_count:auto.rendererInitCount,module_loads:auto.moduleLoads};
+    } finally {release();await c.close();}
+  });
   for(const kind of ['reduced','forced-colors','mobile','blocked-webgl','blocked-module'])await check('Safe startup fallback: '+kind,async()=>{
     const opts=kind==='reduced'?{reducedMotion:'reduce'}:kind==='forced-colors'?{forcedColors:'active'}:kind==='mobile'?{viewport:{width:390,height:844},isMobile:true,hasTouch:true}:{};
     const setup=kind==='blocked-webgl'?()=>{const old=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type==='webgl2'?null:old.call(this,type,...args);};}:undefined;
     const c=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'no-preference',...opts});if(setup)await c.addInitScript(setup);if(kind==='blocked-module')await c.route('**/ambient.bundle.js',r=>r.abort());const q=await c.newPage();q.on('pageerror',e=>report.errors.push(e.message));await q.goto(base+'/#/');await q.locator('#generate').waitFor();await q.waitForFunction(()=>!!ClipFarmMotion);
-    if(kind.startsWith('blocked'))await q.waitForFunction(()=>ClipFarmMotion.snapshot().status==='fallback',{},{timeout:15000});else await sleep(350);
+    if(kind.startsWith('blocked'))await q.waitForFunction(()=>ClipFarmMotion.snapshot().status==='fallback',{},{timeout:15000});else await sleep(mountWindowMs);
     const state=await snapshot(q);assert.equal(state.canvasCount,0);if(!kind.startsWith('blocked'))assert.equal(state.moduleLoads,0);await noOverflow(q);
     if(kind==='mobile')await q.screenshot({path:'/tmp/clipfarm-premium-final-generator-mobile.png'});await c.close();return state;
   });

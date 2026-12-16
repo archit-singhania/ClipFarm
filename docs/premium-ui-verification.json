@@ -1,6 +1,6 @@
 {
-  "recorded_at_utc": "2026-12-06T08:58:13.926848+00:00",
-  "scope": "Local premium UI implementation; no live social posts or production media changes",
+  "recorded_at_utc": "2026-12-13T06:16:30.481744+00:00",
+  "scope": "Seven local ClipFarm UI stages. No live deliveries. Initial Python suite and five-minute performance tests are retained from 6 December.",
   "python_suite": {
     "executed": 95,
     "passed": 93,
@@ -23,7 +23,7 @@
     "passed": true
   },
   "publishing_browser": {
-    "workflow_groups": 18,
+    "workflow_groups": 24,
     "axe_scans": 6,
     "passed": true,
     "providers": "isolated fakes"
@@ -37,18 +37,95 @@
     "checks": 15,
     "passed": true,
     "cpu_p95_ms": 0.39999985694885254,
-    "drop_fraction_increase": 0
+    "drop_fraction_increase": 0,
+    "long_measurement_date": "2026-12-06",
+    "recheck": 15
   },
   "remaining_coverage": [
-    "Headed Safari",
-    "Physical mobile device",
-    "Live social delivery; accounts disconnected"
+    "Physical phone unavailable",
+    "Desktop Safari playback comparison blocked by autoplay permission",
+    "Real social delivery excluded from local checks"
   ],
   "reports": [
     "premium-ui-performance.json",
     "premium-ui-theme-checks.json",
     "premium-ui-publishing-checks.json",
     "premium-ui-motion-performance.json",
-    "premium-ui-asset-budgets.json"
-  ]
+    "premium-ui-asset-budgets.json",
+    "premium-ui-headed-performance.json",
+    "premium-ui-motion-recheck.json",
+    "premium-ui-device-checks.json"
+  ],
+  "initial_run_utc": "2026-12-06T08:58:13.926848+00:00",
+  "final_local_workflows": {
+    "python": {
+      "passed": true,
+      "tests": 28
+    },
+    "landscape": {
+      "passed": true,
+      "source": [
+        320,
+        180
+      ],
+      "checks": [
+        "All ten effects passed on the preview route with mouse, keyboard, rendered pixels and production CSP.",
+        "Touch swipe, tap, and reduced-motion end states passed.",
+        "file → render → playback → revision → MP4 and ZIP passed",
+        "Production policy, playback persistence, 100-result view, touch/reduced-motion, and static demo passed."
+      ]
+    },
+    "portrait": {
+      "passed": true,
+      "source": [
+        180,
+        320
+      ],
+      "checks": [
+        "Source and export playback, trim, caption preset and safe area guides, failed save then retry",
+        "Actual MP4 decoded end to end and ZIP checked for CRC and media contents"
+      ]
+    }
+  },
+  "keyboard": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "Keyboard file chooser",
+        "passed": true
+      },
+      {
+        "name": "Tab / Space selection and compose",
+        "passed": true
+      },
+      {
+        "name": "Unsaved form, 2 platform accounts, order and active preview survive theme + reduced motion changes",
+        "passed": true
+      },
+      {
+        "name": "Complete unsaved state survives library → runs → publishing → compose",
+        "passed": true
+      },
+      {
+        "name": "Keyboard draft → reviewed, revision matches",
+        "passed": true,
+        "revision": 1
+      },
+      {
+        "name": "Reviewed batch, order, delivery records, due times, review revision and queue mode persist across theme/motion and routes",
+        "passed": true
+      },
+      {
+        "name": "Changing post order invalidates review and prevents arming",
+        "passed": true,
+        "revision": 2
+      },
+      {
+        "name": "No provider calls or page exceptions",
+        "passed": true
+      }
+    ],
+    "focus_samples": 53,
+    "gaps": []
+  }
 }

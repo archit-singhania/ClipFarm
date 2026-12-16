@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vice City • ClipFarm selects</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101115;color:#f9f6f3;font:15px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{max-width:1340px;margin:auto;padding:26px 4vw}header,nav,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;padding-bottom:20px;border-bottom:1px solid #393940}
+.logo{font-size:19px;font-weight:800;letter-spacing:-.6px}.logo i{font-style:normal;color:#ff9792}small,.kicker{color:#c1bec9;font-size:13px}.kicker{letter-spacing:2px;font-weight:650;text-transform:uppercase;color:#92e5d2}
+h1{margin:10px 0 18px;font-size:clamp(27px,3.2vw,48px);letter-spacing:-.035em;line-height:1.04}
+a{color:#a5ecdc;text-underline-offset:4px}button,textarea,input,select,.download{font:inherit;color:inherit;background:#202127;border:1px solid #404047;border-radius:10px;padding:10px 14px;max-width:100%}
+button,select,.download{cursor:pointer;font-weight:600}.download{text-decoration:none}button:hover,a.download:hover{background:#32333b}button:disabled{opacity:.45;cursor:auto}
+:focus-visible{outline:3px solid #ffd776;outline-offset:4px}
+.stage{display:grid;grid-template-columns:minmax(200px,clamp(240px,32vw,365px)) 1fr;gap:clamp(20px,4vw,68px);align-items:center;padding:30px clamp(0px,4vw,68px);background:radial-gradient(ellipse at 16% 33%,#382138,transparent 55%)}
+video{width:100%;display:block;aspect-ratio:9/16;object-fit:contain;background:#09090a;border-radius:15px;box-shadow:0 10px 28px #0005}
+.stage>div{min-width:0}.primary{background:#ffaca4;color:#271214;border-color:transparent}.primary:hover{background:#ffc5bb}
+p{color:#ceccd6}textarea{font-size:14px;width:100%;resize:vertical;min-height:138px;margin:10px 0 6px;line-height:1.45}
+nav{border-top:1px solid #393940;padding:22px 0}input{flex:1;min-width:135px;font-size:16px}#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:18px 14px}
+.card{position:relative;padding:0;border:0;background:none;text-align:left;align-self:start;font-size:15px}
+.card img{display:block;width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:10px;margin-bottom:9px}
+.card[aria-current=true] img{outline:3px solid #ffaca4;outline-offset:3px}.card span{position:absolute;top:9px;left:9px;border-radius:6px;background:#000c;padding:4px 8px;font-weight:600;font-size:12px;color:#fff}
+.card small{display:block;margin-bottom:4px;font-weight:400}.note{color:#c7c7ce;font-size:13px;margin:17px 0}.line{gap:9px}
+@media(max-width:670px){main{padding:14px}.stage{grid-template-columns:1fr;padding:16px 0;gap:18px}video{width:auto;height:54vh;max-width:100%;margin:auto}#list{grid-template-columns:repeat(2,1fr)}nav{gap:8px}nav input{flex-basis:100%}button,select,.download{padding:9px 11px}}
+</style>
+<main>
+<header><div class="logo"><i>VI</i> &nbsp; Vice City / ClipFarm</div><div class="line"><a href="Posting.csv" download>Posting sheet</a> · <a href="Verification.json">Checks</a></div></header>
+<section class="stage" id="stage" aria-label="Review clip">
+<video controls preload="none" playsinline aria-label="Selected video with burned-in captions"></video>
+<div><div class="kicker" id="kind"></div><h1 id="headline"></h1>
+<div class="line"><button id="prev" aria-label="Previous clip">←</button><button id="next" aria-label="Next clip">→</button><a id="mp4" download class="download primary">Save MP4</a><a id="srt" download class="download">SRT</a></div>
+<p id="music"></p>
+<div class="line"><label for="copytext">Post description</label><select id="platform" aria-label="Destination"><option>Instagram</option><option>YouTube</option></select></div>
+<textarea id="copytext" readonly></textarea>
+<div class="line"><button id="copy">Copy description</button><a id="src" rel="noopener" target="_blank">Source ↗</a><small role="status" id="status"></small></div>
+<div class="note">Keep creator credit in the description. Check automatic speech captions, game content and rights before publishing. These are local drafts. See <a href="https://support.rockstargames.com/articles/7bNaeoMFTV0iUDGhStTXvz/policy-on-posting-copyrighted-rockstar-games-material" target="_blank" rel="noopener">Rockstar’s policy</a>.</div>
+</div>
+</section>
+<nav aria-label="Browse clips"><select id="filter" aria-label="View"><option value="">All clips</option><option value="pick">Staff picks</option><option>Dialogue</option><option>Gameplay</option></select><input type="search" id="query" aria-label="Search clips" placeholder="Search by scene, creator, number or music"><small id="count" role="status"></small></nav>
+<div id="list"></div></main>
+<script>
+const clips=/*CATALOG*/, $=s=>document.querySelector(s),video=$('video')
+let chosen,shown=[]
+const number=n=>String(n).padStart(3,'0')
+function show(c,scroll=false){
+  chosen=c
+  video.pause()
+  video.poster='Previews/'+c.id+'.jpg'
+  video.src=c.file
+  $('#kind').textContent=number(c.n)+'  /  '+c.kind+'  ·  01:00'
+  $('#headline').textContent=c.title
+  $('#mp4').href=c.file
+  $('#srt').href='Subtitles/'+c.id+'.srt'
+  $('#music').textContent='♫  '+c.song+'   •   '+c.by+'   •   1080 × 1920'
+  $('#src').href=c.link
+  description()
+  $('#list button[aria-current]')?.removeAttribute('aria-current')
+  $('#item'+c.n)?.setAttribute('aria-current','true')
+  if(scroll){$('#stage').scrollIntoView();video.focus({preventScroll:true})}
+}
+function description(){
+  $('#copytext').value=chosen.post+($('#platform').value==='YouTube'?' #Shorts':' #Reels')
+  $('#status').textContent=''
+}
+function browse(){
+  const filter=$('#filter').value,q=$('#query').value.trim().toLowerCase()
+  shown=clips.filter(c=>(filter==='pick'?c.pick:!filter||c.kind===filter)&&[c.title,c.by,c.song,c.topic,c.id].join(' ').toLowerCase().includes(q))
+  $('#list').replaceChildren()
+  $('#count').textContent=shown.length+' of '+clips.length
+  for(const c of shown){
+    const b=document.createElement('button'),img=new Image(),num=document.createElement('span'),type=document.createElement('small')
+    b.className='card';b.id='item'+c.n
+    img.loading='lazy';img.alt='';img.src='Previews/'+c.id+'.jpg'
+    num.textContent=number(c.n)+(c.pick?' ★':'')
+    type.textContent=c.kind+' • '+c.song
+    b.append(img,num,type,c.title);b.onclick=()=>show(c,true)
+    $('#list').append(b)
+  }
+  if(shown.length&&!shown.includes(chosen))show(shown[0])
+  else if(chosen)$('#item'+chosen.n)?.setAttribute('aria-current','true')
+  $('#next').disabled=$('#prev').disabled=shown.length<2
+}
+$('#query').oninput=$('#filter').onchange=browse
+$('#platform').onchange=description
+$('#copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('#copytext').value);$('#status').textContent='Copied'}
+  catch{$('#copytext').select();$('#status').textContent='Press ⌘C or Ctrl+C'}
+}
+$('#prev').onclick=()=>show(shown[(shown.indexOf(chosen)+shown.length-1)%shown.length])
+$('#next').onclick=()=>show(shown[(shown.indexOf(chosen)+1)%shown.length])
+browse()
+show(clips.find(c=>c.n===42)||clips[0])
+</script></html>

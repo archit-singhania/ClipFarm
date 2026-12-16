@@ -184,3 +184,11 @@ For a repeatable maximum-batch check in PowerShell, set `$env:CLIPFARM_TEST_LARG
 Choose **Auto** for natural highlights, or choose a preset or custom length between one second and five minutes. **Target** permits a 20% deviation to reach a timed sentence ending or fit the source. **Exact** selects the requested interval and verifies the rendered file within 50 milliseconds, allowing for the 30 fps output and container timing. **Range** keeps source intervals between the specified minimum and maximum. Target and Range share the existing 250 ms container verification tolerance. All bounds are stored as integer milliseconds.
 
 The generator rejects sources shorter than the required minimum. ClipFarm ranks evidence-backed windows before removing overlapping or visually repeated picks. For configured lengths of 30 seconds or more, at least 15% of each selected interval must contain detected speech, motion or audio activity. A run can finish with fewer clips than requested. Results show measured export durations. In Details, trim and save a separate copy between one second and five minutes.
+
+### Music Assistant
+
+Open [Music](http://127.0.0.1:8765/#/music) and paste a public YouTube, YouTube Music or Shorts link that you have permission to download and edit. Choose M4A for a soundtrack or MP4 for a video, then import and save the preview. Live, private, restricted or protected recordings may be unavailable. Local audio and video files also work.
+
+Select a soundtrack and a video to export a mixed MP4. The music start is an offset into the song. Music loops to fit the video and gets quieter under the original sound. Set original volume to zero to replace that sound. H.264 video is copied without re-encoding. Other supported video formats are converted to H.264. **Use soundtrack in Generator** sends the selected file to the next run with the Generator's usual mix settings.
+
+Downloads and mixes are temporary until saved. Save them before refreshing the page. Nothing is published automatically. Keep room on the ClipFarm data volume for inputs, output and the existing 512 MiB disk reserve.

@@ -432,15 +432,15 @@ def auto_frame(source, metadata, start, duration, width, height, temporary, labe
         applied[0] if len(set(applied))==1 else "auto")
 
 
-def mix_filters(track_index, duration, source_audio):
+def mix_filters(track_index, duration, source_audio, *, gain=0.24, original=1):
     common = "aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo"
     bed = (f"[{track_index}:a:0]{common},atrim=duration={duration},asetpts=PTS-STARTPTS,"
-           f"volume=0.24,afade=t=in:d=0.10,afade=t=out:st={max(0,duration-.25)}:d=0.25")
+           f"volume={gain},afade=t=in:d=0.10,afade=t=out:st={max(0,duration-.25)}:d=0.25")
     if not source_audio:
         return [bed + "[mix]"]
     return [
         bed + "[bed]",
-        f"[0:a:0]{common},apad,atrim=duration={duration},asplit[original][key]",
+        f"[0:a:0]{common},volume={original},apad,atrim=duration={duration},asplit[original][key]",
         "[bed][key]sidechaincompress=threshold=.025:ratio=10:attack=10:release=300[ducked]",
         "[original][ducked]amix=inputs=2:normalize=0:duration=longest,alimiter=limit=.96:level=0:latency=1[mix]",
     ]

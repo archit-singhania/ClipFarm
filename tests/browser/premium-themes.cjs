@@ -10,7 +10,7 @@ const reportFile=process.env.PREMIUM_THEME_REPORT||path.join(root,'docs/premium-
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'data/exports/cartoon-100/batch-state.json')));
 const report={started_at_utc:new Date().toISOString(),base,method:'Installed headless Chrome. Existing owner-scoped app data is read only; all contexts are disposable.',checks:[],errors:[],write_requests:[],limitations:[]};
 const themes=['charcoal','forest','navy','oxblood','petrol','ultraviolet','ember','porcelain','matcha','rose'];
-const routes=[['generator','#/','#generate'],['effects','#/effects','#sample-launch'],['publishing','#/publishing','#pub-upload'],['library','#/publishing/library','#pub-upload'],['compose','#/publishing/compose','#pub-content'],['queue','#/publishing/queue','[data-queue-view]'],['accounts','#/publishing/accounts','#pub-content'],['history','#/publishing/history','#pub-history-refresh']];
+const routes=[['generator','#/','#generate'],['music','#/music','#ma-export'],['runs','#/runs','#history'],['effects','#/effects','#sample-launch'],['publishing','#/publishing','#pub-upload'],['library','#/publishing/library','#pub-upload'],['compose','#/publishing/compose','#pub-content'],['queue','#/publishing/queue','[data-queue-view]'],['accounts','#/publishing/accounts','#pub-content'],['history','#/publishing/history','#pub-history-refresh']];
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let browser;
 const save=()=>fs.writeFileSync(reportFile,JSON.stringify(report,null,2));
